@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["B B", " B ", "B B"], "key": {"B": "minecraft:iron_bars"}, "result": {"id": "techcore:steel_grate", "count": 4}}

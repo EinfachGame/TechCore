@@ -1,0 +1,19 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "techcore:block/charger"
+  },
+  "facing=east": {
+   "model": "techcore:block/charger",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "techcore:block/charger",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "techcore:block/charger",
+   "y": 270
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" T", "IR", "II"], "key": {"T": "minecraft:redstone_torch", "I": "minecraft:iron_ingot", "R": "minecraft:redstone"}, "result": {"id": "techcore:remote_control", "count": 1}}

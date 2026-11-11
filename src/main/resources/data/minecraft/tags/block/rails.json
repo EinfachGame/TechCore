@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "techcore:rail",
+    "techcore:curve_rail",
+    "techcore:switch_rail",
+    "techcore:drive_rail",
+    "techcore:stop_rail",
+    "techcore:station"
+  ]
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["AIA", "RFR", "ICI"], "key": {"A": "minecraft:iron_axe", "I": "minecraft:iron_ingot", "R": "minecraft:redstone", "F": "techcore:frame", "C": "techcore:cable"}, "result": {"id": "techcore:tree_cutter", "count": 1}}

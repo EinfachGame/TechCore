@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["R", "S", "V"], "key": {"R": "minecraft:redstone", "S": "techcore:shaft", "V": "techcore:reverser"}, "result": {"id": "techcore:gearshift", "count": 1}}

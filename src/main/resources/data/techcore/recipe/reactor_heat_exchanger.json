@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CCC", "PSP", "CCC"], "key": {"C": "minecraft:copper_ingot", "P": "techcore:fluid_pipe", "S": "techcore:steel_sheet"}, "result": {"id": "techcore:reactor_heat_exchanger", "count": 1}}

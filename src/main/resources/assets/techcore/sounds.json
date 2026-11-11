@@ -1,0 +1,26 @@
+{
+  "car_engine": {
+    "sounds": [
+      "techcore:car_engine"
+    ],
+    "subtitle": "subtitles.techcore.car_engine"
+  },
+  "gas_pump": {
+    "sounds": [
+      "techcore:gas_pump"
+    ],
+    "subtitle": "subtitles.techcore.gas_pump"
+  },
+  "reactor_alarm": {
+    "sounds": [
+      "techcore:reactor_alarm"
+    ],
+    "subtitle": "subtitles.techcore.reactor_alarm"
+  },
+  "reactor_turbine": {
+    "sounds": [
+      "techcore:reactor_turbine"
+    ],
+    "subtitle": "subtitles.techcore.reactor_turbine"
+  }
+}

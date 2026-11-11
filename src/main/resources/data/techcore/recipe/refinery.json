@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["TFT", "BMB", "SPS"], "key": {"T": "techcore:tank", "F": "minecraft:blast_furnace", "B": "techcore:control_board", "M": "techcore:machine_part", "S": "techcore:steel_sheet", "P": "techcore:fluid_pipe"}, "result": {"id": "techcore:refinery", "count": 1}}

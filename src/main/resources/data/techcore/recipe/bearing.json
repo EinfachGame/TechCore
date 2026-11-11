@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SSS", "IGI", "IRI"], "key": {"S": "minecraft:smooth_stone_slab", "I": "minecraft:iron_ingot", "G": "techcore:gear_large", "R": "minecraft:redstone"}, "result": {"id": "techcore:bearing", "count": 1}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:industrial_code_door"}], "conditions": [{"condition": "minecraft:survives_explosion"}, {"condition": "minecraft:block_state_property", "block": "techcore:industrial_code_door", "properties": {"half": "lower"}}]}], "random_sequence": "techcore:blocks/industrial_code_door"}

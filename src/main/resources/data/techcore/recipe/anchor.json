@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["RFR", "FGF", "RFR"], "key": {"R": "minecraft:redstone", "F": "techcore:frame", "G": "techcore:gear_small"}, "result": {"id": "techcore:anchor", "count": 1}}

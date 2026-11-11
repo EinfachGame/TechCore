@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["R", "G", "S"], "key": {"R": "minecraft:redstone_lamp", "G": "minecraft:observer", "S": "minecraft:iron_bars"}, "result": {"id": "techcore:rail_signal", "count": 2}}

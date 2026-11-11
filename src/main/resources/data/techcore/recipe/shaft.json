@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["I", "I"], "key": {"I": "minecraft:iron_ingot"}, "result": {"id": "techcore:shaft", "count": 4}}

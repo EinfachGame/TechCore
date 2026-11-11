@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SS", "SB", "SS"], "key": {"S": "techcore:steel_ingot", "B": "techcore:control_board"}, "result": {"id": "techcore:industrial_code_door", "count": 1}}

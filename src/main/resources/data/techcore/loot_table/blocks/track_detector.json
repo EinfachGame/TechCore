@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:track_detector"}], "condition": {"type": "minecraft:survives_explosion"}}], "random_sequence": "techcore:blocks/track_detector"}

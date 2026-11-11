@@ -1,0 +1,1 @@
+{"variants": {"powered=false": {"model": "techcore:block/wireless_sender"}, "powered=true": {"model": "techcore:block/wireless_sender_on"}}}

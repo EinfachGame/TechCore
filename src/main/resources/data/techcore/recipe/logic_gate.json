@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["RTR", "SSS"], "key": {"R": "minecraft:redstone", "T": "minecraft:redstone_torch", "S": "minecraft:stone"}, "result": {"id": "techcore:logic_gate", "count": 1}}

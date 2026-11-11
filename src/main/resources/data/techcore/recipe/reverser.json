@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SGS"], "key": {"S": "techcore:shaft", "G": "techcore:gear_small"}, "result": {"id": "techcore:reverser", "count": 1}}

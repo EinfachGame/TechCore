@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/ropeway_station_side", "north": "techcore:block/ropeway_station_front", "south": "techcore:block/ropeway_station_side", "east": "techcore:block/ropeway_station_side", "west": "techcore:block/ropeway_station_side", "up": "techcore:block/ropeway_station_top", "down": "techcore:block/machine_top"}}

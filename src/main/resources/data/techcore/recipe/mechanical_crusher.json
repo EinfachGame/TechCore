@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "GSG", "III"], "key": {"I": "minecraft:iron_ingot", "P": "minecraft:piston", "G": "techcore:gear_small", "S": "techcore:shaft"}, "result": {"id": "techcore:mechanical_crusher", "count": 1}}

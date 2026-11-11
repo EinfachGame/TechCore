@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SY", "SB", "SY"], "key": {"S": "techcore:steel_ingot", "Y": "minecraft:yellow_dye", "B": "techcore:control_board"}, "result": {"id": "techcore:factory_code_door", "count": 2}}

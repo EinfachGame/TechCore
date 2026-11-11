@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["NIN", "N N", "NIN"], "key": {"N": "minecraft:iron_nugget", "I": "minecraft:iron_ingot"}, "result": {"id": "techcore:phone_case", "count": 1}}

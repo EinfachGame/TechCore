@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["III", "RRR"], "key": {"I": "minecraft:iron_ingot", "R": "minecraft:redstone"}, "result": {"id": "techcore:conveyor", "count": 6}}

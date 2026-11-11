@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:level_switch"}], "condition": {"type": "minecraft:survives_explosion"}}], "random_sequence": "techcore:blocks/level_switch"}

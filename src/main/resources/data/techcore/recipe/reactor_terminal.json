@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CGC", "CBC"], "key": {"C": "techcore:reactor_casing", "G": "minecraft:glass_pane", "B": "techcore:control_board"}, "result": {"id": "techcore:reactor_terminal", "count": 1}}

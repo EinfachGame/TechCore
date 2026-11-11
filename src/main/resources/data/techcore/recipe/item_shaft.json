@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BHB"], "key": {"B": "minecraft:iron_bars", "H": "minecraft:hopper"}, "result": {"id": "techcore:item_shaft", "count": 2}}

@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "techcore:block/generator"
+    }
+  }
+}

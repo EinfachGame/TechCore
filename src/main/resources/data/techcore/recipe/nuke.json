@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["TST", "SCS", "TBT"], "key": {"T": "minecraft:tnt", "S": "techcore:steel_sheet", "C": "techcore:reactor_crystal", "B": "techcore:control_board"}, "result": {"id": "techcore:nuke", "count": 1}}

@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/machine_side", "north": "techcore:block/cart_loader_side_on", "south": "techcore:block/cart_loader_side_on", "east": "techcore:block/cart_loader_side_on", "west": "techcore:block/cart_loader_side_on", "up": "techcore:block/machine_top", "down": "techcore:block/machine_top"}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["RER", "GPG", "RER"], "key": {"R": "minecraft:redstone", "E": "minecraft:ender_pearl", "G": "minecraft:gold_ingot", "P": "minecraft:paper"}, "result": {"id": "techcore:range_upgrade", "count": 1}}

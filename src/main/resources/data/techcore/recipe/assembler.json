@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "CTC", "IRI"], "key": {"I": "minecraft:iron_ingot", "P": "minecraft:piston", "C": "minecraft:copper_ingot", "T": "minecraft:crafting_table", "R": "minecraft:redstone"}, "result": {"id": "techcore:assembler", "count": 1}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["R", "L"], "key": {"R": "techcore:rail", "L": "minecraft:lever"}, "result": {"id": "techcore:switch_rail", "count": 1}}

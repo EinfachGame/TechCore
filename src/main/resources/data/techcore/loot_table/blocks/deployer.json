@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:deployer"}], "condition": {"type": "minecraft:survives_explosion"}}], "random_sequence": "techcore:blocks/deployer"}

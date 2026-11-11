@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:oil_storage"}], "conditions": [{"condition": "minecraft:survives_explosion"}]}], "random_sequence": "techcore:blocks/oil_storage"}

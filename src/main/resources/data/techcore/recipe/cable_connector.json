@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C", "B", "I"], "key": {"C": "techcore:cable", "B": "minecraft:clay_ball", "I": "minecraft:iron_ingot"}, "result": {"id": "techcore:cable_connector", "count": 2}}

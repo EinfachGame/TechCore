@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GGG", "GRG", "ICI"], "key": {"G": "minecraft:glass_pane", "R": "minecraft:redstone", "I": "minecraft:iron_ingot", "C": "techcore:control_panel"}, "result": {"id": "techcore:computer", "count": 1}}

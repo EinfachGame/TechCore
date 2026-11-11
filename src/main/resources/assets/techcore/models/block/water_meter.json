@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/water_meter_front", "north": "techcore:block/water_meter_out", "south": "techcore:block/water_meter_front", "east": "techcore:block/machine_side", "west": "techcore:block/machine_side", "up": "techcore:block/machine_top", "down": "techcore:block/machine_top"}}

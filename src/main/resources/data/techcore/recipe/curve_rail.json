@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["R", "N"], "key": {"R": "techcore:rail", "N": "minecraft:iron_nugget"}, "result": {"id": "techcore:curve_rail", "count": 2}}

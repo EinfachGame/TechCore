@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/auto_crafter"}, "facing=east": {"model": "techcore:block/auto_crafter", "y": 90}, "facing=south": {"model": "techcore:block/auto_crafter", "y": 180}, "facing=west": {"model": "techcore:block/auto_crafter", "y": 270}}}

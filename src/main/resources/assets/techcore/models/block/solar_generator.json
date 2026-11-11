@@ -1,0 +1,309 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "steel": "techcore:block/m_steel",
+  "dark": "techcore:block/m_dark",
+  "hazard": "techcore:block/m_hazard",
+  "copper": "techcore:block/m_copper",
+  "brass": "techcore:block/m_brass",
+  "wood": "techcore:block/m_wood",
+  "stone": "techcore:block/m_stone",
+  "rubber": "techcore:block/m_rubber",
+  "grill": "techcore:block/m_grill",
+  "pipe": "techcore:block/m_pipe",
+  "port": "techcore:block/mech_port",
+  "shadow": "techcore:block/m_shadow",
+  "cells": "techcore:block/solar_cells",
+  "under": "techcore:block/solar_under",
+  "particle": "techcore:block/solar_generator"
+ },
+ "elements": [
+  {
+   "from": [
+    1,
+    0,
+    1
+   ],
+   "to": [
+    15,
+    4,
+    15
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ],
+     "texture": "#dark",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      1,
+      1,
+      15,
+      15
+     ],
+     "texture": "#dark"
+    },
+    "north": {
+     "uv": [
+      1,
+      12,
+      15,
+      16
+     ],
+     "texture": "#grill"
+    },
+    "south": {
+     "uv": [
+      1,
+      12,
+      15,
+      16
+     ],
+     "texture": "#grill"
+    },
+    "west": {
+     "uv": [
+      1,
+      12,
+      15,
+      16
+     ],
+     "texture": "#grill"
+    },
+    "east": {
+     "uv": [
+      1,
+      12,
+      15,
+      16
+     ],
+     "texture": "#grill"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    1,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#hazard",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#hazard"
+    },
+    "north": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#hazard",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#hazard",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#hazard",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      0,
+      15,
+      16,
+      16
+     ],
+     "texture": "#hazard",
+     "cullface": "east"
+    }
+   }
+  },
+  {
+   "from": [
+    6,
+    4,
+    6
+   ],
+   "to": [
+    10,
+    8,
+    10
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      6,
+      6,
+      10,
+      10
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      6,
+      8,
+      10,
+      12
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      6,
+      8,
+      10,
+      12
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      6,
+      8,
+      10,
+      12
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      6,
+      8,
+      10,
+      12
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    0,
+    9,
+    1
+   ],
+   "to": [
+    16,
+    10.5,
+    15
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      1,
+      16,
+      15
+     ],
+     "texture": "#under"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#cells"
+    },
+    "north": {
+     "uv": [
+      0,
+      5.5,
+      16,
+      7
+     ],
+     "texture": "#under"
+    },
+    "south": {
+     "uv": [
+      0,
+      5.5,
+      16,
+      7
+     ],
+     "texture": "#under"
+    },
+    "west": {
+     "uv": [
+      1,
+      5.5,
+      15,
+      7
+     ],
+     "texture": "#under"
+    },
+    "east": {
+     "uv": [
+      1,
+      5.5,
+      15,
+      7
+     ],
+     "texture": "#under"
+    }
+   },
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     9.5,
+     8
+    ]
+   }
+  }
+ ]
+}

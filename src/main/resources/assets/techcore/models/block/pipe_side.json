@@ -1,0 +1,148 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "glass": "techcore:block/pipe_glass",
+  "pipe": "techcore:block/m_copper",
+  "brass": "techcore:block/m_brass",
+  "particle": "techcore:block/m_copper"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    5.5,
+    1
+   ],
+   "to": [
+    10.5,
+    10.5,
+    5
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.5,
+      11,
+      10.5,
+      15
+     ],
+     "texture": "#glass"
+    },
+    "up": {
+     "uv": [
+      5.5,
+      1,
+      10.5,
+      5
+     ],
+     "texture": "#glass"
+    },
+    "north": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      1,
+      5.5,
+      5,
+      10.5
+     ],
+     "texture": "#glass"
+    },
+    "east": {
+     "uv": [
+      11,
+      5.5,
+      15,
+      10.5
+     ],
+     "texture": "#glass"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    0
+   ],
+   "to": [
+    11,
+    11,
+    1
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5,
+      15,
+      11,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      5,
+      0,
+      11,
+      1
+     ],
+     "texture": "#brass"
+    },
+    "north": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#brass",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      0,
+      5,
+      1,
+      11
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      15,
+      5,
+      16,
+      11
+     ],
+     "texture": "#brass"
+    }
+   }
+  }
+ ]
+}

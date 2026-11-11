@@ -1,0 +1,155 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "steel": "techcore:block/m_steel",
+  "dark": "techcore:block/m_dark",
+  "hazard": "techcore:block/m_hazard",
+  "copper": "techcore:block/m_copper",
+  "brass": "techcore:block/m_brass",
+  "pipe": "techcore:block/fluid_pipe",
+  "port": "techcore:block/mech_port",
+  "grill": "techcore:block/m_grill",
+  "head": "techcore:block/piston_head",
+  "particle": "techcore:block/m_steel"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    6.95,
+    0
+   ],
+   "to": [
+    10.5,
+    9.05,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      16
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      16
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      5.5,
+      6.95,
+      10.5,
+      9.05
+     ],
+     "texture": "#steel",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      5.5,
+      6.95,
+      10.5,
+      9.05
+     ],
+     "texture": "#steel",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      0,
+      6.95,
+      16,
+      9.05
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0,
+      6.95,
+      16,
+      9.05
+     ],
+     "texture": "#steel"
+    }
+   }
+  },
+  {
+   "from": [
+    6.95,
+    5.5,
+    0.02
+   ],
+   "to": [
+    9.05,
+    10.5,
+    15.98
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      6.95,
+      0.02,
+      9.05,
+      15.98
+     ],
+     "texture": "#steel"
+    },
+    "up": {
+     "uv": [
+      6.95,
+      0.02,
+      9.05,
+      15.98
+     ],
+     "texture": "#steel"
+    },
+    "north": {
+     "uv": [
+      6.95,
+      5.5,
+      9.05,
+      10.5
+     ],
+     "texture": "#steel"
+    },
+    "south": {
+     "uv": [
+      6.95,
+      5.5,
+      9.05,
+      10.5
+     ],
+     "texture": "#steel"
+    },
+    "west": {
+     "uv": [
+      0.02,
+      5.5,
+      15.98,
+      10.5
+     ],
+     "texture": "#steel"
+    },
+    "east": {
+     "uv": [
+      0.02,
+      5.5,
+      15.98,
+      10.5
+     ],
+     "texture": "#steel"
+    }
+   }
+  }
+ ]
+}

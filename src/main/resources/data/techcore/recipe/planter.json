@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SIS", "RFR", "ICI"], "key": {"S": "minecraft:wheat_seeds", "I": "minecraft:iron_ingot", "R": "minecraft:redstone", "F": "techcore:frame", "C": "techcore:cable"}, "result": {"id": "techcore:planter", "count": 1}}

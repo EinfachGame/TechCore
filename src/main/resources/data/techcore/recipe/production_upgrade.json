@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["RSR", "GPG", "RSR"], "key": {"R": "minecraft:redstone", "S": "techcore:machine_part", "G": "minecraft:gold_ingot", "P": "techcore:pcb"}, "result": {"id": "techcore:production_upgrade", "count": 1}}

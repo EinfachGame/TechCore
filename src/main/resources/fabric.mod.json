@@ -1,0 +1,24 @@
+{
+	"schemaVersion": 1,
+	"id": "techcore",
+	"version": "${version}",
+	"name": "TechCore",
+	"description": "Die einfachste Technik-Mod: Generator, Kabel und Maschinen mit klaren Anzeigen.",
+	"license": "All-Rights-Reserved",
+	"environment": "*",
+	"entrypoints": {
+		"main": [
+			"de.einfachgame.techcore.TechCore"
+		],
+		"client": [
+			"de.einfachgame.techcore.client.TechCoreClient",
+			"de.einfachgame.techcore.client.TechCoreExtraClient"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

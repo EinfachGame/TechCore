@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["S", "G", "S"], "key": {"S": "techcore:steel_ingot", "G": "minecraft:coal_block"}, "result": {"id": "techcore:reactor_control_rod", "count": 2}}

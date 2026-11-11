@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" T ", "ICI", "III"], "key": {"T": "minecraft:redstone_torch", "I": "minecraft:iron_ingot", "C": "minecraft:comparator"}, "result": {"id": "techcore:wireless_receiver", "count": 1}}

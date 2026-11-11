@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["G", "G"], "key": {"G": "techcore:gear_small"}, "result": {"id": "techcore:gear_large", "count": 1}}

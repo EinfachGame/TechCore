@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SGS", "SBS", "SPS"], "key": {"S": "techcore:steel_ingot", "G": "minecraft:glass_pane", "B": "techcore:control_board", "P": "techcore:fluid_pipe"}, "result": {"id": "techcore:gas_pump", "count": 1}}

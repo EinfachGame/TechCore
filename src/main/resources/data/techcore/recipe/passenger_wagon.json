@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GGG", "WMW"], "key": {"G": "minecraft:glass_pane", "W": "minecraft:oak_slab", "M": "minecraft:minecart"}, "result": {"id": "techcore:passenger_wagon", "count": 1}}

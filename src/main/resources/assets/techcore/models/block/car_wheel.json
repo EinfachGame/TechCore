@@ -1,0 +1,146 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "tire": "techcore:block/m_rubber",
+  "rim": "techcore:block/car_rim",
+  "particle": "techcore:block/m_rubber"
+ },
+ "elements": [
+  {
+   "from": [
+    5,
+    2,
+    5.48
+   ],
+   "to": [
+    11,
+    14,
+    10.52
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5,
+      5.48,
+      11,
+      10.52
+     ],
+     "texture": "#tire"
+    },
+    "up": {
+     "uv": [
+      5,
+      5.48,
+      11,
+      10.52
+     ],
+     "texture": "#tire"
+    },
+    "north": {
+     "uv": [
+      5,
+      2,
+      11,
+      14
+     ],
+     "texture": "#tire"
+    },
+    "south": {
+     "uv": [
+      5,
+      2,
+      11,
+      14
+     ],
+     "texture": "#tire"
+    },
+    "west": {
+     "uv": [
+      5.48,
+      2,
+      10.52,
+      14
+     ],
+     "texture": "#rim"
+    },
+    "east": {
+     "uv": [
+      5.48,
+      2,
+      10.52,
+      14
+     ],
+     "texture": "#rim"
+    }
+   }
+  },
+  {
+   "from": [
+    5.02,
+    5.48,
+    2
+   ],
+   "to": [
+    10.98,
+    10.52,
+    14
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.02,
+      2,
+      10.98,
+      14
+     ],
+     "texture": "#tire"
+    },
+    "up": {
+     "uv": [
+      5.02,
+      2,
+      10.98,
+      14
+     ],
+     "texture": "#tire"
+    },
+    "north": {
+     "uv": [
+      5.02,
+      5.48,
+      10.98,
+      10.52
+     ],
+     "texture": "#tire"
+    },
+    "south": {
+     "uv": [
+      5.02,
+      5.48,
+      10.98,
+      10.52
+     ],
+     "texture": "#tire"
+    },
+    "west": {
+     "uv": [
+      2,
+      5.48,
+      14,
+      10.52
+     ],
+     "texture": "#rim"
+    },
+    "east": {
+     "uv": [
+      2,
+      5.48,
+      14,
+      10.52
+     ],
+     "texture": "#rim"
+    }
+   }
+  }
+ ]
+}

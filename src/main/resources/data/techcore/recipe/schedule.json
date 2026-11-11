@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PC"], "key": {"P": "minecraft:paper", "C": "minecraft:clock"}, "result": {"id": "techcore:schedule", "count": 1}}

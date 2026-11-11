@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/belt_inlet"}, "facing=east": {"model": "techcore:block/belt_inlet", "y": 90}, "facing=south": {"model": "techcore:block/belt_inlet", "y": 180}, "facing=west": {"model": "techcore:block/belt_inlet", "y": 270}}}

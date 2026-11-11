@@ -1,0 +1,15 @@
+pluginManagement {
+	repositories {
+		maven {
+			name = 'Fabric'
+			url = 'https://maven.fabricmc.net/'
+		}
+		mavenCentral()
+		gradlePluginPortal()
+	}
+}
+
+plugins {
+	// Lädt automatisch ein passendes Java (25), falls auf dem PC keins installiert ist
+	id 'org.gradle.toolchains.foojay-resolver-convention' version '1.0.0'
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IDI", "RFR", "ICI"], "key": {"I": "minecraft:iron_ingot", "D": "minecraft:dispenser", "R": "minecraft:redstone", "F": "techcore:frame", "C": "techcore:cable"}, "result": {"id": "techcore:builder", "count": 1}}

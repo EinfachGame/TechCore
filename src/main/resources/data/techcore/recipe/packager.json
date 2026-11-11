@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "WCW", "IRI"], "key": {"I": "minecraft:iron_ingot", "P": "minecraft:piston", "W": "minecraft:oak_planks", "C": "minecraft:chest", "R": "minecraft:redstone"}, "result": {"id": "techcore:packager", "count": 1}}

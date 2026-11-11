@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "techcore:block/phone"
+    },
+    "facing=east": {
+      "model": "techcore:block/phone",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "techcore:block/phone",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "techcore:block/phone",
+      "y": 270
+    }
+  }
+}

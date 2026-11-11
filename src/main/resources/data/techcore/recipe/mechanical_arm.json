@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["  I", "GFI", "SI "], "key": {"I": "minecraft:iron_ingot", "G": "techcore:gear_small", "F": "techcore:frame", "S": "techcore:shaft"}, "result": {"id": "techcore:mechanical_arm", "count": 1}}

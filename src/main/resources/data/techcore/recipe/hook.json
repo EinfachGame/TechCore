@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" I ", " I ", "II "], "key": {"I": "minecraft:iron_ingot"}, "result": {"id": "techcore:hook", "count": 1}}

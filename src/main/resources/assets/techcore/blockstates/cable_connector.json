@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "techcore:block/cable_connector"
+    },
+    "facing=down": {
+      "model": "techcore:block/cable_connector",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "techcore:block/cable_connector",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "techcore:block/cable_connector",
+      "x": 90,
+      "y": 180
+    },
+    "facing=east": {
+      "model": "techcore:block/cable_connector",
+      "x": 90,
+      "y": 90
+    },
+    "facing=west": {
+      "model": "techcore:block/cable_connector",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["B  ", "FTF", "SMS"], "key": {"B": "minecraft:iron_bars", "F": "minecraft:furnace", "T": "techcore:tank", "S": "techcore:steel_ingot", "M": "minecraft:minecart"}, "result": {"id": "techcore:loco_steam", "count": 1}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CCC", "CSC", "CCC"], "key": {"C": "techcore:cable", "S": "minecraft:stick"}, "result": {"id": "techcore:cable_drum", "count": 1}}

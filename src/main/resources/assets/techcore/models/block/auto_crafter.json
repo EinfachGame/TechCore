@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/auto_crafter_side", "north": "techcore:block/auto_crafter_side", "south": "techcore:block/auto_crafter_side", "east": "techcore:block/auto_crafter_side", "west": "techcore:block/auto_crafter_side", "up": "techcore:block/auto_crafter_top", "down": "techcore:block/machine_top"}}

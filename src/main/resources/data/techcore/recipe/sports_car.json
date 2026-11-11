@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["GPG", "SCS", "PMP"], "key": {"G": "minecraft:glass_pane", "P": "techcore:plastic", "S": "techcore:steel_sheet", "M": "techcore:motor", "C": "techcore:car"}, "result": {"id": "techcore:sports_car", "count": 1}}

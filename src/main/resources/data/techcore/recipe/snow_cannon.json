@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "SMS", "ICI"], "key": {"I": "minecraft:iron_ingot", "P": "techcore:fluid_pipe", "S": "minecraft:snow_block", "M": "techcore:motor", "C": "minecraft:copper_ingot"}, "result": {"id": "techcore:snow_cannon", "count": 1}}

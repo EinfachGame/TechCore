@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["HIH", "RFR", "ICI"], "key": {"H": "minecraft:iron_hoe", "I": "minecraft:iron_ingot", "R": "minecraft:redstone", "F": "techcore:frame", "C": "techcore:cable"}, "result": {"id": "techcore:harvester", "count": 1}}

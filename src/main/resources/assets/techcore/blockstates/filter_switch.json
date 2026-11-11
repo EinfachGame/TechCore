@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/filter_switch"}, "facing=east": {"model": "techcore:block/filter_switch", "y": 90}, "facing=south": {"model": "techcore:block/filter_switch", "y": 180}, "facing=west": {"model": "techcore:block/filter_switch", "y": 270}}}

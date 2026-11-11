@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/oil_storage_side", "north": "techcore:block/oil_storage_side", "south": "techcore:block/oil_storage_side", "east": "techcore:block/oil_storage_side", "west": "techcore:block/oil_storage_side", "up": "techcore:block/oil_machine_top", "down": "techcore:block/machine_top"}}

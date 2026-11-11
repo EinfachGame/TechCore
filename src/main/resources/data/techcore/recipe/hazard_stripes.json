@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IY", "BI"], "key": {"I": "minecraft:iron_ingot", "Y": "minecraft:yellow_dye", "B": "minecraft:black_dye"}, "result": {"id": "techcore:hazard_stripes", "count": 4}}

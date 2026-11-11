@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IHI", "IRI", "III"], "key": {"I": "minecraft:iron_ingot", "H": "minecraft:hopper", "R": "minecraft:redstone"}, "result": {"id": "techcore:sorter", "count": 1}}

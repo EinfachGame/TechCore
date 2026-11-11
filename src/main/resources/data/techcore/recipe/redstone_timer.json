@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" R ", "RCR", "SSS"], "key": {"R": "minecraft:redstone", "C": "minecraft:clock", "S": "minecraft:stone"}, "result": {"id": "techcore:redstone_timer", "count": 1}}

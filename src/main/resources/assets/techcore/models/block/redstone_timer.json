@@ -1,0 +1,89 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "steel": "techcore:block/m_steel",
+  "dark": "techcore:block/m_dark",
+  "brass": "techcore:block/m_brass",
+  "chute": "techcore:block/chute",
+  "top": "techcore:block/collector_top",
+  "side": "techcore:block/collector_side",
+  "red": "techcore:block/m_red",
+  "face": "techcore:block/redstone_timer_top",
+  "particle": "techcore:block/redstone_timer_top"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    4,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#dark",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#face"
+    },
+    "north": {
+     "uv": [
+      0,
+      12,
+      16,
+      16
+     ],
+     "texture": "#dark",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      0,
+      12,
+      16,
+      16
+     ],
+     "texture": "#dark",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      0,
+      12,
+      16,
+      16
+     ],
+     "texture": "#dark",
+     "cullface": "west"
+    },
+    "east": {
+     "uv": [
+      0,
+      12,
+      16,
+      16
+     ],
+     "texture": "#dark",
+     "cullface": "east"
+    }
+   }
+  }
+ ]
+}

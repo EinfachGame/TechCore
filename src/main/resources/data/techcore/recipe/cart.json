@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["I I", "ICI", "G G"], "key": {"I": "minecraft:iron_ingot", "C": "minecraft:chest", "G": "techcore:gear_small"}, "result": {"id": "techcore:cart", "count": 1}}

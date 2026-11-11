@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["R", "C"], "key": {"R": "minecraft:redstone", "C": "techcore:conveyor"}, "result": {"id": "techcore:control_conveyor", "count": 1}}

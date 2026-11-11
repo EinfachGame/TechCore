@@ -1,0 +1,1 @@
+{"variants": {"all=false,powered=false": {"model": "techcore:block/motion_sensor"}, "all=false,powered=true": {"model": "techcore:block/motion_sensor_on"}, "all=true,powered=false": {"model": "techcore:block/motion_sensor"}, "all=true,powered=true": {"model": "techcore:block/motion_sensor_on"}}}

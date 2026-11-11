@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:redstone_timer"}], "condition": {"type": "minecraft:survives_explosion"}}], "random_sequence": "techcore:blocks/redstone_timer"}

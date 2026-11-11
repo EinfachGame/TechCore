@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "GFG", "IRI"], "key": {"I": "minecraft:iron_ingot", "P": "minecraft:piston", "G": "techcore:gear_small", "F": "techcore:frame", "R": "minecraft:redstone"}, "result": {"id": "techcore:drill_advancer", "count": 1}}

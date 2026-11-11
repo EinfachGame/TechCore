@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SGS", "PMP", "SCS"], "key": {"S": "techcore:steel_ingot", "G": "minecraft:glass_pane", "P": "minecraft:piston", "M": "minecraft:minecart", "C": "minecraft:coal_block"}, "result": {"id": "techcore:loco_diesel", "count": 1}}

@@ -1,0 +1,224 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "steel": "techcore:block/m_steel",
+  "dark": "techcore:block/m_dark",
+  "hazard": "techcore:block/m_hazard",
+  "copper": "techcore:block/m_copper",
+  "brass": "techcore:block/m_brass",
+  "pipe": "techcore:block/fluid_pipe",
+  "port": "techcore:block/mech_port",
+  "grill": "techcore:block/m_grill",
+  "particle": "techcore:block/fluid_pipe"
+ },
+ "elements": [
+  {
+   "from": [
+    5.5,
+    5.5,
+    0
+   ],
+   "to": [
+    10.5,
+    10.5,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      16
+     ],
+     "texture": "#pipe"
+    },
+    "up": {
+     "uv": [
+      5.5,
+      0,
+      10.5,
+      16
+     ],
+     "texture": "#pipe"
+    },
+    "north": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#pipe",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      5.5,
+      5.5,
+      10.5,
+      10.5
+     ],
+     "texture": "#pipe",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      0,
+      5.5,
+      16,
+      10.5
+     ],
+     "texture": "#pipe"
+    },
+    "east": {
+     "uv": [
+      0,
+      5.5,
+      16,
+      10.5
+     ],
+     "texture": "#pipe"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.5,
+    0
+   ],
+   "to": [
+    11.5,
+    11.5,
+    1
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      4.5,
+      15,
+      11.5,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      4.5,
+      0,
+      11.5,
+      1
+     ],
+     "texture": "#brass"
+    },
+    "north": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass",
+     "cullface": "north"
+    },
+    "south": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "west": {
+     "uv": [
+      0,
+      4.5,
+      1,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      15,
+      4.5,
+      16,
+      11.5
+     ],
+     "texture": "#brass"
+    }
+   }
+  },
+  {
+   "from": [
+    4.5,
+    4.5,
+    15
+   ],
+   "to": [
+    11.5,
+    11.5,
+    16
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      4.5,
+      0,
+      11.5,
+      1
+     ],
+     "texture": "#brass"
+    },
+    "up": {
+     "uv": [
+      4.5,
+      15,
+      11.5,
+      16
+     ],
+     "texture": "#brass"
+    },
+    "north": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "south": {
+     "uv": [
+      4.5,
+      4.5,
+      11.5,
+      11.5
+     ],
+     "texture": "#brass",
+     "cullface": "south"
+    },
+    "west": {
+     "uv": [
+      15,
+      4.5,
+      16,
+      11.5
+     ],
+     "texture": "#brass"
+    },
+    "east": {
+     "uv": [
+      0,
+      4.5,
+      1,
+      11.5
+     ],
+     "texture": "#brass"
+    }
+   }
+  }
+ ]
+}

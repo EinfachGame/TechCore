@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IDI", "GFG", "IMI"], "key": {"I": "minecraft:iron_ingot", "D": "minecraft:diamond", "G": "techcore:gear_small", "F": "techcore:frame", "M": "techcore:motor"}, "result": {"id": "techcore:mechanical_drill", "count": 1}}

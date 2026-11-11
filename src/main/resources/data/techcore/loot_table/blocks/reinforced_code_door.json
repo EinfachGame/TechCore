@@ -1,0 +1,1 @@
+{"type": "minecraft:block", "pools": [{"rolls": 1, "entries": [{"type": "minecraft:item", "name": "techcore:reinforced_code_door"}], "conditions": [{"condition": "minecraft:survives_explosion"}, {"condition": "minecraft:block_state_property", "block": "techcore:reinforced_code_door", "properties": {"half": "lower"}}]}], "random_sequence": "techcore:blocks/reinforced_code_door"}

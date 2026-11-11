@@ -1,0 +1,1 @@
+{"variants": {"axis=y": {"model": "techcore:block/cable_duct"}, "axis=z": {"model": "techcore:block/cable_duct_horizontal", "x": 90}, "axis=x": {"model": "techcore:block/cable_duct_horizontal", "x": 90, "y": 90}}}

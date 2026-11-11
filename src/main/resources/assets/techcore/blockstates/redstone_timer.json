@@ -1,0 +1,1 @@
+{"variants": {"powered=false": {"model": "techcore:block/redstone_timer"}, "powered=true": {"model": "techcore:block/redstone_timer_on"}}}

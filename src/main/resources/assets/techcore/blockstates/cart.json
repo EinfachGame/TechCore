@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/cart"}, "facing=east": {"model": "techcore:block/cart", "y": 90}, "facing=south": {"model": "techcore:block/cart", "y": 180}, "facing=west": {"model": "techcore:block/cart", "y": 270}}}

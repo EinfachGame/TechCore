@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IMI", "MCM", "IRI"], "key": {"I": "minecraft:iron_ingot", "M": "techcore:memory_chip", "C": "techcore:cpu", "R": "minecraft:redstone"}, "result": {"id": "techcore:web_server", "count": 1}}

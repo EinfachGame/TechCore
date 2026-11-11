@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/m_dark", "north": "techcore:block/level_switch_front", "south": "techcore:block/m_dark", "east": "techcore:block/m_dark", "west": "techcore:block/m_dark", "up": "techcore:block/m_dark", "down": "techcore:block/m_dark"}}

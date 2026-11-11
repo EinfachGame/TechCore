@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/cube", "textures": {"particle": "techcore:block/reactor_casing", "north": "techcore:block/reactor_controller", "south": "techcore:block/reactor_casing", "east": "techcore:block/reactor_casing", "west": "techcore:block/reactor_casing", "up": "techcore:block/reactor_casing", "down": "techcore:block/reactor_casing"}}

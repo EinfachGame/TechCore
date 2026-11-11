@@ -1,0 +1,49 @@
+package de.einfachgame.techcore.steam;
+
+import de.einfachgame.techcore.energy.EnergyConnectable;
+import de.einfachgame.techcore.registry.ModSteam;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+
+/** Elektro-Heizung: an einen Dampfkessel setzen und mit Kabel versorgen. */
+public class HeaterBlock extends BaseEntityBlock implements EnergyConnectable {
+
+
+    public HeaterBlock(Properties settings) {
+        super(settings);
+    }
+
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level world, BlockPos pos, Player player, BlockHitResult hit) {
+        if (!world.isClientSide() && world.getBlockEntity(pos) instanceof HeaterBlockEntity be) {
+            player.sendOverlayMessage(Component.empty().append(getName()).append(": ").append(be.machineStatus().text()));
+        }
+        return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new HeaterBlockEntity(pos, state);
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.MODEL;
+    }
+
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level world, BlockState state, BlockEntityType<T> type) {
+        return world.isClientSide() ? null : createTickerHelper(type, ModSteam.HEATER_ENTITY, HeaterBlockEntity::tick);
+    }
+}

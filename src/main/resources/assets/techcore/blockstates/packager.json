@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/packager"}, "facing=east": {"model": "techcore:block/packager", "y": 90}, "facing=south": {"model": "techcore:block/packager", "y": 180}, "facing=west": {"model": "techcore:block/packager", "y": 270}}}

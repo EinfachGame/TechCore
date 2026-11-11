@@ -1,0 +1,151 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "steel": "techcore:block/m_steel",
+  "dark": "techcore:block/m_dark",
+  "hazard": "techcore:block/m_hazard",
+  "glass": "techcore:block/cabin_glass",
+  "seat": "techcore:block/cabin_seat",
+  "ore": "techcore:block/cabin_ore",
+  "paint": "techcore:block/cabin_paint_white",
+  "particle": "techcore:block/cabin_paint_white"
+ },
+ "elements": [
+  {
+   "from": [
+    -3.6,
+    2,
+    3
+   ],
+   "to": [
+    -3,
+    12,
+    13
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      3,
+      0,
+      13
+     ],
+     "texture": "#paint"
+    },
+    "up": {
+     "uv": [
+      0,
+      3,
+      0,
+      13
+     ],
+     "texture": "#paint"
+    },
+    "north": {
+     "uv": [
+      16,
+      4,
+      16,
+      14
+     ],
+     "texture": "#paint"
+    },
+    "south": {
+     "uv": [
+      0,
+      4,
+      0,
+      14
+     ],
+     "texture": "#paint"
+    },
+    "west": {
+     "uv": [
+      3,
+      4,
+      13,
+      14
+     ],
+     "texture": "#paint"
+    },
+    "east": {
+     "uv": [
+      3,
+      4,
+      13,
+      14
+     ],
+     "texture": "#paint"
+    }
+   }
+  },
+  {
+   "from": [
+    -3.5,
+    12,
+    3.3
+   ],
+   "to": [
+    -3.1,
+    28,
+    12.7
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      0,
+      3.3,
+      0,
+      12.7
+     ],
+     "texture": "#glass"
+    },
+    "up": {
+     "uv": [
+      0,
+      3.3,
+      0,
+      12.7
+     ],
+     "texture": "#glass"
+    },
+    "north": {
+     "uv": [
+      16,
+      0,
+      16,
+      4
+     ],
+     "texture": "#glass"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      0,
+      4
+     ],
+     "texture": "#glass"
+    },
+    "west": {
+     "uv": [
+      3.3,
+      0,
+      12.7,
+      4
+     ],
+     "texture": "#glass"
+    },
+    "east": {
+     "uv": [
+      3.3,
+      0,
+      12.7,
+      4
+     ],
+     "texture": "#glass"
+    }
+   }
+  }
+ ]
+}

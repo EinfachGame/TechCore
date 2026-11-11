@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CPC", "P P", "CPC"], "key": {"C": "techcore:reactor_casing", "P": "techcore:fluid_pipe"}, "result": {"id": "techcore:reactor_outlet", "count": 1}}

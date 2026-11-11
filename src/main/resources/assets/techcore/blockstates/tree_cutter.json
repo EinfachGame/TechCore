@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/tree_cutter"}, "facing=east": {"model": "techcore:block/tree_cutter", "y": 90}, "facing=south": {"model": "techcore:block/tree_cutter", "y": 180}, "facing=west": {"model": "techcore:block/tree_cutter", "y": 270}}}

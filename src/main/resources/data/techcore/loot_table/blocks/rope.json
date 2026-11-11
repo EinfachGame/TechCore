@@ -1,0 +1,30 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "techcore:rope"
+        }
+      ],
+      "condition": {
+        "type": "minecraft:all_of",
+        "terms": [
+          {
+            "type": "minecraft:survives_explosion"
+          },
+          {
+            "type": "minecraft:match_block",
+            "blocks": "techcore:rope",
+            "state": {
+              "manual": "true"
+            }
+          }
+        ]
+      }
+    }
+  ],
+  "random_sequence": "techcore:blocks/rope"
+}

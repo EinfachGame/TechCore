@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/door_top_right_open", "textures": {"top": "techcore:block/factory_code_door_top", "bottom": "techcore:block/factory_code_door_bottom"}}

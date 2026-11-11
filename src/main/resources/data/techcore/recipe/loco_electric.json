@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SGS", "TMT", "SBS"], "key": {"S": "techcore:steel_ingot", "G": "minecraft:glass_pane", "T": "techcore:motor", "M": "minecraft:minecart", "B": "techcore:battery"}, "result": {"id": "techcore:loco_electric", "count": 1}}

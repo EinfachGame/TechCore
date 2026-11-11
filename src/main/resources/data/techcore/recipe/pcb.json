@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["RCR", "SSS"], "key": {"R": "minecraft:redstone", "C": "minecraft:copper_ingot", "S": "minecraft:smooth_stone_slab"}, "result": {"id": "techcore:pcb", "count": 2}}

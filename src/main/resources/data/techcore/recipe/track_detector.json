@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IRI", "IOI", "IRI"], "key": {"I": "minecraft:iron_ingot", "R": "minecraft:redstone", "O": "minecraft:detector_rail"}, "result": {"id": "techcore:track_detector", "count": 1}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["III", "FFF"], "key": {"I": "minecraft:iron_ingot", "F": "techcore:frame"}, "result": {"id": "techcore:load_platform", "count": 2}}

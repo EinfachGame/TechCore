@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": [" I ", "PRP", "PPP"], "key": {"I": "minecraft:iron_nugget", "P": "techcore:plastic", "R": "minecraft:red_dye"}, "result": {"id": "techcore:canister", "count": 1}}

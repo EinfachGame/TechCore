@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["PG"], "key": {"P": "minecraft:paper", "G": "minecraft:gold_nugget"}, "result": {"id": "techcore:lift_pass", "count": 4}}

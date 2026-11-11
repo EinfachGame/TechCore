@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "textures": {"particle": "techcore:block/shaft_still", "shaft": "techcore:block/shaft_still"}, "elements": [{"from": [6, 0, 6], "to": [10, 16, 10], "faces": {"down": {"texture": "#shaft"}, "up": {"texture": "#shaft"}, "north": {"texture": "#shaft"}, "south": {"texture": "#shaft"}, "west": {"texture": "#shaft"}, "east": {"texture": "#shaft"}}}]}

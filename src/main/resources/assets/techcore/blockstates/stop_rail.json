@@ -1,0 +1,46 @@
+{
+ "variants": {
+  "shape=north_south,powered=true": {
+   "model": "techcore:block/stop_rail_on"
+  },
+  "shape=east_west,powered=true": {
+   "model": "techcore:block/stop_rail_on",
+   "y": 90
+  },
+  "shape=ascending_east,powered=true": {
+   "model": "techcore:block/stop_rail_on_raised_ne",
+   "y": 90
+  },
+  "shape=ascending_west,powered=true": {
+   "model": "techcore:block/stop_rail_on_raised_sw",
+   "y": 90
+  },
+  "shape=ascending_north,powered=true": {
+   "model": "techcore:block/stop_rail_on_raised_ne"
+  },
+  "shape=ascending_south,powered=true": {
+   "model": "techcore:block/stop_rail_on_raised_sw"
+  },
+  "shape=north_south,powered=false": {
+   "model": "techcore:block/stop_rail_off"
+  },
+  "shape=east_west,powered=false": {
+   "model": "techcore:block/stop_rail_off",
+   "y": 90
+  },
+  "shape=ascending_east,powered=false": {
+   "model": "techcore:block/stop_rail_off_raised_ne",
+   "y": 90
+  },
+  "shape=ascending_west,powered=false": {
+   "model": "techcore:block/stop_rail_off_raised_sw",
+   "y": 90
+  },
+  "shape=ascending_north,powered=false": {
+   "model": "techcore:block/stop_rail_off_raised_ne"
+  },
+  "shape=ascending_south,powered=false": {
+   "model": "techcore:block/stop_rail_off_raised_sw"
+  }
+ }
+}

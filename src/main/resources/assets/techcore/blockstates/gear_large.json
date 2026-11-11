@@ -1,0 +1,52 @@
+{
+  "variants": {
+    "axis=x,reversed=false,spinning=false": {
+      "model": "techcore:block/gear_large_still",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,reversed=true,spinning=false": {
+      "model": "techcore:block/gear_large_still_alt",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,reversed=false,spinning=true": {
+      "model": "techcore:block/gear_large_spin",
+      "x": 90,
+      "y": 90
+    },
+    "axis=x,reversed=true,spinning=true": {
+      "model": "techcore:block/gear_large_spin_alt",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y,reversed=false,spinning=false": {
+      "model": "techcore:block/gear_large_still"
+    },
+    "axis=y,reversed=true,spinning=false": {
+      "model": "techcore:block/gear_large_still_alt"
+    },
+    "axis=y,reversed=false,spinning=true": {
+      "model": "techcore:block/gear_large_spin"
+    },
+    "axis=y,reversed=true,spinning=true": {
+      "model": "techcore:block/gear_large_spin_alt"
+    },
+    "axis=z,reversed=false,spinning=false": {
+      "model": "techcore:block/gear_large_still",
+      "x": 90
+    },
+    "axis=z,reversed=true,spinning=false": {
+      "model": "techcore:block/gear_large_still_alt",
+      "x": 90
+    },
+    "axis=z,reversed=false,spinning=true": {
+      "model": "techcore:block/gear_large_spin",
+      "x": 90
+    },
+    "axis=z,reversed=true,spinning=true": {
+      "model": "techcore:block/gear_large_spin_alt",
+      "x": 90
+    }
+  }
+}

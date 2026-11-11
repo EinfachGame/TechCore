@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["F", "C"], "key": {"F": "techcore:frame", "C": "minecraft:chest"}, "result": {"id": "techcore:cargo_frame", "count": 1}}

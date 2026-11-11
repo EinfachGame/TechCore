@@ -1,0 +1,1 @@
+{"variants": {"powered=false,reverse=false": {"model": "techcore:block/bearing"}, "powered=false,reverse=true": {"model": "techcore:block/bearing"}, "powered=true,reverse=false": {"model": "techcore:block/bearing"}, "powered=true,reverse=true": {"model": "techcore:block/bearing"}}}

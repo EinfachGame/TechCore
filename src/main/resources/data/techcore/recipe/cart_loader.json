@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IHI", "RCR", "IHI"], "key": {"I": "minecraft:iron_ingot", "H": "minecraft:hopper", "R": "minecraft:redstone", "C": "minecraft:chest"}, "result": {"id": "techcore:cart_loader", "count": 1}}

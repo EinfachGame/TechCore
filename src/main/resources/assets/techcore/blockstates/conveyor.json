@@ -1,0 +1,49 @@
+{
+  "variants": {
+    "facing=north,slope=flat": {
+      "model": "techcore:block/conveyor"
+    },
+    "facing=north,slope=up": {
+      "model": "techcore:block/conveyor_up"
+    },
+    "facing=north,slope=down": {
+      "model": "techcore:block/conveyor_down"
+    },
+    "facing=east,slope=flat": {
+      "model": "techcore:block/conveyor",
+      "y": 90
+    },
+    "facing=east,slope=up": {
+      "model": "techcore:block/conveyor_up",
+      "y": 90
+    },
+    "facing=east,slope=down": {
+      "model": "techcore:block/conveyor_down",
+      "y": 90
+    },
+    "facing=south,slope=flat": {
+      "model": "techcore:block/conveyor",
+      "y": 180
+    },
+    "facing=south,slope=up": {
+      "model": "techcore:block/conveyor_up",
+      "y": 180
+    },
+    "facing=south,slope=down": {
+      "model": "techcore:block/conveyor_down",
+      "y": 180
+    },
+    "facing=west,slope=flat": {
+      "model": "techcore:block/conveyor",
+      "y": 270
+    },
+    "facing=west,slope=up": {
+      "model": "techcore:block/conveyor_up",
+      "y": 270
+    },
+    "facing=west,slope=down": {
+      "model": "techcore:block/conveyor_down",
+      "y": 270
+    }
+  }
+}

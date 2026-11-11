@@ -1,0 +1,1 @@
+{"variants": {"powered=false,unload=false": {"model": "techcore:block/cart_loader"}, "powered=true,unload=false": {"model": "techcore:block/cart_loader_on"}, "powered=false,unload=true": {"model": "techcore:block/cart_loader"}, "powered=true,unload=true": {"model": "techcore:block/cart_loader_on"}}}

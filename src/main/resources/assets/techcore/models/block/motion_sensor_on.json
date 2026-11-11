@@ -1,0 +1,147 @@
+{
+ "parent": "minecraft:block/block",
+ "textures": {
+  "dark": "techcore:block/m_dark",
+  "top": "techcore:block/motion_sensor_top_on",
+  "particle": "techcore:block/m_dark"
+ },
+ "elements": [
+  {
+   "from": [
+    2,
+    0,
+    2
+   ],
+   "to": [
+    14,
+    5,
+    14
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      2,
+      2,
+      14,
+      14
+     ],
+     "texture": "#dark",
+     "cullface": "down"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#top"
+    },
+    "north": {
+     "uv": [
+      2,
+      11,
+      14,
+      16
+     ],
+     "texture": "#dark"
+    },
+    "south": {
+     "uv": [
+      2,
+      11,
+      14,
+      16
+     ],
+     "texture": "#dark"
+    },
+    "west": {
+     "uv": [
+      2,
+      11,
+      14,
+      16
+     ],
+     "texture": "#dark"
+    },
+    "east": {
+     "uv": [
+      2,
+      11,
+      14,
+      16
+     ],
+     "texture": "#dark"
+    }
+   }
+  },
+  {
+   "from": [
+    5,
+    5,
+    5
+   ],
+   "to": [
+    11,
+    7,
+    11
+   ],
+   "faces": {
+    "down": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#top"
+    },
+    "up": {
+     "uv": [
+      5,
+      5,
+      11,
+      11
+     ],
+     "texture": "#top"
+    },
+    "north": {
+     "uv": [
+      5,
+      9,
+      11,
+      11
+     ],
+     "texture": "#top"
+    },
+    "south": {
+     "uv": [
+      5,
+      9,
+      11,
+      11
+     ],
+     "texture": "#top"
+    },
+    "west": {
+     "uv": [
+      5,
+      9,
+      11,
+      11
+     ],
+     "texture": "#top"
+    },
+    "east": {
+     "uv": [
+      5,
+      9,
+      11,
+      11
+     ],
+     "texture": "#top"
+    }
+   }
+  }
+ ]
+}

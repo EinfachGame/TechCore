@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["BIB", "IBI", "BIB"], "key": {"B": "minecraft:iron_bars", "I": "minecraft:iron_ingot"}, "result": {"id": "techcore:frame", "count": 4}}

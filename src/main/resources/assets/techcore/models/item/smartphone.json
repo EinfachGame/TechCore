@@ -1,0 +1,1 @@
+{"parent": "minecraft:item/handheld", "textures": {"layer0": "techcore:item/smartphone_rim", "layer1": "techcore:item/smartphone_body", "layer2": "techcore:item/smartphone_screen"}}

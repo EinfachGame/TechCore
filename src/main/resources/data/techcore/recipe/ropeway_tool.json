@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["  C", " I ", "I  "], "key": {"C": "minecraft:compass", "I": "minecraft:iron_ingot"}, "result": {"id": "techcore:ropeway_tool", "count": 1}}

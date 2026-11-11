@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["CKC"], "key": {"C": "minecraft:copper_ingot", "K": "minecraft:dried_kelp"}, "result": {"id": "techcore:fluid_pipe", "count": 8}}

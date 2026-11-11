@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["C C", "CSC", "C C"], "key": {"C": "minecraft:copper_ingot", "S": "minecraft:stick"}, "result": {"id": "techcore:rail", "count": 8}}

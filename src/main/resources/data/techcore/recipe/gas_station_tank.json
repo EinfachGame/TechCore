@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["S S", "T T", "SSS"], "key": {"S": "techcore:steel_sheet", "T": "techcore:tank"}, "result": {"id": "techcore:gas_station_tank", "count": 1}}

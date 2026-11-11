@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SO", "DB", "SO"], "key": {"S": "techcore:steel_sheet", "O": "minecraft:obsidian", "D": "techcore:industrial_code_door", "B": "techcore:control_board"}, "result": {"id": "techcore:reinforced_code_door", "count": 1}}

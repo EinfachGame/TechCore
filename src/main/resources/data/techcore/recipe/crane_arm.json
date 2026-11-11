@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["III", " F ", "III"], "key": {"I": "minecraft:iron_ingot", "F": "techcore:frame"}, "result": {"id": "techcore:crane_arm", "count": 4}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SMS", "GCG", "SPS"], "key": {"S": "techcore:steel_ingot", "M": "techcore:motor", "G": "techcore:gear_large", "C": "techcore:control_board", "P": "techcore:machine_part"}, "result": {"id": "techcore:ropeway_station", "count": 1}}

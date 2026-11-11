@@ -1,0 +1,1 @@
+{"variants": {"facing=north": {"model": "techcore:block/ropeway_station"}, "facing=east": {"model": "techcore:block/ropeway_station", "y": 90}, "facing=south": {"model": "techcore:block/ropeway_station", "y": 180}, "facing=west": {"model": "techcore:block/ropeway_station", "y": 270}}}

@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["S", "K"], "key": {"S": "techcore:splitter", "K": "minecraft:comparator"}, "result": {"id": "techcore:filter_switch", "count": 1}}

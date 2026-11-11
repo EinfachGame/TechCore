@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["IPI", "GFG", "ICI"], "key": {"I": "minecraft:iron_ingot", "P": "techcore:fluid_pipe", "G": "techcore:gear_small", "F": "techcore:frame", "C": "techcore:generator"}, "result": {"id": "techcore:steam_turbine", "count": 1}}

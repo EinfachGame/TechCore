@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["S", "M", "S"], "key": {"S": "techcore:shaft", "M": "minecraft:compass"}, "result": {"id": "techcore:speedometer", "count": 1}}

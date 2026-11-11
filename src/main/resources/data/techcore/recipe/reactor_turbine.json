@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SBS", "GTG", "SCS"], "key": {"S": "techcore:steel_sheet", "B": "techcore:control_board", "G": "techcore:gear_large", "T": "techcore:steam_turbine", "C": "techcore:cable"}, "result": {"id": "techcore:reactor_turbine", "count": 1}}

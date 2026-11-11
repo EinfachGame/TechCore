@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["SSS", "CBC", "SSS"], "key": {"S": "techcore:steel_ingot", "C": "techcore:code_chest", "B": "techcore:control_board"}, "result": {"id": "techcore:industrial_code_chest", "count": 1}}

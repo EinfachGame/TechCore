@@ -1,0 +1,1 @@
+{"parent": "minecraft:block/block", "textures": {"particle": "techcore:block/rope", "rope": "techcore:block/rope"}, "elements": [{"from": [7, 0, 7], "to": [9, 16, 9], "faces": {"down": {"texture": "#rope"}, "up": {"texture": "#rope"}, "north": {"texture": "#rope"}, "south": {"texture": "#rope"}, "west": {"texture": "#rope"}, "east": {"texture": "#rope"}}}]}

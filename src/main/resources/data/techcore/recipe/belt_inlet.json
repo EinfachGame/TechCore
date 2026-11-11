@@ -1,0 +1,1 @@
+{"type": "minecraft:crafting_shaped", "category": "misc", "pattern": ["H", "C"], "key": {"H": "minecraft:hopper", "C": "techcore:conveyor"}, "result": {"id": "techcore:belt_inlet", "count": 1}}
