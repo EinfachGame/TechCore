@@ -44,14 +44,20 @@ rng = np.random.default_rng(7)
 
 
 def engine():
-    t = np.arange(int(0.5 * RATE)) / RATE
+    """Nahtlose Schleife (2 s): alle Frequenzen machen ganze Schwingungen, das Rauschen ist kreisförmig
+    geglättet – so gibt es beim Wiederholen keinen Knacks. Die Tonhöhe regelt das Spiel je nach Tempo."""
+    n = 2 * RATE
+    t = np.arange(n) / RATE
     f0 = 55.0
     s = np.zeros_like(t)
     for k, a in ((1, 1.0), (2, 0.6), (3, 0.35), (4, 0.2), (6, 0.1)):
-        s += a * np.sign(np.sin(2 * np.pi * f0 * k * t)) * 0.3 + a * np.sin(2 * np.pi * f0 * k * t)
-    s *= 0.7 + 0.3 * np.sin(2 * np.pi * 27.5 * t)  # Zylinder-Takt
-    s += 0.15 * rng.standard_normal(len(t))
-    return s * env(len(t), 0.03, 0.1)
+        s += a * np.tanh(3 * np.sin(2 * np.pi * f0 * k * t)) * 0.3 + a * np.sin(2 * np.pi * f0 * k * t)
+    s *= 0.75 + 0.25 * np.sin(2 * np.pi * 27.5 * t)  # Zylinder-Takt
+    noise = rng.standard_normal(n)
+    spec = np.fft.rfft(noise)
+    spec[int(len(spec) * 0.08):] = 0  # weiches Brummen statt Zischen, kreisförmig -> nahtlos
+    s += 0.25 * np.fft.irfft(spec, n) / max(1e-6, np.std(np.fft.irfft(spec, n)))
+    return s
 
 
 def pump():
@@ -83,8 +89,10 @@ def turbine():
 def main():
     os.makedirs(OUT, exist_ok=True)
     sounds = {"car_engine": engine(), "gas_pump": pump(), "reactor_alarm": alarm(), "reactor_turbine": turbine()}
+    only = os.environ.get("NUR")  # z. B. NUR=car_engine erzeugt nur dieses Geräusch neu
     for name, sig in sounds.items():
-        write(name, sig)
+        if not only or name == only:
+            write(name, sig)
     js = {name: {"sounds": ["techcore:" + name], "subtitle": "subtitles.techcore." + name} for name in sounds}
     with open(ROOT + "/src/main/resources/assets/techcore/sounds.json", "w", encoding="utf-8") as f:
         json.dump(js, f, indent=2)

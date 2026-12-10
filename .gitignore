@@ -4,5 +4,3 @@ build/
 *.class
 __pycache__/
 *.pyc
-READY-TO-COPY/
-build-log.txt
