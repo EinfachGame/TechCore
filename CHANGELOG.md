@@ -1,5 +1,8 @@
 # Änderungen
 
+## 0.18.5
+- Sportwagen: Motorgeräusch neu. Statt kurzer, abgehackter Töne an der alten Stelle jetzt ein Dauerton, der mit dem Auto mitfährt, mit dem Tempo höher und lauter wird und ohne Fahrer oder Benzin verstummt.
+
 ## 0.18.4
 - Raffinerie: Knopf "Ziel" im Menü – Alles, nur Benzin (700 mB), nur Diesel (650 mB) oder nur Schmieröl (400 mB) je Eimer Öl.
 - Raffinerie bleibt nicht mehr stehen, nur weil eine Sorte (oder Kunststoff/Teer) voll ist; der Überschuss geht verloren.

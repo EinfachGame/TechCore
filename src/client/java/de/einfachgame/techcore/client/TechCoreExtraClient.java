@@ -49,6 +49,7 @@ public class TechCoreExtraClient implements ClientModInitializer {
     @Override
     @SuppressWarnings("unchecked")
     public void onInitializeClient() {
+        de.einfachgame.techcore.client.sound.CarEngineSound.register();
         MenuScreens.register(ModExtras.SOLAR_MENU, SolarScreen::new);
         MenuScreens.register(ModExtras.BATTERY_MENU, BatteryScreen::new);
         MenuScreens.register(ModExtras.TERMINAL_MENU, TerminalScreen::new);

@@ -4,7 +4,6 @@ import de.einfachgame.techcore.oil.CanisterItem;
 import de.einfachgame.techcore.registry.ModOil;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
@@ -22,7 +21,6 @@ import net.minecraft.world.phys.Vec3;
 public class SportsCarEntity extends CarEntity {
 
     public static final int TANK = 8_000;
-    private int soundCooldown;
 
     public SportsCarEntity(EntityType<? extends CarEntity> type, Level world) {
         super(type, world);
@@ -81,16 +79,12 @@ public class SportsCarEntity extends CarEntity {
         return taken;
     }
 
-    @Override
-    protected void drivingSound(double distancePerTick) {
-        if (--soundCooldown > 0 || getEnergy() <= 0) {
-            return;
-        }
-        soundCooldown = 8;
-        float pitch = (float) (0.6 + Math.min(1.4, distancePerTick / maxSpeed() * 1.4));
-        this.level().playSound(null, this.getX(), this.getY(), this.getZ(), ModOil.ENGINE_SOUND, SoundSource.NEUTRAL,
-                0.6f, pitch);
+    /** Höchsttempo in Blöcken je Tick – für die Tonhöhe des Motorgeräuschs. */
+    public double maxSpeedForSound() {
+        return maxSpeed();
     }
+
+    // Motorgeräusch: läuft auf dem Client als Dauerton mit, siehe client/sound/CarEngineSound.
 
     @Override
     public InteractionResult interact(Player player, InteractionHand hand, Vec3 location) {
