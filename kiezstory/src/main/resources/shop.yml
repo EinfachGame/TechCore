@@ -1,0 +1,68 @@
+# KiezStory – Händler-Shop (Preise in Kiezmark)
+#
+# id:      TechCore-Gegenstand (z. B. generator), normaler Minecraft-Gegenstand (minecraft:coal),
+#          NEUBAU (= neuer Wohnturm auf dem nächsten freien Bauplatz)
+#          oder HAUSANSCHLUSS (= Anschluss für ein selbst gebautes Gebäude)
+# kapitel: ab diesem Kapitel kann man es kaufen
+
+angebote:
+  # Kapitel 1 – Licht an
+  - { id: generator,        menge: 1,  preis: 150, kapitel: 1 }
+  - { id: cable,            menge: 16, preis: 20,  kapitel: 1 }
+  - { id: "minecraft:coal", menge: 16, preis: 15,  kapitel: 1 }
+  - { id: solar_generator,  menge: 1,  preis: 120, kapitel: 1 }
+  - { id: battery,          menge: 1,  preis: 200, kapitel: 1 }
+  - { id: NEUBAU,           menge: 1,  preis: 0,   kapitel: 1 }
+  - { id: HAUSANSCHLUSS,    menge: 1,  preis: 250, kapitel: 1 }
+  # Kapitel 2 – Industrie
+  - { id: crusher,          menge: 1,  preis: 300, kapitel: 2 }
+  - { id: electric_furnace, menge: 1,  preis: 300, kapitel: 2 }
+  - { id: machine_casing,   menge: 4,  preis: 40,  kapitel: 2 }
+  - { id: power_meter,      menge: 1,  preis: 150, kapitel: 2 }
+  - { id: code_chest,       menge: 1,  preis: 120, kapitel: 2 }
+  - { id: code_door,        menge: 1,  preis: 100, kapitel: 2 }
+  - { id: "minecraft:iron_pickaxe", menge: 1, preis: 60, kapitel: 2 }
+  # Kapitel 3 – Öl und Tankstelle
+  - { id: oil_scanner,      menge: 1,  preis: 250, kapitel: 3 }
+  - { id: oil_pump,         menge: 1,  preis: 400, kapitel: 3 }
+  - { id: fluid_pipe,       menge: 16, preis: 40,  kapitel: 3 }
+  - { id: oil_storage,      menge: 1,  preis: 300, kapitel: 3 }
+  - { id: refinery,         menge: 1,  preis: 600, kapitel: 3 }
+  - { id: gas_pump,         menge: 1,  preis: 350, kapitel: 3 }
+  - { id: asphalt,          menge: 32, preis: 40,  kapitel: 3 }
+  # Kapitel 4 – Gaskraftwerk
+  - { id: gas_detector,     menge: 1,  preis: 250, kapitel: 4 }
+  - { id: gas_well,         menge: 1,  preis: 500, kapitel: 4 }
+  - { id: gas_pipe,         menge: 16, preis: 40,  kapitel: 4 }
+  - { id: gas_compressor,   menge: 1,  preis: 500, kapitel: 4 }
+  - { id: gas_generator,    menge: 1,  preis: 800, kapitel: 4 }
+  - { id: power_plant_terminal, menge: 1, preis: 400, kapitel: 4 }
+  # Kapitel 5 – Netzwerk
+  - { id: computer,         menge: 1,  preis: 500, kapitel: 5 }
+  - { id: router,           menge: 1,  preis: 300, kapitel: 5 }
+  - { id: server_rack,      menge: 1,  preis: 700, kapitel: 5 }
+  - { id: atm,              menge: 1,  preis: 400, kapitel: 5 }
+  # Kapitel 6 – Reaktor
+  - { id: reactor_controller, menge: 1, preis: 2000, kapitel: 6 }
+  - { id: reactor_casing,   menge: 16, preis: 400, kapitel: 6 }
+  - { id: reactor_core,     menge: 1,  preis: 3000, kapitel: 6 }
+
+# Ab welchem Kapitel man TechCore-Blöcke in der Kiez-Welt aufstellen darf.
+# Alles, was hier nicht steht, darf man immer aufstellen.
+freischaltung:
+  1: [generator, solar_generator, battery, cable]
+  2: [crusher, electric_furnace, machine_casing, power_meter, code_chest, industrial_code_chest,
+      code_door, industrial_code_door, reinforced_code_door, factory_code_door]
+  3: [fluid_pipe, pump, oil_pump, oil_derrick, oil_scanner, oil_storage, gas_station_tank, oil_barrel,
+      refinery, gas_pump, diesel_pump, oil_terminal, station_terminal, station_roof, station_sign,
+      asphalt, self_oil_pump]
+  4: [gas_pipe, gas_detector, gas_well, gas_rig, gas_compressor, self_gas_compressor, gas_refinery,
+      gas_distributor, fuel_distributor, gas_storage, industrial_fuel_tank, gas_terminal,
+      power_plant_terminal, oil_generator, gas_generator]
+  5: [atm, computer, industrial_computer, laptop, programming_terminal, internet_terminal, server_rack,
+      router, network_switch, monitor, keyboard, mouse, database, program_storage]
+  6: [reactor_crystal_ore, reactor_casing, reactor_reinforced, reactor_core, reactor_control_rod,
+      reactor_coolant_tube, reactor_heat_exchanger, reactor_emergency_stop, reactor_controller,
+      reactor_inlet, reactor_outlet, reactor_turbine, reactor_terminal]
+  # Die Atombombe gibt es im Story-Modus gar nicht
+  99: [nuke]

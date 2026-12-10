@@ -1,0 +1,17 @@
+name: KiezStory
+version: '${version}'
+main: de.einfachgame.kiezstory.KiezStoryPlugin
+api-version: '26.3'
+author: EinfachGame
+description: Story-Spielmodus fuer TechCore - bau den Kiez nach dem grossen Stromausfall wieder auf.
+depend: [TechCore]
+commands:
+  kiez:
+    description: Kiez-Story - deine Stadt, Shop, Auftrag
+    usage: /kiez [verlassen|shop|auftrag|info|admin]
+    permission: kiezstory.spielen
+permissions:
+  kiezstory.spielen:
+    default: true
+  kiezstory.admin:
+    default: op

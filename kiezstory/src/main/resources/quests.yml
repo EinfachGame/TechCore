@@ -1,0 +1,174 @@
+# KiezStory – Kapitel und Aufträge
+#
+# Auftrags-Typen:
+#   GESPRAECH   – mit Ingenieur Otto sprechen (Rechtsklick)
+#   AUFSTELLEN  – eine TechCore-Maschine in deiner Stadt aufstellen   (maschine, ziel = Anzahl)
+#   LAUFEN      – eine TechCore-Maschine hat Strom                     (maschine, ziel = Anzahl)
+#   HAEUSER     – so viele Häuser sind mit Strom versorgt              (ziel)
+#   EINWOHNER   – so viele Einwohner leben in deiner Stadt             (ziel)
+#   NEUBAU      – so viele neue Wohntürme gekauft                      (ziel)
+#   EIGENBAU    – so viele selbst gebaute Gebäude haben Strom          (ziel)
+#   LIEFERN     – Gegenstände zu Otto bringen (Rechtsklick auf Otto)   (material, ziel = Anzahl)
+#
+# geschenk: Gegenstände, die man beim Start des Auftrags bekommt.
+#   "generator:1" = TechCore-Gegenstand, "minecraft:coal:16" = normaler Minecraft-Gegenstand
+
+kapitel:
+  1:
+    name: "Licht an"
+    bonus: 500
+    auftraege:
+      - id: start
+        typ: GESPRAECH
+        titel: "Sprich mit Ingenieur Otto"
+        ziel: 1
+        belohnung: 50
+        text:
+          - "Ah, endlich – der neue Techniker! Willkommen in Neo-Kiez."
+          - "Seit dem großen Blackout sind die Neonlichter aus. Die Türme stehen leer."
+          - "Hier, nimm meinen alten Generator, ein paar Kabel und etwas Kohle."
+          - "Lass uns das Licht zurückbringen!"
+        geschenk: ["generator:1", "cable:32", "minecraft:coal:16"]
+      - id: generator_aufstellen
+        typ: AUFSTELLEN
+        maschine: generator
+        titel: "Stell den Generator auf"
+        ziel: 1
+        belohnung: 50
+        text:
+          - "Stell den Generator in die Nähe eines alten Wohnturms im Südwesten."
+      - id: generator_laufen
+        typ: LAUFEN
+        maschine: generator
+        titel: "Bring den Generator zum Laufen"
+        ziel: 1
+        belohnung: 50
+        text:
+          - "Rechtsklick auf den Generator und Kohle hineinlegen – dann brummt er los."
+      - id: erstes_haus
+        typ: HAEUSER
+        titel: "Schließ den ersten Wohnturm an"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Jeder Turm hat vorne rechts einen Hausanschluss – das Kabelstück mit dem roten Schild darüber."
+          - "Leg ein Kabel vom Generator bis an den Hausanschluss. /kiez anschluss zeigt dir den Weg."
+          - "Sobald Strom fließt, gehen Lichter und Neon an, Einwohner ziehen ein und zahlen Steuern in Kiezmark!"
+      - id: solar
+        typ: AUFSTELLEN
+        maschine: solar_generator
+        titel: "Kauf und bau einen Solargenerator"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Kohle ist auf Dauer teuer. Der Händler auf dem Neon-Markt verkauft Solargeneratoren."
+          - "Bezahlt wird mit Kiezmark – die zahlen dir deine Einwohner als Steuern."
+      - id: akku
+        typ: AUFSTELLEN
+        maschine: battery
+        titel: "Bau einen Akku ein"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Nachts liefert die Sonne nichts. Ein Akku speichert den Strom vom Tag."
+      - id: drei_haeuser
+        typ: HAEUSER
+        titel: "Versorge 3 Wohntürme mit Strom"
+        ziel: 3
+        belohnung: 150
+        text:
+          - "Ab drei Türmen leuchten auch Laternen, Hochbahn und Werbetafeln wieder!"
+      - id: alle_haeuser
+        typ: HAEUSER
+        titel: "Versorge alle 6 alten Wohntürme"
+        ziel: 6
+        belohnung: 300
+        text:
+          - "Ganz Neo-Kiez soll leuchten! Schließ alle sechs alten Türme an."
+      - id: neubau
+        typ: NEUBAU
+        titel: "Kauf einen neuen Wohnturm"
+        ziel: 1
+        belohnung: 200
+        text:
+          - "Es wollen mehr Leute herziehen, als wir Platz haben."
+          - "Beim Händler kannst du einen neuen Wohnturm auf einem Bauplatz bauen lassen."
+          - "Vergiss nicht, es auch an den Strom anzuschließen!"
+    abschluss:
+      - "Unglaublich – Neo-Kiez leuchtet wieder! Kapitel 1 geschafft."
+      - "Als Nächstes bringen wir die alte Fabrik wieder in Gang."
+
+  2:
+    name: "Industrie"
+    bonus: 800
+    auftraege:
+      - id: fabrik_start
+        typ: GESPRAECH
+        titel: "Sprich mit Otto über die Fabrik"
+        ziel: 1
+        belohnung: 50
+        text:
+          - "Siehst du die Fabrikhalle im Nordwesten? Das war mal Kiez-Metall."
+          - "Für den Wiederaufbau brauchen wir Metall – viel Metall."
+          - "Im Shop gibt es jetzt Crusher und Elektroöfen."
+      - id: eigenbau
+        typ: EIGENBAU
+        titel: "Bau ein eigenes Gebäude und schließ es an"
+        ziel: 1
+        belohnung: 300
+        text:
+          - "Im Südosten gibt es zwei freie Bauflächen – dort darfst du bauen, was du willst."
+          - "Kauf beim Händler einen Hausanschluss, stell ihn an dein Gebäude und leg Strom an."
+          - "Redstone-Lampen in deinem Gebäude gehen dann mit an."
+      - id: crusher
+        typ: AUFSTELLEN
+        maschine: crusher
+        titel: "Bau einen Crusher"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Der Crusher zerkleinert Erz – daraus wird doppelt so viel Metall."
+      - id: crusher_strom
+        typ: LAUFEN
+        maschine: crusher
+        titel: "Versorge den Crusher mit Strom"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Ohne Strom läuft nichts. Verbinde den Crusher mit deinem Stromnetz."
+      - id: ofen
+        typ: AUFSTELLEN
+        maschine: electric_furnace
+        titel: "Bau einen Elektroofen"
+        ziel: 1
+        belohnung: 100
+        text:
+          - "Der Elektroofen schmilzt das zerkleinerte Erz ganz ohne Kohle."
+      - id: eisen
+        typ: LIEFERN
+        material: IRON_INGOT
+        titel: "Bring Otto 32 Eisenbarren"
+        ziel: 32
+        belohnung: 300
+        text:
+          - "Unter dem Kiez gibt es Erz. Grab es ab, zerkleinere es und schmilz es ein."
+          - "Dann bring mir 32 Eisenbarren für die Fabrikhalle."
+      - id: kupfer
+        typ: LIEFERN
+        material: COPPER_INGOT
+        titel: "Bring Otto 32 Kupferbarren"
+        ziel: 32
+        belohnung: 300
+        text:
+          - "Für neue Leitungen brauchen wir noch 32 Kupferbarren."
+      - id: einwohner40
+        typ: EINWOHNER
+        titel: "Erreiche 150 Einwohner"
+        ziel: 150
+        belohnung: 400
+        text:
+          - "Die Fabrik bringt Arbeit – und Arbeit bringt Einwohner."
+          - "Bau weitere Wohntürme oder eigene Gebäude und versorge sie mit Strom."
+    abschluss:
+      - "Die Fabrik läuft wieder! Kapitel 2 geschafft."
+      - "Das nächste Kapitel – Öl und die alte Tankstelle – kommt bald."
