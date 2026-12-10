@@ -1,0 +1,32 @@
+# KiezStory – Einstellungen
+
+# In diese Welt kommt man mit /kiez verlassen zurück
+hauptwelt: world
+# Name der Spielmodus-Welt (wird beim ersten Start automatisch erstellt)
+welt-name: kiez
+
+# Kiezmark, die jeder Spieler beim ersten Betreten bekommt
+start-kiezmark: 100
+
+# Steuern: alle X Sekunden zahlt jeder Einwohner Y Kiezmark (nur solange du in der Kiez-Welt bist)
+steuer-intervall-sekunden: 300
+steuer-pro-einwohner: 1
+
+# Einwohner pro versorgtem Gebäude (alte Wohntürme / gekaufte Wohntürme / selbst gebaute Gebäude)
+# Für jedes abgeschlossene Kapitel kommen pro Gebäude 2 Einwohner dazu (mehr Funktionen = mehr Einwohner)
+einwohner-pro-haus: 12
+einwohner-pro-neubau: 20
+einwohner-pro-eigenbau: 8
+# So viele eigene Gebäude (mit gekauftem Hausanschluss) darf jeder Spieler anmelden
+max-eigenbauten: 10
+
+# So viel Strom zieht jedes versorgte Gebäude alle 5 Sekunden aus dem Netz
+# (ein Generator macht beim Brennen 500 Strom in 5 Sekunden)
+haus-strom-pro-pruefung: 60
+
+# Preis für einen neuen Wohnturm – wird mit jedem gekauften Haus teurer
+neubau-preis: 800
+neubau-preis-anstieg: 300
+
+# Tag-Nacht-Wechsel in der Kiez-Welt (nachts sieht man das Neon am besten)
+tag-nacht-zyklus: true
