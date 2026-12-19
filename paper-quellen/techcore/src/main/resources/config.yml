@@ -1,0 +1,38 @@
+# TechCore-Plugin – Einstellungen (KiezCraft-Fassung)
+
+# In diesen Welten wirkt TechCore: Maschinen aufstellen und benutzen, Reaktorkristall-Erz, Asphalt.
+# Überall sonst sind Notenblöcke und gewachste Kupfertüren ganz normale Blöcke.
+# TechCore-Teile darf man trotzdem überall im Inventar haben und handeln.
+# "*" hieße: in allen Welten (so war es vor der KiezCraft-Fassung).
+welten:
+  - techcore
+
+ressourcenpaket:
+  # Das Plugin schickt das TechCore-Ressourcenpaket (Texturen und Modelle) automatisch an jeden Spieler.
+  aktiv: true
+  # Eingebauter kleiner Webserver für das Paket. Dieser Port muss auf dem Server erreichbar sein (freigeben!).
+  port: 8163
+  # Leer = die Adresse, mit der sich der Spieler verbunden hat. Sonst fester Name oder feste IP des Servers,
+  # z. B. wenn die Spieler über eine Domain mit SRV-Eintrag kommen, die auf einen anderen Rechner zeigt.
+  adresse: ""
+  # Wenn du das Paket woanders hochlädst (z. B. eigener Webspace), hier die direkte Download-Adresse eintragen.
+  # Dann wird der eingebaute Webserver nicht benutzt und das ganze Paket kommt beim Beitreten.
+  url: ""
+  # true = Spieler müssen das Paket annehmen, sonst werden sie getrennt.
+  pflicht: false
+  # true = der Teil, der Notenblöcke und gewachste Kupfertüren umfärbt, kommt nur in der TechCore-Welt
+  # (beim Betreten und Verlassen lädt der Client kurz neu). false = alles beim Beitreten, dann sehen
+  # gewachste Kupfertüren in allen Welten wie TechCore-Code-Türen aus.
+  bloecke-nur-in-techcore-welt: true
+
+rechner:
+  # Preisgarantie (Christoph 13.12.2026): Der Preis, den ein Spieler beim Öffnen eines Angebots sieht
+  # (Bezahl- und Kaufknopf auf einer Webseite), gilt, solange er im selben Menü bleibt, höchstens so
+  # viele Minuten (1 bis 60). Wird es inzwischen billiger, gilt der niedrigere Preis. Danach oder nach dem
+  # Verlassen des Menüs gilt der aktuelle Preis und muss neu bestätigt werden.
+  preisgarantie-minuten: 5
+  # Steuer in Prozent auf Verkäufe über Webseiten (Christoph 13.12.2026: "2% wie überall auf dem Server",
+  # wie die Shopkiste). Der Käufer zahlt den vollen Preis, der Betreiber bekommt den Preis abzüglich Steuer,
+  # die Steuer verschwindet aus dem Spiel. Abgerundet (Kiezmark sind ganze Zahlen). Überweisungen in der
+  # Bank bleiben steuerfrei wie /pay. Erlaubt 0 bis 50.
+  steuer-prozent: 2

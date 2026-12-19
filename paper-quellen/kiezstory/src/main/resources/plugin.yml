@@ -1,0 +1,25 @@
+name: KiezStory
+version: '${version}'
+main: de.einfachgame.kiezstory.KiezStoryPlugin
+api-version: '26.3'
+author: EinfachGame
+description: 'TechCore-Spielmodus: bau den Kiez nach dem großen Stromausfall wieder auf. KiezCraft-Fassung mit eigener Welt und 512er-Feldern.'
+depend: [TechCore]
+softdepend: [PlaceholderAPI, TAB]
+commands:
+  techcore:
+    description: 'TechCore: deine Stadt, Besuche, Händler, Auftrag, Konto'
+    usage: '/techcore [verlassen|besuchen|besuch|shop|auftrag|anschluss|info|konto|pack|hilfe]'
+    permission: kiezstory.spielen
+permissions:
+  kiezstory.spielen:
+    description: 'TechCore spielen (/techcore)'
+    default: true
+  kiezstory.team:
+    description: 'Jede TechCore-Stadt besuchen, auch wenn Besuche abgelehnt sind'
+    default: op
+  kiezstory.admin:
+    description: 'TechCore-Verwaltung (/techcore admin), im Kreativ- oder Zuschauermodus ohne Feldschutz'
+    default: op
+    children:
+      kiezstory.team: true

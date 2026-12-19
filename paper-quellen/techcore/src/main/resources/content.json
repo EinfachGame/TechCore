@@ -1,0 +1,2164 @@
+{
+ "blocks": {
+  "generator": {
+   "kind": "GENERATOR",
+   "name": "TechCore-Generator",
+   "lore": "Erzeugt Strom aus Brennstoff. Rechtsklick öffnet die Oberfläche.",
+   "states": {
+    "": "minecraft:note_block[instrument=custom_head,note=1]"
+   }
+  },
+  "solar_generator": {
+   "kind": "SOLAR",
+   "name": "TechCore-Solargenerator",
+   "lore": "Erzeugt bei Tag Strom.",
+   "states": {
+    "": "minecraft:note_block[instrument=custom_head,note=2]"
+   }
+  },
+  "battery": {
+   "kind": "BATTERY",
+   "name": "TechCore-Akku",
+   "lore": "Speichert Strom und gibt ihn an Maschinen ab. Rechtsklick öffnet die Oberfläche.",
+   "states": {
+    "": "minecraft:note_block[instrument=custom_head,note=3]"
+   }
+  },
+  "cable": {
+   "kind": "CABLE",
+   "name": "TechCore-Kabel",
+   "lore": "Verbindet sich mit allen Nachbarn, die Strom nutzen oder liefern. Jede Verbindung sieht man als Arm.",
+   "states": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=4]",
+    "down=false,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=custom_head,note=5]",
+    "down=false,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=custom_head,note=6]",
+    "down=false,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=custom_head,note=7]",
+    "down=false,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=8]",
+    "down=false,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=custom_head,note=9]",
+    "down=false,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=custom_head,note=10]",
+    "down=false,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=custom_head,note=11]",
+    "down=false,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=12]",
+    "down=false,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=custom_head,note=13]",
+    "down=false,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=custom_head,note=14]",
+    "down=false,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=custom_head,note=15]",
+    "down=false,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=16]",
+    "down=false,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=custom_head,note=17]",
+    "down=false,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=custom_head,note=18]",
+    "down=false,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=custom_head,note=19]",
+    "down=false,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=20]",
+    "down=false,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=custom_head,note=21]",
+    "down=false,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=custom_head,note=22]",
+    "down=false,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=custom_head,note=23]",
+    "down=false,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=custom_head,note=24]",
+    "down=false,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=piglin,note=1]",
+    "down=false,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=piglin,note=2]",
+    "down=false,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=piglin,note=3]",
+    "down=false,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=piglin,note=4]",
+    "down=false,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=piglin,note=5]",
+    "down=false,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=piglin,note=6]",
+    "down=false,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=piglin,note=7]",
+    "down=false,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=piglin,note=8]",
+    "down=false,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=piglin,note=9]",
+    "down=false,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=piglin,note=10]",
+    "down=false,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=piglin,note=11]",
+    "down=true,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=piglin,note=12]",
+    "down=true,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=piglin,note=13]",
+    "down=true,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=piglin,note=14]",
+    "down=true,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=piglin,note=15]",
+    "down=true,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=piglin,note=16]",
+    "down=true,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=piglin,note=17]",
+    "down=true,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=piglin,note=18]",
+    "down=true,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=piglin,note=19]",
+    "down=true,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=piglin,note=20]",
+    "down=true,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=piglin,note=21]",
+    "down=true,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=piglin,note=22]",
+    "down=true,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=piglin,note=23]",
+    "down=true,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=piglin,note=24]",
+    "down=true,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=wither_skeleton,note=1]",
+    "down=true,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=wither_skeleton,note=2]",
+    "down=true,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=wither_skeleton,note=3]",
+    "down=true,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=wither_skeleton,note=4]",
+    "down=true,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=wither_skeleton,note=5]",
+    "down=true,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=wither_skeleton,note=6]",
+    "down=true,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=wither_skeleton,note=7]",
+    "down=true,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=wither_skeleton,note=8]",
+    "down=true,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=wither_skeleton,note=9]",
+    "down=true,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=wither_skeleton,note=10]",
+    "down=true,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=wither_skeleton,note=11]",
+    "down=true,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=wither_skeleton,note=12]",
+    "down=true,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=wither_skeleton,note=13]",
+    "down=true,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=wither_skeleton,note=14]",
+    "down=true,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=wither_skeleton,note=15]",
+    "down=true,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=wither_skeleton,note=16]",
+    "down=true,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=wither_skeleton,note=17]",
+    "down=true,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=wither_skeleton,note=18]",
+    "down=true,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=wither_skeleton,note=19]"
+   }
+  },
+  "crusher": {
+   "kind": "CRUSHER",
+   "name": "TechCore-Erz-Crusher",
+   "lore": "Verarbeitet Erz zu Barren. Es gibt keine Verdopplung. Braucht Strom.",
+   "states": {
+    "": "minecraft:note_block[instrument=wither_skeleton,note=20]"
+   }
+  },
+  "electric_furnace": {
+   "kind": "FURNACE",
+   "name": "TechCore-Elektroofen",
+   "lore": "Schmilzt Gegenstände mit Strom.",
+   "states": {
+    "": "minecraft:note_block[instrument=wither_skeleton,note=21]"
+   }
+  },
+  "machine_casing": {
+   "kind": "DECOR",
+   "name": "Maschinengehäuse",
+   "lore": "Deko: Maschinengehäuse.",
+   "states": {
+    "": "minecraft:note_block[instrument=wither_skeleton,note=22]"
+   }
+  },
+  "code_chest": {
+   "kind": "CODE_CHEST",
+   "name": "Zahlencode-Kiste",
+   "lore": "27 Plätze mit Zahlenschloss. Beim ersten Öffnen legst du den Code fest. Abbauen nur entsperrt; Trichter kommen nicht heran.",
+   "states": {
+    "facing=north,open=false": "minecraft:note_block[instrument=wither_skeleton,note=23]",
+    "facing=north,open=true": "minecraft:note_block[instrument=wither_skeleton,note=24]",
+    "facing=east,open=false": "minecraft:note_block[instrument=dragon,note=1]",
+    "facing=east,open=true": "minecraft:note_block[instrument=dragon,note=2]",
+    "facing=south,open=false": "minecraft:note_block[instrument=dragon,note=3]",
+    "facing=south,open=true": "minecraft:note_block[instrument=dragon,note=4]",
+    "facing=west,open=false": "minecraft:note_block[instrument=dragon,note=5]",
+    "facing=west,open=true": "minecraft:note_block[instrument=dragon,note=6]"
+   }
+  },
+  "industrial_code_chest": {
+   "kind": "CODE_CHEST",
+   "name": "Industrie-Codekiste",
+   "lore": "Wie die Zahlencode-Kiste, aber 54 Plätze.",
+   "states": {
+    "facing=north,open=false": "minecraft:note_block[instrument=dragon,note=7]",
+    "facing=north,open=true": "minecraft:note_block[instrument=dragon,note=8]",
+    "facing=east,open=false": "minecraft:note_block[instrument=dragon,note=9]",
+    "facing=east,open=true": "minecraft:note_block[instrument=dragon,note=10]",
+    "facing=south,open=false": "minecraft:note_block[instrument=dragon,note=11]",
+    "facing=south,open=true": "minecraft:note_block[instrument=dragon,note=12]",
+    "facing=west,open=false": "minecraft:note_block[instrument=dragon,note=13]",
+    "facing=west,open=true": "minecraft:note_block[instrument=dragon,note=14]"
+   }
+  },
+  "nuke": {
+   "kind": "NUKE",
+   "name": "Atombombe",
+   "lore": "Riesige Explosion (Radius 36) mit Krater, Feuer und Pilzwolke. Startcode festlegen, mit Code scharf schalten (15 s Countdown), mit Code wieder entschärfen. Nur wenn die Spielregel tntExplodes an ist.",
+   "states": {
+    "": "minecraft:note_block[instrument=dragon,note=15]"
+   }
+  },
+  "fluid_pipe": {
+   "kind": "PIPE",
+   "name": "TechCore-Flüssigkeitsrohr",
+   "lore": "Leitet Wasser, Lava und Dampf. Verbindet sich mit Tanks, Pumpen, Kesseln und Turbinen. Pro Rohrstrang nur eine Sorte.",
+   "states": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=dragon,note=16]",
+    "down=false,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=dragon,note=17]",
+    "down=false,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=dragon,note=18]",
+    "down=false,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=dragon,note=19]",
+    "down=false,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=dragon,note=20]",
+    "down=false,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=dragon,note=21]",
+    "down=false,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=dragon,note=22]",
+    "down=false,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=dragon,note=23]",
+    "down=false,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=dragon,note=24]",
+    "down=false,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=creeper,note=1]",
+    "down=false,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=creeper,note=2]",
+    "down=false,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=creeper,note=3]",
+    "down=false,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=creeper,note=4]",
+    "down=false,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=creeper,note=5]",
+    "down=false,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=creeper,note=6]",
+    "down=false,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=creeper,note=7]",
+    "down=false,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=creeper,note=8]",
+    "down=false,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=creeper,note=9]",
+    "down=false,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=creeper,note=10]",
+    "down=false,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=creeper,note=11]",
+    "down=false,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=creeper,note=12]",
+    "down=false,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=creeper,note=13]",
+    "down=false,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=creeper,note=14]",
+    "down=false,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=creeper,note=15]",
+    "down=false,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=creeper,note=16]",
+    "down=false,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=creeper,note=17]",
+    "down=false,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=creeper,note=18]",
+    "down=false,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=creeper,note=19]",
+    "down=false,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=creeper,note=20]",
+    "down=false,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=creeper,note=21]",
+    "down=false,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=creeper,note=22]",
+    "down=false,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=creeper,note=23]",
+    "down=true,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=creeper,note=24]",
+    "down=true,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=1]",
+    "down=true,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=2]",
+    "down=true,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=3]",
+    "down=true,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=4]",
+    "down=true,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=5]",
+    "down=true,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=6]",
+    "down=true,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=7]",
+    "down=true,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=8]",
+    "down=true,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=9]",
+    "down=true,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=10]",
+    "down=true,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=11]",
+    "down=true,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=12]",
+    "down=true,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=13]",
+    "down=true,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=14]",
+    "down=true,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=15]",
+    "down=true,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=16]",
+    "down=true,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=17]",
+    "down=true,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=18]",
+    "down=true,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=19]",
+    "down=true,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=20]",
+    "down=true,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=skeleton,note=21]",
+    "down=true,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=skeleton,note=22]",
+    "down=true,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=skeleton,note=23]",
+    "down=true,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=skeleton,note=24]",
+    "down=true,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=zombie,note=1]",
+    "down=true,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=zombie,note=2]",
+    "down=true,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=zombie,note=3]",
+    "down=true,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=zombie,note=4]",
+    "down=true,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=zombie,note=5]",
+    "down=true,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=zombie,note=6]",
+    "down=true,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=zombie,note=7]"
+   }
+  },
+  "pump": {
+   "kind": "WATER_PUMP",
+   "name": "TechCore-Pumpe",
+   "lore": "Auf Wasser oder Lava setzen. Pumpt in Rohre, Tanks und Maschinen daneben. 10 Strom je Schritt.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=zombie,note=8]",
+    "facing=east": "minecraft:note_block[instrument=zombie,note=9]",
+    "facing=south": "minecraft:note_block[instrument=zombie,note=10]",
+    "facing=west": "minecraft:note_block[instrument=zombie,note=11]"
+   }
+  },
+  "oil_pump": {
+   "kind": "OIL_PUMP",
+   "name": "Öl-Pumpe",
+   "lore": "Fördert Rohöl aus dem Vorkommen ihres Chunks (Strom: 20/Tick). Gibt es an Rohre/Tanks daneben.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=zombie,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=zombie,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=zombie,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=zombie,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=zombie,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=zombie,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=zombie,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=zombie,note=19]"
+   }
+  },
+  "oil_derrick": {
+   "kind": "OIL_PUMP",
+   "name": "Ölbohrturm",
+   "lore": "Großer Bohrturm: fördert fast dreimal so viel (Strom: 60/Tick).",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=zombie,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=zombie,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=zombie,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=zombie,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=zombie,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=3]"
+   }
+  },
+  "oil_scanner": {
+   "kind": "OIL_SCANNER",
+   "name": "Öl-Erkennungsmaschine",
+   "lore": "Rechtsklick (2.000 Energie): Öl im Chunk und das größte Vorkommen in 5 Chunks Umkreis mit Richtung.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=11]"
+   }
+  },
+  "oil_storage": {
+   "kind": "STORAGE",
+   "name": "Öl-Speicher",
+   "lore": "Speichert 128 Eimer einer Flüssigkeit. Komparator zeigt den Füllstand.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=19]"
+   }
+  },
+  "gas_station_tank": {
+   "kind": "STORAGE",
+   "name": "Benzintank",
+   "lore": "Speichert 32 Eimer – der Vorrat für Zapfsäulen daneben.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_weathered,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_weathered,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=3]"
+   }
+  },
+  "oil_barrel": {
+   "kind": "STORAGE",
+   "name": "Ölfass",
+   "lore": "Kleiner Speicher (4 Eimer), auch als Deko.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=11]"
+   }
+  },
+  "refinery": {
+   "kind": "REFINERY",
+   "name": "Öl-Raffinerie",
+   "lore": "Rohöl -> Benzin (oben), Diesel (links), Schmieröl (rechts), Kunststoff und Teer. Im Menü \"Ziel\" wählen: alles oder nur eine Sorte (dann mehr davon). Strom 40/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=19]"
+   }
+  },
+  "gas_pump": {
+   "kind": "GAS_PUMP",
+   "name": "Benzin-Zapfsäule",
+   "lore": "Tankt Sportwagen bis 4 Blöcke entfernt; Benzin aus einem Tank daneben/darunter.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_oxidized,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_oxidized,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_exposed,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=3]"
+   }
+  },
+  "diesel_pump": {
+   "kind": "GAS_PUMP",
+   "name": "Diesel-Zapfsäule",
+   "lore": "Tankt Dieselloks und Kanister; Diesel aus einem Tank daneben/darunter.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet_exposed,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet_exposed,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet_exposed,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet_exposed,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet_exposed,note=11]"
+   }
+  },
+  "oil_terminal": {
+   "kind": "TERMINAL",
+   "name": "Öl-Transportterminal",
+   "lore": "Rechtsklick: Zustand aller Öl-Anlagen im Umkreis von 24 Blöcken.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=trumpet_exposed,note=12]",
+    "facing=east": "minecraft:note_block[instrument=trumpet_exposed,note=13]",
+    "facing=south": "minecraft:note_block[instrument=trumpet_exposed,note=14]",
+    "facing=west": "minecraft:note_block[instrument=trumpet_exposed,note=15]"
+   }
+  },
+  "station_terminal": {
+   "kind": "TERMINAL",
+   "name": "Tankstellen-Terminal",
+   "lore": "Rechtsklick: Vorrat und Absatz aller Zapfsäulen und Tanks in der Nähe.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=trumpet_exposed,note=16]",
+    "facing=east": "minecraft:note_block[instrument=trumpet_exposed,note=17]",
+    "facing=south": "minecraft:note_block[instrument=trumpet_exposed,note=18]",
+    "facing=west": "minecraft:note_block[instrument=trumpet_exposed,note=19]"
+   }
+  },
+  "station_roof": {
+   "kind": "DECOR",
+   "name": "Tankstellen-Dach",
+   "lore": "Leuchtendes Tankstellendach.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet_exposed,note=20]"
+   }
+  },
+  "station_sign": {
+   "kind": "DECOR",
+   "name": "Tankstellen-Schild",
+   "lore": "Leuchtendes Tankstellen-Schild.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet_exposed,note=21]"
+   }
+  },
+  "asphalt": {
+   "kind": "DECOR",
+   "name": "Asphalt",
+   "lore": "Straße: man (und Autos) sind darauf schneller.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet_exposed,note=22]"
+   }
+  },
+  "reactor_crystal_ore": {
+   "kind": "ORE",
+   "name": "Reaktorkristall-Erz",
+   "lore": "Sehr selten, nur tief im Tiefenschiefer. Braucht eine Diamantspitzhacke.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet_exposed,note=23]"
+   }
+  },
+  "reactor_casing": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktor-Gehäuse",
+   "lore": "Hülle des Reaktors (Wände und Kanten).",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet_exposed,note=24]"
+   }
+  },
+  "reactor_reinforced": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktor-Verstärkung",
+   "lore": "Verstärkte Hülle: hält Explosionen aus, speichert mehr Wärme.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=1]"
+   }
+  },
+  "reactor_core": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktor-Kern",
+   "lore": "Ins Innere: macht 40 Wärme je Tick (mit Brennstoff).",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=2]"
+   }
+  },
+  "reactor_control_rod": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktor-Steuerstab",
+   "lore": "Ins Innere: ein Stab regelt einen Kern.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=3]"
+   }
+  },
+  "reactor_coolant_tube": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktor-Kühlrohr",
+   "lore": "Ins Innere: kühlt 8 Wärme je Tick (mit Wasser).",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=4]"
+   }
+  },
+  "reactor_heat_exchanger": {
+   "kind": "REACTOR_PART",
+   "name": "Wärmetauscher",
+   "lore": "Ins Innere: kühlt 16 Wärme je Tick (mit Wasser).",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=5]"
+   }
+  },
+  "reactor_debris": {
+   "kind": "REACTOR_PART",
+   "name": "Reaktorschutt",
+   "lore": "Reaktorschutt nach einem Störfall. Heiß! Abbauen und Reaktor neu aufbauen.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=6]"
+   }
+  },
+  "reactor_emergency_stop": {
+   "kind": "REACTOR_EMERGENCY",
+   "name": "Reaktor-Notabschaltung",
+   "lore": "In die Wand: Rechtsklick oder Redstone schaltet alle Reaktoren in der Nähe ab.",
+   "states": {
+    "": "minecraft:note_block[instrument=trumpet,note=7]"
+   }
+  },
+  "reactor_controller": {
+   "kind": "REACTOR_CONTROLLER",
+   "name": "Reaktor-Kontrollblock",
+   "lore": "In eine Wand (Bildschirm nach außen). Prüft den Aufbau und steuert den Reaktor.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet,note=8]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet,note=9]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet,note=10]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet,note=11]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet,note=12]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet,note=13]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet,note=14]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet,note=15]"
+   }
+  },
+  "reactor_inlet": {
+   "kind": "REACTOR_PORT",
+   "name": "Kühlwasser-Einlass",
+   "lore": "In die Wand: nimmt Kühlwasser aus einem Rohr davor (kein Strom nötig).",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet,note=16]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=trumpet,note=17]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=trumpet,note=18]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=trumpet,note=19]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=trumpet,note=20]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=trumpet,note=21]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=trumpet,note=22]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=trumpet,note=23]"
+   }
+  },
+  "reactor_outlet": {
+   "kind": "REACTOR_PORT",
+   "name": "Dampf-Auslass",
+   "lore": "In die Wand: gibt Dampf an Rohre oder Reaktorturbinen daneben.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=trumpet,note=24]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=pling,note=1]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=pling,note=2]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=pling,note=3]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=pling,note=4]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=pling,note=5]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=pling,note=6]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=pling,note=7]"
+   }
+  },
+  "reactor_turbine": {
+   "kind": "REACTOR_TURBINE",
+   "name": "Reaktorturbine mit Generator",
+   "lore": "Dampf -> Strom (1 mB = 2,5 Energie, bis 400 mB/Tick). Kondenswasser kommt unten heraus.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=pling,note=8]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=pling,note=9]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=pling,note=10]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=pling,note=11]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=pling,note=12]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=pling,note=13]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=pling,note=14]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=pling,note=15]"
+   }
+  },
+  "reactor_terminal": {
+   "kind": "REACTOR_TERMINAL",
+   "name": "Reaktor-Kontrollterminal",
+   "lore": "Öffnet die Reaktorsteuerung des nächsten Reaktors (16 Blöcke).",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=pling,note=16]",
+    "facing=east": "minecraft:note_block[instrument=pling,note=17]",
+    "facing=south": "minecraft:note_block[instrument=pling,note=18]",
+    "facing=west": "minecraft:note_block[instrument=pling,note=19]"
+   }
+  },
+  "gas_pipe": {
+   "kind": "GAS_PIPE",
+   "name": "Gasrohr",
+   "lore": "Leitet nur Gase (Erdgas, Industriegas, Brenngas, Flüssiggas, Dampf) – viermal so schnell wie ein normales Rohr.",
+   "states": {
+    "down=false,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=pling,note=20]",
+    "down=false,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=pling,note=21]",
+    "down=false,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=pling,note=22]",
+    "down=false,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=pling,note=23]",
+    "down=false,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=pling,note=24]",
+    "down=false,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=banjo,note=1]",
+    "down=false,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=banjo,note=2]",
+    "down=false,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=banjo,note=3]",
+    "down=false,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=banjo,note=4]",
+    "down=false,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=banjo,note=5]",
+    "down=false,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=banjo,note=6]",
+    "down=false,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=banjo,note=7]",
+    "down=false,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=banjo,note=8]",
+    "down=false,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=banjo,note=9]",
+    "down=false,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=banjo,note=10]",
+    "down=false,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=banjo,note=11]",
+    "down=false,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=banjo,note=12]",
+    "down=false,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=banjo,note=13]",
+    "down=false,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=banjo,note=14]",
+    "down=false,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=banjo,note=15]",
+    "down=false,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=banjo,note=16]",
+    "down=false,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=banjo,note=17]",
+    "down=false,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=banjo,note=18]",
+    "down=false,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=banjo,note=19]",
+    "down=false,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=banjo,note=20]",
+    "down=false,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=banjo,note=21]",
+    "down=false,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=banjo,note=22]",
+    "down=false,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=banjo,note=23]",
+    "down=false,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=banjo,note=24]",
+    "down=false,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=bit,note=1]",
+    "down=false,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=bit,note=2]",
+    "down=false,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=bit,note=3]",
+    "down=true,east=false,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=bit,note=4]",
+    "down=true,east=false,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=bit,note=5]",
+    "down=true,east=false,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=bit,note=6]",
+    "down=true,east=false,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=bit,note=7]",
+    "down=true,east=false,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=bit,note=8]",
+    "down=true,east=false,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=bit,note=9]",
+    "down=true,east=false,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=bit,note=10]",
+    "down=true,east=false,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=bit,note=11]",
+    "down=true,east=false,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=bit,note=12]",
+    "down=true,east=false,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=bit,note=13]",
+    "down=true,east=false,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=bit,note=14]",
+    "down=true,east=false,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=bit,note=15]",
+    "down=true,east=false,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=bit,note=16]",
+    "down=true,east=false,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=bit,note=17]",
+    "down=true,east=false,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=bit,note=18]",
+    "down=true,east=false,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=bit,note=19]",
+    "down=true,east=true,north=false,south=false,up=false,west=false": "minecraft:note_block[instrument=bit,note=20]",
+    "down=true,east=true,north=false,south=false,up=false,west=true": "minecraft:note_block[instrument=bit,note=21]",
+    "down=true,east=true,north=false,south=false,up=true,west=false": "minecraft:note_block[instrument=bit,note=22]",
+    "down=true,east=true,north=false,south=false,up=true,west=true": "minecraft:note_block[instrument=bit,note=23]",
+    "down=true,east=true,north=false,south=true,up=false,west=false": "minecraft:note_block[instrument=bit,note=24]",
+    "down=true,east=true,north=false,south=true,up=false,west=true": "minecraft:note_block[instrument=didgeridoo,note=1]",
+    "down=true,east=true,north=false,south=true,up=true,west=false": "minecraft:note_block[instrument=didgeridoo,note=2]",
+    "down=true,east=true,north=false,south=true,up=true,west=true": "minecraft:note_block[instrument=didgeridoo,note=3]",
+    "down=true,east=true,north=true,south=false,up=false,west=false": "minecraft:note_block[instrument=didgeridoo,note=4]",
+    "down=true,east=true,north=true,south=false,up=false,west=true": "minecraft:note_block[instrument=didgeridoo,note=5]",
+    "down=true,east=true,north=true,south=false,up=true,west=false": "minecraft:note_block[instrument=didgeridoo,note=6]",
+    "down=true,east=true,north=true,south=false,up=true,west=true": "minecraft:note_block[instrument=didgeridoo,note=7]",
+    "down=true,east=true,north=true,south=true,up=false,west=false": "minecraft:note_block[instrument=didgeridoo,note=8]",
+    "down=true,east=true,north=true,south=true,up=false,west=true": "minecraft:note_block[instrument=didgeridoo,note=9]",
+    "down=true,east=true,north=true,south=true,up=true,west=false": "minecraft:note_block[instrument=didgeridoo,note=10]",
+    "down=true,east=true,north=true,south=true,up=true,west=true": "minecraft:note_block[instrument=didgeridoo,note=11]"
+   }
+  },
+  "gas_detector": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Detektor",
+   "lore": "Rechtsklick (2.000 Strom): Gas im Chunk und die größte Lagerstätte in 6 Chunks Umkreis.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=didgeridoo,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=didgeridoo,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=didgeridoo,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=didgeridoo,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=didgeridoo,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=didgeridoo,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=didgeridoo,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=didgeridoo,note=19]"
+   }
+  },
+  "gas_well": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Pumpe",
+   "lore": "Fördert Erdgas aus der Gaslagerstätte des Chunks (selten, erschöpfbar). Strom 20/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=didgeridoo,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=didgeridoo,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=didgeridoo,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=didgeridoo,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=didgeridoo,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=cow_bell,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=cow_bell,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=cow_bell,note=3]"
+   }
+  },
+  "gas_rig": {
+   "kind": "GAS_MACHINE",
+   "name": "Gasbohrturm",
+   "lore": "Großer Gasbohrturm: dreifache Förderung, Strom 50/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=cow_bell,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=cow_bell,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=cow_bell,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=cow_bell,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=cow_bell,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=cow_bell,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=cow_bell,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=cow_bell,note=11]"
+   }
+  },
+  "gas_compressor": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Kompressor",
+   "lore": "500 mB Brenngas -> 250 mB Flüssiggas (2 s). Strom 25/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=cow_bell,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=cow_bell,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=cow_bell,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=cow_bell,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=cow_bell,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=cow_bell,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=cow_bell,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=cow_bell,note=19]"
+   }
+  },
+  "self_gas_compressor": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Kompressor (Eigenantrieb)",
+   "lore": "Wie der Gas-Kompressor, verbrennt aber 3 mB Brenngas je Tick statt Strom.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=cow_bell,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=cow_bell,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=cow_bell,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=cow_bell,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=cow_bell,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=3]"
+   }
+  },
+  "gas_refinery": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Raffinerie",
+   "lore": "1.000 mB Erdgas -> 450 Industriegas (oben) + 450 Brenngas (Seiten) + Chemische Rohstoffe (Kiste darunter). Strom 30/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=11]"
+   }
+  },
+  "gas_distributor": {
+   "kind": "GAS_MACHINE",
+   "name": "Gas-Verteiler",
+   "lore": "Verteilt Gas reihum gleichmäßig auf alle anderen Seiten.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=19]"
+   }
+  },
+  "fuel_distributor": {
+   "kind": "GAS_MACHINE",
+   "name": "Brennstoff-Verteiler",
+   "lore": "Verteilt Rohöl, Benzin, Diesel und Gase reihum auf alle anderen Seiten.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=iron_xylophone,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=iron_xylophone,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=xylophone,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=xylophone,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=xylophone,note=3]"
+   }
+  },
+  "gas_storage": {
+   "kind": "STORAGE",
+   "name": "Gasspeicher",
+   "lore": "Speichert 64 Eimer Gas. Komparator zeigt den Füllstand.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=xylophone,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=xylophone,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=xylophone,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=xylophone,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=xylophone,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=xylophone,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=xylophone,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=xylophone,note=11]"
+   }
+  },
+  "industrial_fuel_tank": {
+   "kind": "STORAGE",
+   "name": "Industrie-Treibstofftank",
+   "lore": "Riesiger Tank: 256 Eimer einer Flüssigkeit.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=xylophone,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=xylophone,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=xylophone,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=xylophone,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=xylophone,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=xylophone,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=xylophone,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=xylophone,note=19]"
+   }
+  },
+  "gas_terminal": {
+   "kind": "TERMINAL",
+   "name": "Gas-Kontrollterminal",
+   "lore": "Rechtsklick: Zustand aller Gas-Anlagen im Umkreis von 24 Blöcken.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=xylophone,note=20]",
+    "facing=east": "minecraft:note_block[instrument=xylophone,note=21]",
+    "facing=south": "minecraft:note_block[instrument=xylophone,note=22]",
+    "facing=west": "minecraft:note_block[instrument=xylophone,note=23]"
+   }
+  },
+  "power_plant_terminal": {
+   "kind": "TERMINAL",
+   "name": "Kraftwerks-Kontrollterminal",
+   "lore": "Rechtsklick: alle Stromerzeuger im Umkreis mit Leistung und Gesamtleistung.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=xylophone,note=24]",
+    "facing=east": "minecraft:note_block[instrument=chime,note=1]",
+    "facing=south": "minecraft:note_block[instrument=chime,note=2]",
+    "facing=west": "minecraft:note_block[instrument=chime,note=3]"
+   }
+  },
+  "oil_generator": {
+   "kind": "FUEL_GENERATOR",
+   "name": "Öl-Generator",
+   "lore": "Brennt Rohöl (8), Benzin (14) oder Diesel (16 Strom je mB). Bis 40 Strom/Tick, nur wenn der Strom gebraucht wird.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=chime,note=4]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=chime,note=5]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=chime,note=6]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=chime,note=7]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=chime,note=8]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=chime,note=9]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=chime,note=10]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=chime,note=11]"
+   }
+  },
+  "gas_generator": {
+   "kind": "FUEL_GENERATOR",
+   "name": "Gas-Generator",
+   "lore": "Brennt Erdgas (6), Brenngas (12) oder Flüssiggas (24 Strom je mB). Bis 60 Strom/Tick.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=chime,note=12]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=chime,note=13]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=chime,note=14]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=chime,note=15]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=chime,note=16]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=chime,note=17]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=chime,note=18]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=chime,note=19]"
+   }
+  },
+  "self_oil_pump": {
+   "kind": "OIL_PUMP",
+   "name": "Öl-Pumpe (Eigenantrieb)",
+   "lore": "Öl-Pumpe ohne Strom: verbrennt dafür 10 % des geförderten Öls.",
+   "states": {
+    "facing=north,powered=false": "minecraft:note_block[instrument=chime,note=20]",
+    "facing=north,powered=true": "minecraft:note_block[instrument=chime,note=21]",
+    "facing=east,powered=false": "minecraft:note_block[instrument=chime,note=22]",
+    "facing=east,powered=true": "minecraft:note_block[instrument=chime,note=23]",
+    "facing=south,powered=false": "minecraft:note_block[instrument=chime,note=24]",
+    "facing=south,powered=true": "minecraft:note_block[instrument=guitar,note=1]",
+    "facing=west,powered=false": "minecraft:note_block[instrument=guitar,note=2]",
+    "facing=west,powered=true": "minecraft:note_block[instrument=guitar,note=3]"
+   }
+  },
+  "power_meter": {
+   "kind": "POWER_METER",
+   "name": "TechCore-Stromzähler",
+   "lore": "Verkauft Strom an einen anderen Spieler. Hinten rein, vorne raus. Der Kunde bezahlt pro 100 Strom automatisch vom Konto.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=4]",
+    "facing=east": "minecraft:note_block[instrument=guitar,note=5]",
+    "facing=south": "minecraft:note_block[instrument=guitar,note=6]",
+    "facing=west": "minecraft:note_block[instrument=guitar,note=7]"
+   }
+  },
+  "atm": {
+   "kind": "ATM",
+   "name": "TechCore-Bankautomat",
+   "lore": "Rechtsklick mit Erzen, Barren oder Edelsteinen: zahlt sie als Groschen auf dein Konto ein. Leere Hand: Kontostand. Schleichen: Kurse.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=8]",
+    "facing=east": "minecraft:note_block[instrument=guitar,note=9]",
+    "facing=south": "minecraft:note_block[instrument=guitar,note=10]",
+    "facing=west": "minecraft:note_block[instrument=guitar,note=11]"
+   }
+  },
+  "computer": {
+   "kind": "COMPUTER",
+   "name": "TechCore-PC",
+   "lore": "PC mit TechOS 2.0: Programme, Statistik, Browser, Bank. Braucht 100 Strom pro Sekunde und einen Funkmast mit Strom in höchstens 400 Blöcken.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=12]",
+    "facing=east": "minecraft:note_block[instrument=guitar,note=13]",
+    "facing=south": "minecraft:note_block[instrument=guitar,note=14]",
+    "facing=west": "minecraft:note_block[instrument=guitar,note=15]"
+   }
+  },
+  "industrial_computer": {
+   "kind": "COMPUTER",
+   "name": "Industrie-Computer",
+   "lore": "Schneller Rechner: 200 Programmschritte je Tick, 12 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=16]",
+    "facing=east": "minecraft:note_block[instrument=guitar,note=17]",
+    "facing=south": "minecraft:note_block[instrument=guitar,note=18]",
+    "facing=west": "minecraft:note_block[instrument=guitar,note=19]"
+   }
+  },
+  "laptop": {
+   "kind": "COMPUTER",
+   "name": "Laptop",
+   "lore": "Sparsamer Rechner: 25 Programmschritte je Tick, 2 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=20]",
+    "facing=east": "minecraft:note_block[instrument=guitar,note=21]",
+    "facing=south": "minecraft:note_block[instrument=guitar,note=22]",
+    "facing=west": "minecraft:note_block[instrument=guitar,note=23]"
+   }
+  },
+  "programming_terminal": {
+   "kind": "COMPUTER",
+   "name": "Programmier-Terminal",
+   "lore": "Rechner für Programme: 100 Schritte je Tick, 6 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=guitar,note=24]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=1]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=2]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=3]"
+   }
+  },
+  "internet_terminal": {
+   "kind": "COMPUTER",
+   "name": "Internet-Terminal",
+   "lore": "Öffentliches Terminal: nur Statistik, Browser und Bank. 3 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=4]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=5]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=6]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=7]"
+   }
+  },
+  "server_rack": {
+   "kind": "COMPUTER",
+   "name": "Server",
+   "lore": "Server für Programme rund um die Uhr: 400 Schritte je Tick, 15 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=8]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=9]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=10]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=11]"
+   }
+  },
+  "router": {
+   "kind": "NET_DEVICE",
+   "name": "Router",
+   "lore": "Bildet ein Netz (48 Blöcke) mit 20 Anfragen je Sekunde. Programme brauchen ihn für Netz-Bausteine. 4 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=12]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=13]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=14]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=15]"
+   }
+  },
+  "network_switch": {
+   "kind": "NET_DEVICE",
+   "name": "Netzwerk-Switch",
+   "lore": "+10 Anfragen je Sekunde für den Router in 16 Blöcken (höchstens 4). 2 Strom/Tick.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=16]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=17]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=18]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=19]"
+   }
+  },
+  "monitor": {
+   "kind": "NET_DEVICE",
+   "name": "Monitor",
+   "lore": "Zeigt Text aus Programmen. Rechtsklick: Monitor-Kanal. Braucht Strom und einen Router.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=20]",
+    "facing=east": "minecraft:note_block[instrument=bell,note=21]",
+    "facing=south": "minecraft:note_block[instrument=bell,note=22]",
+    "facing=west": "minecraft:note_block[instrument=bell,note=23]"
+   }
+  },
+  "keyboard": {
+   "kind": "NET_DEVICE",
+   "name": "Tastatur",
+   "lore": "Rechtsklick öffnet den Rechner daneben.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=bell,note=24]",
+    "facing=east": "minecraft:note_block[instrument=flute,note=1]",
+    "facing=south": "minecraft:note_block[instrument=flute,note=2]",
+    "facing=west": "minecraft:note_block[instrument=flute,note=3]"
+   }
+  },
+  "mouse": {
+   "kind": "NET_DEVICE",
+   "name": "Maus",
+   "lore": "Rechtsklick öffnet den Rechner daneben.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=flute,note=4]",
+    "facing=east": "minecraft:note_block[instrument=flute,note=5]",
+    "facing=south": "minecraft:note_block[instrument=flute,note=6]",
+    "facing=west": "minecraft:note_block[instrument=flute,note=7]"
+   }
+  },
+  "database": {
+   "kind": "NET_DEVICE",
+   "name": "Datenbank",
+   "lore": "Speichert bis 200 Einträge für Programme im Netz. Rechtsklick: Name und Belegung.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=flute,note=8]",
+    "facing=east": "minecraft:note_block[instrument=flute,note=9]",
+    "facing=south": "minecraft:note_block[instrument=flute,note=10]",
+    "facing=west": "minecraft:note_block[instrument=flute,note=11]"
+   }
+  },
+  "program_storage": {
+   "kind": "NET_DEVICE",
+   "name": "Programmspeicher",
+   "lore": "Speichert bis 32 Programme für alle Rechner im Netz.",
+   "states": {
+    "facing=north": "minecraft:note_block[instrument=flute,note=12]",
+    "facing=east": "minecraft:note_block[instrument=flute,note=13]",
+    "facing=south": "minecraft:note_block[instrument=flute,note=14]",
+    "facing=west": "minecraft:note_block[instrument=flute,note=15]"
+   }
+  }
+ },
+ "items": {
+  "plastic": {
+   "name": "Industrie-Kunststoff",
+   "lore": "Aus der Raffinerie. Für Kanister, Sportwagen und mehr."
+  },
+  "tar": {
+   "name": "Teer",
+   "lore": "Aus der Raffinerie. Mit Kies wird daraus Asphalt."
+  },
+  "canister": {
+   "name": "Kanister",
+   "lore": "10 Eimer. Schleichen + Rechtsklick auf Tank/Speicher/Raffinerie: füllen; Rechtsklick: ausgießen; auf Sportwagen oder Diesellok: tanken."
+  },
+  "sports_car": {
+   "name": "Sportwagen",
+   "lore": "Benzin-Sportwagen (bis ca. 90 km/h, 2 Plätze). W/S/A/D, Leertaste = Handbremse. Tanken an der Benzin-Zapfsäule oder mit Kanister."
+  },
+  "reactor_crystal": {
+   "name": "TechCore-Reaktorkristall",
+   "lore": "Sehr seltener, rein fiktiver Kristall tief unten (unter Y -40). Für Reaktorteile."
+  },
+  "reactor_fuel_cell": {
+   "name": "Reaktor-Brennelement",
+   "lore": "Brennstoff für den Reaktor (in die Plätze der Steuerung). Brennt langsam ab."
+  },
+  "chemical_feedstock": {
+   "name": "Chemische Rohstoffe",
+   "lore": "Aus der Gas-Raffinerie. 2 Stück = 3 Kunststoff; mit Kohle = Schwarzpulver."
+  },
+  "f1_car": {
+   "name": "Formel-1-Wagen",
+   "lore": "Formel-1-Rennwagen: 1 Platz, bis ca. 140 km/h, sehr starke Beschleunigung, hoher Verbrauch. Benzin (6 Eimer) an der Zapfsäule oder mit Kanister."
+  }
+ },
+ "recipes": [
+  {
+   "result": "generator",
+   "count": 1,
+   "pattern": [
+    "III",
+    "IFI",
+    "RRR"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "F": "minecraft:furnace",
+    "R": "minecraft:redstone"
+   }
+  },
+  {
+   "result": "solar_generator",
+   "count": 1,
+   "pattern": [
+    "GGG",
+    "CRC",
+    "III"
+   ],
+   "key": {
+    "G": "minecraft:glass",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot"
+   }
+  },
+  {
+   "result": "battery",
+   "count": 1,
+   "pattern": [
+    "ICI",
+    "CRC",
+    "ICI"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "R": "minecraft:redstone_block"
+   }
+  },
+  {
+   "result": "cable",
+   "count": 6,
+   "pattern": [
+    "CCC"
+   ],
+   "key": {
+    "C": "minecraft:copper_ingot"
+   }
+  },
+  {
+   "result": "crusher",
+   "count": 1,
+   "pattern": [
+    "III",
+    "CPC",
+    "RRR"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:cobblestone",
+    "P": "minecraft:piston",
+    "R": "minecraft:redstone"
+   }
+  },
+  {
+   "result": "electric_furnace",
+   "count": 1,
+   "pattern": [
+    "ICI",
+    "CFC",
+    "IRI"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:copper_ingot",
+    "F": "minecraft:furnace",
+    "R": "minecraft:redstone"
+   }
+  },
+  {
+   "result": "machine_casing",
+   "count": 4,
+   "pattern": [
+    "III",
+    "I I",
+    "III"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot"
+   }
+  },
+  {
+   "result": "code_chest",
+   "count": 1,
+   "pattern": [
+    "III",
+    "ICI",
+    "IBI"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:chest",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "industrial_code_chest",
+   "count": 1,
+   "pattern": [
+    "SSS",
+    "CBC",
+    "SSS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "C": "techcore:code_chest",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "nuke",
+   "count": 1,
+   "pattern": [
+    "TST",
+    "SCS",
+    "TBT"
+   ],
+   "key": {
+    "T": "minecraft:tnt",
+    "S": "minecraft:iron_ingot",
+    "C": "techcore:reactor_crystal",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "fluid_pipe",
+   "count": 8,
+   "pattern": [
+    "CKC"
+   ],
+   "key": {
+    "C": "minecraft:copper_ingot",
+    "K": "minecraft:dried_kelp"
+   }
+  },
+  {
+   "result": "pump",
+   "count": 1,
+   "pattern": [
+    "IPI",
+    "CMC",
+    "IBI"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "techcore:fluid_pipe",
+    "C": "minecraft:copper_ingot",
+    "M": "minecraft:piston",
+    "B": "minecraft:bucket"
+   }
+  },
+  {
+   "result": "oil_pump",
+   "count": 1,
+   "pattern": [
+    "SPS",
+    "GMG",
+    "SPS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "G": "minecraft:iron_ingot",
+    "M": "minecraft:piston"
+   }
+  },
+  {
+   "result": "oil_derrick",
+   "count": 1,
+   "pattern": [
+    "B B",
+    "BPB",
+    "SDS"
+   ],
+   "key": {
+    "B": "minecraft:iron_bars",
+    "P": "techcore:oil_pump",
+    "S": "minecraft:iron_ingot",
+    "D": "minecraft:diamond_pickaxe"
+   }
+  },
+  {
+   "result": "oil_scanner",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "CBC",
+    "SMS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:compass",
+    "B": "minecraft:comparator",
+    "M": "minecraft:iron_block"
+   }
+  },
+  {
+   "result": "oil_storage",
+   "count": 1,
+   "pattern": [
+    "SSS",
+    "TTT",
+    "SSS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "T": "minecraft:bucket"
+   }
+  },
+  {
+   "result": "gas_station_tank",
+   "count": 1,
+   "pattern": [
+    "S S",
+    "T T",
+    "SSS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "T": "minecraft:bucket"
+   }
+  },
+  {
+   "result": "oil_barrel",
+   "count": 1,
+   "pattern": [
+    "I",
+    "B",
+    "I"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:barrel"
+   }
+  },
+  {
+   "result": "refinery",
+   "count": 1,
+   "pattern": [
+    "TFT",
+    "BMB",
+    "SPS"
+   ],
+   "key": {
+    "T": "minecraft:bucket",
+    "F": "minecraft:blast_furnace",
+    "B": "minecraft:comparator",
+    "M": "minecraft:iron_block",
+    "S": "minecraft:iron_ingot",
+    "P": "techcore:fluid_pipe"
+   }
+  },
+  {
+   "result": "gas_pump",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SBS",
+    "SPS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "P": "techcore:fluid_pipe"
+   }
+  },
+  {
+   "result": "diesel_pump",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SBS",
+    "SCS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "C": "minecraft:coal"
+   }
+  },
+  {
+   "result": "oil_terminal",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "station_terminal",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SBS",
+    " R "
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "R": "minecraft:red_dye"
+   }
+  },
+  {
+   "result": "station_roof",
+   "count": 6,
+   "pattern": [
+    "SSS",
+    "GGG"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glowstone"
+   }
+  },
+  {
+   "result": "station_sign",
+   "count": 2,
+   "pattern": [
+    "RRR",
+    "RGR",
+    "RRR"
+   ],
+   "key": {
+    "R": "minecraft:red_concrete",
+    "G": "minecraft:glowstone"
+   }
+  },
+  {
+   "result": "asphalt",
+   "count": 8,
+   "pattern": [
+    "TGT",
+    "GGG",
+    "TGT"
+   ],
+   "key": {
+    "T": "techcore:tar",
+    "G": "minecraft:gravel"
+   }
+  },
+  {
+   "result": "reactor_casing",
+   "count": 4,
+   "pattern": [
+    "SLS",
+    "LCL",
+    "SLS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "L": "minecraft:iron_ingot",
+    "C": "minecraft:gray_concrete"
+   }
+  },
+  {
+   "result": "reactor_reinforced",
+   "count": 4,
+   "pattern": [
+    "OCO",
+    "COC",
+    "OCO"
+   ],
+   "key": {
+    "O": "minecraft:obsidian",
+    "C": "techcore:reactor_casing"
+   }
+  },
+  {
+   "result": "reactor_core",
+   "count": 1,
+   "pattern": [
+    "SKS",
+    "KCK",
+    "SKS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "K": "techcore:reactor_crystal",
+    "C": "techcore:reactor_casing"
+   }
+  },
+  {
+   "result": "reactor_control_rod",
+   "count": 2,
+   "pattern": [
+    "S",
+    "G",
+    "S"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:coal_block"
+   }
+  },
+  {
+   "result": "reactor_coolant_tube",
+   "count": 4,
+   "pattern": [
+    "C",
+    "P",
+    "C"
+   ],
+   "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "techcore:fluid_pipe"
+   }
+  },
+  {
+   "result": "reactor_heat_exchanger",
+   "count": 1,
+   "pattern": [
+    "CCC",
+    "PSP",
+    "CCC"
+   ],
+   "key": {
+    "C": "minecraft:copper_ingot",
+    "P": "techcore:fluid_pipe",
+    "S": "minecraft:iron_ingot"
+   }
+  },
+  {
+   "result": "reactor_emergency_stop",
+   "count": 1,
+   "pattern": [
+    "B",
+    "C"
+   ],
+   "key": {
+    "B": "minecraft:red_concrete",
+    "C": "techcore:reactor_casing"
+   }
+  },
+  {
+   "result": "reactor_controller",
+   "count": 1,
+   "pattern": [
+    "CGC",
+    "BKB",
+    "CRC"
+   ],
+   "key": {
+    "C": "techcore:reactor_casing",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "K": "techcore:reactor_crystal",
+    "R": "minecraft:redstone_block"
+   }
+  },
+  {
+   "result": "reactor_inlet",
+   "count": 1,
+   "pattern": [
+    "CPC",
+    "PMP",
+    "CPC"
+   ],
+   "key": {
+    "C": "techcore:reactor_casing",
+    "P": "techcore:fluid_pipe",
+    "M": "minecraft:piston"
+   }
+  },
+  {
+   "result": "reactor_outlet",
+   "count": 1,
+   "pattern": [
+    "CPC",
+    "P P",
+    "CPC"
+   ],
+   "key": {
+    "C": "techcore:reactor_casing",
+    "P": "techcore:fluid_pipe"
+   }
+  },
+  {
+   "result": "reactor_turbine",
+   "count": 1,
+   "pattern": [
+    "SBS",
+    "GTG",
+    "SCS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator",
+    "G": "minecraft:iron_block",
+    "T": "minecraft:blast_furnace",
+    "C": "techcore:cable"
+   }
+  },
+  {
+   "result": "reactor_terminal",
+   "count": 1,
+   "pattern": [
+    "CGC",
+    "CBC"
+   ],
+   "key": {
+    "C": "techcore:reactor_casing",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "gas_pipe",
+   "count": 3,
+   "pattern": [
+    "YPY"
+   ],
+   "key": {
+    "Y": "minecraft:yellow_dye",
+    "P": "techcore:fluid_pipe"
+   }
+  },
+  {
+   "result": "gas_detector",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "CBC",
+    "SMS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "minecraft:compass",
+    "B": "minecraft:comparator",
+    "M": "minecraft:glass_bottle"
+   }
+  },
+  {
+   "result": "gas_well",
+   "count": 1,
+   "pattern": [
+    "SPS",
+    "GMG",
+    "SVS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "G": "minecraft:iron_ingot",
+    "M": "minecraft:piston",
+    "V": "techcore:gas_pipe"
+   }
+  },
+  {
+   "result": "gas_rig",
+   "count": 1,
+   "pattern": [
+    "B B",
+    "BWB",
+    "SDS"
+   ],
+   "key": {
+    "B": "minecraft:iron_bars",
+    "W": "techcore:gas_well",
+    "S": "minecraft:iron_ingot",
+    "D": "minecraft:diamond_pickaxe"
+   }
+  },
+  {
+   "result": "gas_compressor",
+   "count": 1,
+   "pattern": [
+    "SPS",
+    "TMT",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "P": "minecraft:piston",
+    "T": "minecraft:bucket",
+    "M": "minecraft:piston",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "self_gas_compressor",
+   "count": 1,
+   "pattern": [
+    "F",
+    "C"
+   ],
+   "key": {
+    "F": "minecraft:blast_furnace",
+    "C": "techcore:gas_compressor"
+   }
+  },
+  {
+   "result": "gas_refinery",
+   "count": 1,
+   "pattern": [
+    "TGT",
+    "BMB",
+    "SPS"
+   ],
+   "key": {
+    "T": "minecraft:bucket",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "M": "minecraft:iron_block",
+    "S": "minecraft:iron_ingot",
+    "P": "techcore:gas_pipe"
+   }
+  },
+  {
+   "result": "gas_distributor",
+   "count": 1,
+   "pattern": [
+    " P ",
+    "PTP",
+    " P "
+   ],
+   "key": {
+    "P": "techcore:gas_pipe",
+    "T": "minecraft:bucket"
+   }
+  },
+  {
+   "result": "fuel_distributor",
+   "count": 1,
+   "pattern": [
+    " P ",
+    "PTP",
+    " P "
+   ],
+   "key": {
+    "P": "techcore:fluid_pipe",
+    "T": "minecraft:bucket"
+   }
+  },
+  {
+   "result": "gas_storage",
+   "count": 1,
+   "pattern": [
+    "SSS",
+    "TPT",
+    "SSS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "T": "minecraft:bucket",
+    "P": "techcore:gas_pipe"
+   }
+  },
+  {
+   "result": "industrial_fuel_tank",
+   "count": 1,
+   "pattern": [
+    "SOS",
+    "OSO",
+    "SOS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "O": "techcore:oil_storage"
+   }
+  },
+  {
+   "result": "gas_terminal",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SBS"
+   ],
+   "key": {
+    "S": "techcore:gas_pipe",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "power_plant_terminal",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "CBC"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "techcore:cable",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "oil_generator",
+   "count": 1,
+   "pattern": [
+    "SFS",
+    "PGP",
+    "SCS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "F": "minecraft:furnace",
+    "P": "techcore:fluid_pipe",
+    "G": "techcore:generator",
+    "C": "techcore:cable"
+   }
+  },
+  {
+   "result": "gas_generator",
+   "count": 1,
+   "pattern": [
+    "SFS",
+    "PGP",
+    "SCS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "F": "minecraft:blast_furnace",
+    "P": "techcore:gas_pipe",
+    "G": "techcore:generator",
+    "C": "techcore:cable"
+   }
+  },
+  {
+   "result": "self_oil_pump",
+   "count": 1,
+   "pattern": [
+    "F",
+    "P"
+   ],
+   "key": {
+    "F": "minecraft:furnace",
+    "P": "techcore:oil_pump"
+   }
+  },
+  {
+   "result": "power_meter",
+   "count": 1,
+   "pattern": [
+    "IGI",
+    "CKC",
+    "III"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "C": "techcore:cable",
+    "K": "minecraft:clock"
+   }
+  },
+  {
+   "result": "atm",
+   "count": 1,
+   "pattern": [
+    "IGI",
+    "RER",
+    "ICI"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "E": "minecraft:emerald",
+    "C": "minecraft:chest"
+   }
+  },
+  {
+   "result": "computer",
+   "count": 1,
+   "pattern": [
+    "GGG",
+    "GRG",
+    "ICI"
+   ],
+   "key": {
+    "G": "minecraft:glass_pane",
+    "R": "minecraft:redstone",
+    "I": "minecraft:iron_ingot",
+    "C": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "industrial_computer",
+   "count": 1,
+   "pattern": [
+    "SSS",
+    "CPC",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "C": "minecraft:comparator",
+    "P": "techcore:computer",
+    "B": "minecraft:redstone_block"
+   }
+  },
+  {
+   "result": "laptop",
+   "count": 1,
+   "pattern": [
+    "G",
+    "P",
+    "S"
+   ],
+   "key": {
+    "G": "minecraft:glass_pane",
+    "P": "techcore:computer",
+    "S": "minecraft:iron_ingot"
+   }
+  },
+  {
+   "result": "programming_terminal",
+   "count": 1,
+   "pattern": [
+    "GGG",
+    "BPB",
+    "SKS"
+   ],
+   "key": {
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator",
+    "P": "techcore:computer",
+    "S": "minecraft:iron_ingot",
+    "K": "techcore:keyboard"
+   }
+  },
+  {
+   "result": "internet_terminal",
+   "count": 1,
+   "pattern": [
+    "GGG",
+    "SPS",
+    "SAS"
+   ],
+   "key": {
+    "G": "minecraft:glass_pane",
+    "S": "minecraft:iron_ingot",
+    "P": "techcore:computer",
+    "A": "techcore:router"
+   }
+  },
+  {
+   "result": "server_rack",
+   "count": 1,
+   "pattern": [
+    "SBS",
+    "SIS",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator",
+    "I": "techcore:industrial_computer"
+   }
+  },
+  {
+   "result": "router",
+   "count": 1,
+   "pattern": [
+    " A ",
+    "SBS",
+    "SCS"
+   ],
+   "key": {
+    "A": "minecraft:copper_ingot",
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator",
+    "C": "techcore:cable"
+   }
+  },
+  {
+   "result": "network_switch",
+   "count": 1,
+   "pattern": [
+    "SSS",
+    "CBC"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "C": "techcore:cable",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "monitor",
+   "count": 1,
+   "pattern": [
+    "SGS",
+    "SGS",
+    " B "
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "G": "minecraft:glass_pane",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "keyboard",
+   "count": 1,
+   "pattern": [
+    "BBB",
+    "SRS"
+   ],
+   "key": {
+    "B": "minecraft:stone_button",
+    "S": "techcore:plastic",
+    "R": "minecraft:redstone"
+   }
+  },
+  {
+   "result": "mouse",
+   "count": 1,
+   "pattern": [
+    " B ",
+    "PRP"
+   ],
+   "key": {
+    "B": "minecraft:stone_button",
+    "P": "techcore:plastic",
+    "R": "minecraft:redstone"
+   }
+  },
+  {
+   "result": "database",
+   "count": 1,
+   "pattern": [
+    "SBS",
+    "SCS",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator",
+    "C": "minecraft:chest"
+   }
+  },
+  {
+   "result": "program_storage",
+   "count": 1,
+   "pattern": [
+    "SBS",
+    "BRB",
+    "SBS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator",
+    "R": "minecraft:redstone_block"
+   }
+  },
+  {
+   "result": "canister",
+   "count": 1,
+   "pattern": [
+    " I ",
+    "PRP",
+    "PPP"
+   ],
+   "key": {
+    "I": "minecraft:iron_nugget",
+    "P": "techcore:plastic",
+    "R": "minecraft:red_dye"
+   }
+  },
+  {
+   "result": "sports_car",
+   "count": 1,
+   "pattern": [
+    "GPG",
+    "SCS",
+    "PMP"
+   ],
+   "key": {
+    "G": "minecraft:glass_pane",
+    "P": "techcore:plastic",
+    "S": "minecraft:iron_ingot",
+    "M": "minecraft:piston",
+    "C": "minecraft:minecart"
+   }
+  },
+  {
+   "result": "reactor_fuel_cell",
+   "count": 1,
+   "pattern": [
+    "SKS",
+    "SKS",
+    "SKS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "K": "techcore:reactor_crystal"
+   }
+  },
+  {
+   "result": "f1_car",
+   "count": 1,
+   "pattern": [
+    "PCP",
+    "SMS",
+    "WGW"
+   ],
+   "key": {
+    "P": "techcore:plastic",
+    "C": "techcore:sports_car",
+    "S": "minecraft:iron_ingot",
+    "M": "minecraft:piston",
+    "W": "minecraft:black_dye",
+    "G": "minecraft:iron_block"
+   }
+  },
+  {
+   "result": "code_door",
+   "count": 1,
+   "pattern": [
+    "II",
+    "IB",
+    "II"
+   ],
+   "key": {
+    "I": "minecraft:iron_ingot",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "industrial_code_door",
+   "count": 1,
+   "pattern": [
+    "SS",
+    "SB",
+    "SS"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "reinforced_code_door",
+   "count": 1,
+   "pattern": [
+    "SO",
+    "DB",
+    "SO"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "O": "minecraft:obsidian",
+    "D": "techcore:industrial_code_door",
+    "B": "minecraft:comparator"
+   }
+  },
+  {
+   "result": "factory_code_door",
+   "count": 2,
+   "pattern": [
+    "SY",
+    "SB",
+    "SY"
+   ],
+   "key": {
+    "S": "minecraft:iron_ingot",
+    "Y": "minecraft:yellow_dye",
+    "B": "minecraft:comparator"
+   }
+  }
+ ],
+ "doors": {
+  "code_door": {
+   "carrier": "waxed_copper_door",
+   "name": "Zahlencode-Tür",
+   "lore": "Tür mit Zahlenschloss. Schließt nach der Autosperre-Zeit von selbst. Redstone nur, wenn der Besitzer es erlaubt."
+  },
+  "industrial_code_door": {
+   "carrier": "waxed_exposed_copper_door",
+   "name": "Industrie-Codetür",
+   "lore": "Codetür, doppelt so explosionsfest."
+  },
+  "reinforced_code_door": {
+   "carrier": "waxed_weathered_copper_door",
+   "name": "Verstärkte Codetür",
+   "lore": "Codetür, fast unzerstörbar durch Explosionen."
+  },
+  "factory_code_door": {
+   "carrier": "waxed_oxidized_copper_door",
+   "name": "Fabrik-Codetür",
+   "lore": "Große Fabriktür: Mehrere nebeneinander öffnen sich zusammen (bis 2 Flügel je Seite)."
+  }
+ }
+}

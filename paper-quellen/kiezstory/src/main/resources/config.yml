@@ -1,0 +1,39 @@
+# KiezStory – Einstellungen (KiezCraft-Fassung)
+
+# /techcore verlassen bringt dich an die Stelle zurück, an der du vor dem Betreten warst.
+# Nur wenn die nicht bekannt ist, geht es an den Spawn dieser Welt:
+hauptwelt: world
+# Name der TechCore-Welt (wird beim ersten Start automatisch erstellt).
+# Muss auch in plugins/TechCore/config.yml unter "welten" stehen (KiezStory meldet sie zusätzlich selbst an).
+welt-name: techcore
+
+# Kiezmark, die jeder Spieler beim ersten Betreten bekommt.
+# Kiezmark liegen auf dem TechCore-Konto und gelten nur im TechCore-Modus (kein Tausch mit Groschen).
+start-kiezmark: 100
+
+# Steuern: alle X Sekunden zahlt jeder Einwohner Y Kiezmark (nur solange du in der TechCore-Welt bist)
+steuer-intervall-sekunden: 300
+steuer-pro-einwohner: 1
+
+# Einwohner pro versorgtem Gebäude (alte Wohntürme / gekaufte Wohntürme / selbst gebaute Gebäude)
+# Für jedes abgeschlossene Kapitel kommen pro Gebäude 2 Einwohner dazu (mehr Funktionen = mehr Einwohner)
+einwohner-pro-haus: 12
+einwohner-pro-neubau: 20
+einwohner-pro-eigenbau: 8
+# So viele eigene Gebäude (mit gekauftem Hausanschluss) darf jeder Spieler anmelden
+max-eigenbauten: 10
+
+# So viel Strom zieht jedes versorgte Gebäude alle 5 Sekunden aus dem Netz
+# (ein Generator macht beim Brennen 500 Strom in 5 Sekunden)
+haus-strom-pro-pruefung: 60
+
+# Preis für einen neuen Wohnturm – wird mit jedem gekauften Haus teurer
+neubau-preis: 800
+neubau-preis-anstieg: 300
+
+# Tag-Nacht-Wechsel in der TechCore-Welt (nachts sieht man das Neon am besten)
+tag-nacht-zyklus: true
+
+# Eigene Seitenleiste: auto = nur wenn das Plugin TAB fehlt (sonst zeigt TAB die Werte über %techcore_...%),
+# an = immer, aus = nie
+seitenleiste: auto

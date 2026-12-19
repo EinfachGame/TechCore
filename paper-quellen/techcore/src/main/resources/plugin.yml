@@ -1,0 +1,14 @@
+name: TechCore
+version: '${version}'
+main: de.einfachgame.techcoreplugin.TechCorePlugin
+api-version: '26.3'
+author: EinfachGame
+description: 'TechCore als Server-Plugin: Strom, Maschinen und mehr, ohne Mod auf dem Client. KiezCraft-Fassung, wirkt nur in den TechCore-Welten.'
+commands:
+  techcoreadmin:
+    description: 'TechCore-Verwaltung für das Team (give, setzen, info, fuellen, geld, pack, liste)'
+    usage: '/techcoreadmin <liste|give|setzen|info|fuellen|geld|konto|pack>'
+    permission: techcore.admin
+permissions:
+  techcore.admin:
+    default: op
