@@ -24,16 +24,17 @@ public class CityManager implements Runnable {
       this.plugin = plugin;
    }
 
+   /** Alle 5 Sekunden: Städte der Spieler, die gerade in ihrer eigenen Welt sind (nur dann gibt es Steuern). */
    public void run() {
-      World w = this.plugin.kiezWorld();
-      if (w != null) {
-         for(Player p : w.getPlayers()) {
-            PlayerData d = this.plugin.store().get(p);
-            if (d.built) {
-               this.update(p, d, w);
-            }
+      for(Player p : org.bukkit.Bukkit.getOnlinePlayers()) {
+         if (!this.plugin.welten().isCityWorld(p.getWorld())) {
+            continue;
          }
 
+         PlayerData d = this.plugin.store().get(p);
+         if (d.built && this.plugin.inOwnWorld(p, d)) {
+            this.update(p, d, p.getWorld());
+         }
       }
    }
 
@@ -79,6 +80,12 @@ public class CityManager implements Runnable {
          }
       }
 
+      // Bedürfnisse (Baustein Bedarf): Wasser und Gas über Rohre, direkt nach der Stromprüfung
+      de.einfachgame.kiezstory.bedarf.BedarfPruefer bedarf = this.plugin.bedarf();
+      if (bedarf != null) {
+         bedarf.pruefe(d, w);
+      }
+
       if (!d.cityReady) {
          d.cityReady = true;
       } else if (residents > d.residents) {
@@ -90,30 +97,22 @@ public class CityManager implements Runnable {
          Msg.send(p, "<red>Stromausfall! " + var10001 + " Einwohner sitzen im Dunkeln und zahlen keine Steuern.");
       }
 
+      if (residents != d.residents || !d.cityLightsSet) {
+         // Stadtleben (KiezMap): etwa jeder vierte Einwohner läuft sichtbar über die Gehwege
+         this.plugin.map().setPopulation(d.uuid.toString(), Math.min(this.plugin.map().maxCitizens(), residents / 4));
+      }
+
       d.powered = powered;
       d.residents = residents;
       d.customPowered = customPowered;
       boolean cityOn = powered >= 3;
       if (cityOn != d.cityOn || !d.cityLightsSet) {
+         boolean announce = d.cityLightsSet && cityOn;
          d.cityOn = cityOn;
          d.cityLightsSet = true;
-
-         for(Block lamp : TownBuilder.streetLamps(w, d.plot)) {
-            if (w.isChunkLoaded(lamp.getX() >> 4, lamp.getZ() >> 4)) {
-               light(lamp, cityOn);
-            }
-         }
-
-         if (d.cityNeon != null) {
-            for(int[] n : d.cityNeon) {
-               if (w.isChunkLoaded(n[0] >> 4, n[2] >> 4)) {
-                  Build.neonSwitch(w, n, cityOn);
-               }
-            }
-         }
-
-         if (cityOn) {
-            Msg.send(p, "<light_purple>Neo-Kiez leuchtet wieder!</light_purple> <gray>Straßenlaternen, Hochbahn und Werbetafeln sind an.");
+         // Laternen, Neon und Hochbahn kommen mit den Stufen der Stadt (KiezMap), nicht mehr einzeln.
+         if (announce) {
+            Msg.send(p, "<light_purple>Neo-Kiez flackert wieder auf!</light_purple> <gray>Drei Häuser haben Strom. Mit jedem geschafften Kapitel wird die Stadt heller und größer.");
          }
       }
 
@@ -125,11 +124,52 @@ public class CityManager implements Runnable {
       d.taxSeconds -= 5;
       if (d.taxSeconds <= 0) {
          d.taxSeconds = interval;
-         long tax = (long)residents * (long)this.plugin.getConfig().getInt("steuer-pro-einwohner", 1);
+         int perResident = this.plugin.getConfig().getInt("steuer-pro-einwohner", 1);
+         de.einfachgame.kiezstory.netz.KiezNetz netz = this.plugin.netz();
+         long tax = 0L;
+         int withNet = 0;
+         for(House h : d.houses) {
+            if (!h.powered) {
+               continue;
+            }
+
+            // Steuer pro Haus: mehr erfüllte Bedürfnisse = mehr Steuer (Bedarf), Internet = Zuschlag (Netz)
+            long t = bedarf != null ? bedarf.steuerFuerHaus(h, d, this.residentsOf(h, d), perResident) : (long)this.residentsOf(h, d) * (long)perResident;
+            if (netz != null && netz.hatInternet(h, w)) {
+               t += Math.round((double)t * (double)netz.internetBonusProzent() / 100.0);
+               ++withNet;
+            }
+
+            tax += t;
+         }
+
+         int cut = netz == null ? 0 : netz.veraltetAbzugProzent(d.uuid);
+         if (cut > 0) {
+            tax -= Math.round((double)tax * (double)cut / 100.0);
+         }
+
+         d.lastTax = tax;
          if (tax > 0L) {
             TechCoreBridge.creditMerged(d.uuid, tax, "Steuern deiner Einwohner");
             d.taxTotal += tax;
-            Msg.send(p, "<gold>Steuern:</gold> <white>Deine " + residents + " Einwohner zahlen dir <gold>" + tax + " Kiezmark</gold>.");
+            StringBuilder extra = new StringBuilder();
+            if (bedarf != null && bedarf.freigeschaltet(de.einfachgame.kiezstory.bedarf.Bedarf.WASSER, d)) {
+               extra.append(" · Wasser ").append(bedarf.haeuserMit(de.einfachgame.kiezstory.bedarf.Bedarf.WASSER, d)).append("/").append(powered);
+            }
+
+            if (bedarf != null && bedarf.freigeschaltet(de.einfachgame.kiezstory.bedarf.Bedarf.GAS, d)) {
+               extra.append(" · Gas ").append(bedarf.haeuserMit(de.einfachgame.kiezstory.bedarf.Bedarf.GAS, d)).append("/").append(powered);
+            }
+
+            if (withNet > 0) {
+               extra.append(" · Internet ").append(withNet).append("/").append(powered);
+            }
+
+            if (cut > 0) {
+               extra.append(" · Webseite veraltet −").append(cut).append(" %");
+            }
+
+            Msg.send(p, "<gold>Steuern:</gold> <white>Deine " + residents + " Einwohner zahlen dir <gold>" + tax + " Kiezmark</gold>." + (extra.length() == 0 ? "" : " <gray>(" + extra.substring(3) + ")"));
             p.playSound(p.getLocation(), Sound.BLOCK_AMETHYST_BLOCK_CHIME, 1.0F, 1.4F);
          }
       }

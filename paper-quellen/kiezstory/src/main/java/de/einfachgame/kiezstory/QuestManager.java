@@ -121,10 +121,31 @@ public class QuestManager {
    }
 
    public int progress(Player p, PlayerData d, Quest q) {
-      World w = this.plugin.kiezWorld();
+      World w = this.plugin.cityWorld(d);
+      de.einfachgame.kiezstory.netz.KiezNetz netz = this.plugin.netz();
+      de.einfachgame.kiezstory.bedarf.BedarfPruefer bedarf = this.plugin.bedarf();
+      switch (q.type) {
+         case WEBSEITE:
+            return netz != null && netz.webseiteAktuell(d.uuid) ? 1 : 0;
+         case WEBSEITE_UMZUG:
+            return netz != null && netz.webseiteUmgezogen(d.uuid) ? 1 : 0;
+         case FUNKMAST:
+            return netz == null ? 0 : netz.funkmastenMitStrom(d.uuid);
+         case WASSER:
+            return bedarf == null ? 0 : bedarf.haeuserMit(de.einfachgame.kiezstory.bedarf.Bedarf.WASSER, d);
+         case GAS:
+            return bedarf == null ? 0 : bedarf.haeuserMit(de.einfachgame.kiezstory.bedarf.Bedarf.GAS, d);
+         default:
+            break;
+      }
+
       switch (q.type.ordinal()) {
          case 1:
          case 2:
+            if (w == null) {
+               return Math.max(0, d.lastProgress);
+            }
+
             int count = 0;
 
             for(Tile t : TechCoreBridge.tilesInPlot(w, d.plot)) {
@@ -151,7 +172,7 @@ public class QuestManager {
       Quest q = this.current(d);
       if (q != null && !d.questStarted) {
          if (q.type == QuestManager.Type.GESPRAECH) {
-            Msg.send(p, "<yellow>Neuer Auftrag:</yellow> <white>" + q.title + "</white> <gray>(Rechtsklick auf Otto vor den Kiez-Werken)</gray>");
+            Msg.send(p, "<yellow>Neuer Auftrag:</yellow> <white>" + q.title + "</white> <gray>(Rechtsklick auf Otto vor der Werkstatt)</gray>");
          } else {
             d.questStarted = true;
             Msg.send(p, "<yellow>Neuer Auftrag:</yellow> <white>" + q.title);
@@ -256,8 +277,11 @@ public class QuestManager {
                d.quest = 0;
                Chapter next = (Chapter)this.chapters.get(d.chapter);
                if (next != null) {
-                  Msg.send(p, "<gold>Kapitel " + next.number + ": " + next.name + "</gold> <gray>– im Shop gibt es neue Technik!");
+                  Msg.send(p, "<gold>Kapitel " + next.number + ": " + next.name + "</gold> <gray>– in Ottos Kiosk gibt es neue Technik!");
                }
+
+               // Die Stadt wächst mit: neue Bezirke werden aufgebaut (KiezMap-Stufe = geschaffte Kapitel).
+               this.plugin.syncStage(p, d);
             }
 
             this.plugin.store().save(d);
@@ -286,7 +310,17 @@ public class QuestManager {
       EINWOHNER,
       NEUBAU,
       EIGENBAU,
-      LIEFERN;
+      LIEFERN,
+      /** Netz-Teil: Stadt-Webseite ist aktuell (ziel 1) */
+      WEBSEITE,
+      /** Netz-Teil: Webseite ist auf den eigenen TechCore-Server umgezogen (ziel 1) */
+      WEBSEITE_UMZUG,
+      /** Netz-Teil: so viele Funkmasten mit Strom stehen in der Stadt (ziel) */
+      FUNKMAST,
+      /** Bedarf-Teil: so viele Häuser haben Wasser (ziel) */
+      WASSER,
+      /** Bedarf-Teil: so viele Häuser haben Gas (ziel) */
+      GAS;
    }
 
    public static class Quest {

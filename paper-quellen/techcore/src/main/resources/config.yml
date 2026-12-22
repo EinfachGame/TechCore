@@ -36,3 +36,14 @@ rechner:
   # die Steuer verschwindet aus dem Spiel. Abgerundet (Kiezmark sind ganze Zahlen). Überweisungen in der
   # Bank bleiben steuerfrei wie /pay. Erlaubt 0 bis 50.
   steuer-prozent: 2
+
+funkmast:
+  # Reichweite des Funkmasts in Blöcken (wie in der Mod: 400)
+  reichweite: 400
+  # Andere Reichweite nur für bestimmte Welten. Spielerwelten von KiezStory heißen kiez_<Name>,
+  # für sie gilt "kiez-welten" (eine Stadt ist ca. 400 x 400 Blöcke groß).
+  welten:
+    kiez: 100
+  kiez-welten: 100
+  # true = PCs, Laptops und Terminals gehen nur mit einem Funkmast in Reichweite auf (Server laufen immer)
+  pc-braucht-netz: true

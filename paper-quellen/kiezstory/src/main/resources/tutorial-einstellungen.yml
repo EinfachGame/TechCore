@@ -1,0 +1,46 @@
+# ============================================================
+#  KiezTutorial – Einstellungen
+# ============================================================
+
+# Tutorial automatisch starten, wenn ein Spieler zum ersten Mal in seiner fertigen Stadt ist.
+auto-start: true
+
+# --- 3D-Pfeil vor dem Spieler ---
+pfeil:
+  block: LIME_CONCRETE        # Woraus der Pfeil "gebaut" ist
+  farbe: "#55FF55"            # Farbe des Leucht-Umrisses
+  groesse: 1.0                # 1.0 = normal, 1.5 = groesser
+  abstand: 2.4                # Wie weit vor dem Spieler (Bloecke)
+  ausblenden-ab: 5.0          # Pfeil verschwindet, wenn das Ziel naeher ist
+
+# --- Ziel-Markierung (Lichtsaeule + Schrift ueber dem Ziel) ---
+zielmarke:
+  saeulen-hoehe: 25
+
+# --- Leuchtende Boxen ---
+boxen:
+  max-gleichzeitig: 16        # So viele Boxen werden hoechstens auf einmal gezeigt
+  sichtweite: 48              # Nur Boxen in dieser Entfernung zum Spieler
+
+# --- Leitungsarten fuer die Untergrundgaenge ---
+# materialien = welche Bloecke als "richtig verlegt" zaehlen.
+# TechCore-Bloecke mit "techcore:<kennung>" (z. B. techcore:cable), normale Bloecke mit ihrem Namen.
+leitungen:
+  strom:
+    name: "Stromkabel"
+    symbol: "⚡"
+    farbe: "#FFD400"
+    box-block: YELLOW_STAINED_GLASS
+    materialien: ["techcore:cable"]
+  wasser:
+    name: "Wasserrohr"
+    symbol: "💧"
+    farbe: "#33B5FF"
+    box-block: LIGHT_BLUE_STAINED_GLASS
+    materialien: ["techcore:fluid_pipe"]
+  gas:
+    name: "Gasleitung"
+    symbol: "🔥"
+    farbe: "#FF8A00"
+    box-block: ORANGE_STAINED_GLASS
+    materialien: ["techcore:gas_pipe"]

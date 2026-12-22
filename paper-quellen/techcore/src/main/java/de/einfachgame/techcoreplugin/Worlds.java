@@ -35,6 +35,8 @@ public final class Worlds {
    private static final Guard OPEN = new Guard() {
    };
    private static final Set<String> NAMES = new HashSet<>();
+   /** Welten, deren Name so anfängt, sind ebenfalls TechCore-Welten (z. B. die Spielerwelten "kiez_..." von KiezStory). */
+   private static final Set<String> PREFIXES = new HashSet<>();
    /** Wird bei jedem Block-Ereignis gefragt, darum je Welt zwischengespeichert. */
    private static final Map<UUID, Boolean> CACHE = new ConcurrentHashMap<>();
    private static boolean everywhere;
@@ -45,6 +47,7 @@ public final class Worlds {
 
    static void load(FileConfiguration config) {
       NAMES.clear();
+      PREFIXES.clear();
       CACHE.clear();
       everywhere = false;
       List<String> list = config.getStringList("welten");
@@ -67,6 +70,29 @@ public final class Worlds {
       CACHE.clear();
    }
 
+   /** Meldet alle Welten an, deren Name mit prefix beginnt (vor dem Erstellen aufrufen). */
+   public static void registerPrefix(String prefix) {
+      if (prefix != null && !prefix.isEmpty()) {
+         PREFIXES.add(prefix.toLowerCase(Locale.ROOT));
+         CACHE.clear();
+      }
+   }
+
+   private static boolean matches(String worldName) {
+      String n = worldName.toLowerCase(Locale.ROOT);
+      if (NAMES.contains(n)) {
+         return true;
+      }
+
+      for (String p : PREFIXES) {
+         if (n.startsWith(p)) {
+            return true;
+         }
+      }
+
+      return false;
+   }
+
    public static boolean active(World w) {
       if (w == null) {
          return false;
@@ -75,7 +101,7 @@ public final class Worlds {
       } else {
          Boolean known = CACHE.get(w.getUID());
          if (known == null) {
-            known = NAMES.contains(w.getName().toLowerCase(Locale.ROOT));
+            known = matches(w.getName());
             CACHE.put(w.getUID(), known);
          }
 

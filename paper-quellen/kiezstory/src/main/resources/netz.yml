@@ -1,0 +1,24 @@
+# KiezStory – Netz: eigene Webseite und Internet für Häuser
+#
+# Funkmasten sind ein TechCore-Block (radio_tower, in TechCore 1.1.0-kc.2).
+# Reichweite in den Spielerwelten einstellen in plugins/TechCore/config.yml:
+#   funkmast:
+#     kiez-welten: 100
+# Kaufen in Ottos Kiosk: steht schon in shop.yml (ab Kapitel 5).
+
+internet:
+  # So viel Prozent mehr Steuern, wenn ALLE versorgten Häuser Netz von einem Funkmast haben (anteilig, wenn nur ein Teil)
+  steuer-bonus-prozent: 25
+
+webseite:
+  # Ab diesem Kapitel hat jede Stadt eine Webseite (1 = von Anfang an)
+  ab-kapitel: 1
+  # Ab diesem Kapitel kann die Webseite auf den eigenen TechCore-Server umziehen (/webseite umziehen)
+  umzug-ab-kapitel: 5
+  # Nach so vielen Stunden ohne Änderung gilt die Webseite als veraltet (72 = 3 Tage)
+  veraltet-nach-stunden: 72
+  # So viel Prozent weniger Steuern, solange die Webseite veraltet oder offline ist
+  veraltet-steuer-abzug-prozent: 25
+  # Grenzen für Seiten auf Ottos Server (vor dem Umzug)
+  max-zeichen-pro-seite: 4000
+  max-seiten: 20

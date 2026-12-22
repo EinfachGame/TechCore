@@ -11,6 +11,8 @@ public class House {
    public boolean north;
    public boolean neubau;
    public boolean custom;
+   /** KiezStory: Wohnhaus der KiezMap-Stadt (Hausanschluss in der Kammer im Versorgungsgang darunter). */
+   public boolean mapHouse;
    public int ax;
    public int ay;
    public int az;

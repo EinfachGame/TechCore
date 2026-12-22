@@ -28,6 +28,15 @@ public final class BlockDef {
       this.carrier = carrier;
    }
 
+   /** Für Blöcke ohne Notenblock (z. B. Funkmast): keine Zustände, kein Träger-Block. */
+   public BlockDef(String id, Kind kind, String name, String lore) {
+      this.id = id;
+      this.kind = kind;
+      this.name = name;
+      this.lore = lore;
+      this.carrier = null;
+   }
+
    public BlockDef(String id, Kind kind, String name, String lore, Map<String, String> stateData) {
       this.id = id;
       this.kind = kind;

@@ -22,7 +22,7 @@ import org.bukkit.entity.Player;
  */
 public class TechCoreCommand implements TabExecutor {
    private static final List<String> SUB = List.of("verlassen", "besuchen", "besuch", "shop", "auftrag", "anschluss", "info", "konto", "pack", "web", "hilfe");
-   private static final List<String> ADMIN_SUB = List.of("geld", "kapitel", "auftrag", "figuren", "feld", "neuladen");
+   private static final List<String> ADMIN_SUB = List.of("geld", "kapitel", "auftrag", "figuren", "welt", "stufe", "neuladen");
    private final KiezStoryPlugin plugin;
 
    public TechCoreCommand(KiezStoryPlugin plugin) {
@@ -30,7 +30,7 @@ public class TechCoreCommand implements TabExecutor {
    }
 
    private boolean inWorld(Player p) {
-      return p.getWorld().equals(this.plugin.kiezWorld());
+      return this.plugin.welten().isCityWorld(p.getWorld());
    }
 
    public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
@@ -70,10 +70,10 @@ public class TechCoreCommand implements TabExecutor {
             case "shop":
             case "haendler":
             case "händler":
-               if (this.inWorld(p) && d.built) {
+               if (this.plugin.inOwnWorld(p, d) && d.built) {
                   this.plugin.shop().open(p);
                } else {
-                  Msg.send(p, "<red>Den Händler gibt es nur in der TechCore-Welt. Geh mit <white>/techcore</white> in deine Stadt.");
+                  Msg.send(p, "<red>Ottos Kiosk gibt es nur in deiner eigenen Stadt. Geh mit <white>/techcore</white> hin.");
                }
                break;
             case "auftrag":
@@ -82,14 +82,14 @@ public class TechCoreCommand implements TabExecutor {
                   Msg.send(p, "<gray>Gerade gibt es keinen Auftrag – neue Kapitel folgen.");
                } else {
                   Msg.send(p, "<yellow>Kapitel " + d.chapter + " – " + this.plugin.quests().chapterName(d));
-                  int done = this.inWorld(p) ? this.plugin.quests().progress(p, d, q) : Math.max(0, d.lastProgress);
+                  int done = this.plugin.inOwnWorld(p, d) ? this.plugin.quests().progress(p, d, q) : Math.max(0, d.lastProgress);
                   Msg.send(p, "<yellow>Auftrag:</yellow> <white>" + q.title + "</white> <gray>(" + Math.min(done, q.target) + "/" + q.target + ")");
                   q.text.forEach((line) -> Msg.otto(p, line));
                }
                break;
             case "anschluss":
-               if (!this.inWorld(p) || !d.built) {
-                  Msg.send(p, "<red>Das geht nur in deiner Stadt in der TechCore-Welt.");
+               if (!this.plugin.inOwnWorld(p, d) || !d.built) {
+                  Msg.send(p, "<red>Das geht nur in deiner eigenen Stadt (/techcore).");
                } else {
                   House h = this.plugin.city().nearestUnpowered(p, d);
                   if (h == null) {
@@ -99,12 +99,12 @@ public class TechCoreCommand implements TabExecutor {
                      p.setCompassTarget(target);
                      int dist = (int)p.getLocation().distance(target);
                      Msg.send(p, "<yellow>Nächster Hausanschluss ohne Strom:</yellow> <white>" + h.ax + " / " + h.ay + " / " + h.az + "</white> <gray>(" + dist + " Blöcke " + direction(p, target) + ")");
-                     Msg.send(p, "<gray>Er funkelt und hat ein rotes Schild darüber. Dein Kompass zeigt jetzt dorthin.");
+                     Msg.send(p, h.mapHouse ? "<gray>Er liegt unter dem Haus in der Hausanschluss-Kammer des Versorgungsgangs (Einstieg: Falltür an jeder Kreuzung). Er funkelt und hat ein Schild darüber. Dein Kompass zeigt jetzt dorthin." : "<gray>Er funkelt und hat ein Schild darüber. Dein Kompass zeigt jetzt dorthin.");
                   }
                }
                break;
             case "info":
-               Msg.send(p, "<gold>Deine TechCore-Stadt</gold> <gray>(" + (d.plot < 0 ? "noch kein Feld" : "Feld " + Plots.name(d.plot)) + ", Besuch " + (d.visitsOff ? "abgelehnt" : "erlaubt") + ")");
+               Msg.send(p, "<gold>Deine TechCore-Stadt</gold> <gray>(" + (d.plot < 0 ? "noch keine eigene Welt" : "eigene Welt " + this.plugin.welten().name(d.uuid)) + ", Besuch " + (d.visitsOff ? "abgelehnt" : "erlaubt") + ")");
                Msg.send(p, "<gray>Kiezmark: <gold>" + TechCoreBridge.kiezmark(p.getUniqueId()));
                Msg.send(p, "<gray>Kapitel: <white>" + d.chapter + " – " + this.plugin.quests().chapterName(d));
                Msg.send(p, "<gray>Einwohner: <aqua>" + d.residents + "</aqua>  Häuser mit Strom: <white>" + d.powered + "/" + d.houses.size());
@@ -128,7 +128,7 @@ public class TechCoreCommand implements TabExecutor {
                break;
             case "web":
                if (!this.inWorld(p)) {
-                  Msg.send(p, "<red>Das TechCore-Netz gibt es nur in der TechCore-Welt.");
+                  Msg.send(p, "<red>Das TechCore-Netz gibt es nur in den Städten (/techcore).");
                } else if (args.length < 2) {
                   Msg.send(p, "<gray>/techcore web <adresse> – öffnet eine Seite im TechCore-Netz.");
                } else {
@@ -181,11 +181,20 @@ public class TechCoreCommand implements TabExecutor {
          if (target.visitsOff && !FieldGuard.team(p)) {
             Msg.send(p, "<red>" + target.name + " möchte gerade keinen Besuch.");
          } else {
-            p.teleportAsync(TownBuilder.spawn(this.plugin.kiezWorld(), target.plot));
+            if (!this.inWorld(p)) {
+               this.plugin.rememberBack(d(p), p.getLocation());
+            }
+
+            // Die Welt des anderen wird bei Bedarf geladen.
+            p.teleportAsync(this.plugin.spawn(target));
          }
       } else {
          Msg.send(p, "<red>" + target.name + " hat noch keine fertige Stadt.");
       }
+   }
+
+   private PlayerData d(Player p) {
+      return this.plugin.store().get(p);
    }
 
    private void visits(Player p, PlayerData d, String arg) {
@@ -224,7 +233,7 @@ public class TechCoreCommand implements TabExecutor {
       Msg.send(s, "<white>/techcore verlassen</white> <gray>– zurück, wo du vorher warst");
       Msg.send(s, "<white>/techcore besuchen [Spieler]</white> <gray>– eine andere Stadt ansehen");
       Msg.send(s, "<white>/techcore besuch an|aus</white> <gray>– Besuche erlauben oder ablehnen");
-      Msg.send(s, "<white>/techcore shop</white> <gray>– Händler öffnen");
+      Msg.send(s, "<white>/techcore shop</white> <gray>– Ottos Kiosk öffnen");
       Msg.send(s, "<white>/techcore auftrag</white> <gray>– aktueller Auftrag");
       Msg.send(s, "<white>/techcore anschluss</white> <gray>– zum nächsten Hausanschluss ohne Strom");
       Msg.send(s, "<white>/techcore info</white> <gray>– Übersicht über deine Stadt");
@@ -247,7 +256,8 @@ public class TechCoreCommand implements TabExecutor {
          Msg.send(s, "<white>/techcore admin kapitel <spieler> <nummer></white> <gray>– Kapitel setzen");
          Msg.send(s, "<white>/techcore admin auftrag <spieler></white> <gray>– aktuellen Auftrag überspringen");
          Msg.send(s, "<white>/techcore admin figuren <spieler></white> <gray>– Otto und Händler neu aufstellen");
-         Msg.send(s, "<white>/techcore admin feld <spieler></white> <gray>– Feld, Stadt und Besuch eines Spielers");
+         Msg.send(s, "<white>/techcore admin welt <spieler></white> <gray>– Welt, Stadt und Besuch eines Spielers");
+         Msg.send(s, "<white>/techcore admin stufe <spieler></white> <gray>– Stadt auf die Stufe des Kapitels bringen");
          Msg.send(s, "<white>/techcore admin neuladen</white> <gray>– quests.yml, shop.yml und config.yml neu laden");
          Msg.send(s, "<gray>Im Kreativ- oder Zuschauermodus gilt für das Team kein Feldschutz. Maschinen: <white>/techcoreadmin");
          return true;
@@ -280,7 +290,7 @@ public class TechCoreCommand implements TabExecutor {
                      d.quest = 0;
                      d.progress = 0;
                      d.questStarted = false;
-                     Msg.send(s, "<green>" + d.name + " ist jetzt in Kapitel " + d.chapter + ".");
+                     Msg.send(s, "<green>" + d.name + " ist jetzt in Kapitel " + d.chapter + ". Die Stadt wächst mit, sobald er in seiner Stadt ist (oder /techcore admin stufe).");
                      break;
                   case "auftrag":
                      QuestManager.Quest q = this.plugin.quests().current(d);
@@ -296,17 +306,29 @@ public class TechCoreCommand implements TabExecutor {
                      }
                      break;
                   case "figuren":
-                     if (d.built) {
+                     if (d.built && this.plugin.cityWorld(d) != null) {
                         this.plugin.spawnNpcs(d);
-                        Msg.send(s, "<green>Otto und der Händler stehen wieder.");
+                        Msg.send(s, "<green>Otto und der Kiosk stehen wieder.");
+                     } else {
+                        Msg.send(s, "<red>Die Welt von " + d.name + " ist gerade nicht geladen.");
                      }
                      break;
                   case "feld":
+                  case "welt":
                      if (d.plot < 0) {
-                        Msg.send(s, "<gray>" + d.name + " hat noch kein Feld.");
+                        Msg.send(s, "<gray>" + d.name + " hat noch keine eigene Welt.");
                      } else {
-                        Location spawn = TownBuilder.spawn(this.plugin.kiezWorld(), d.plot);
-                        Msg.send(s, "<gray>" + d.name + ": Feld <white>" + Plots.name(d.plot) + "</white> (Blöcke " + Plots.minX(d.plot) + " / " + Plots.minZ(d.plot) + " bis " + (Plots.minX(d.plot) + Plots.FIELD - 1) + " / " + (Plots.minZ(d.plot) + Plots.FIELD - 1) + "), Stadt " + (d.built ? "fertig" : "noch nicht gebaut") + ", Besuch " + (d.visitsOff ? "abgelehnt" : "erlaubt") + ", Kapitel " + d.chapter + ", Spawn " + spawn.getBlockX() + " " + spawn.getBlockY() + " " + spawn.getBlockZ());
+                        de.einfachgame.kiezstory.map.City c = this.plugin.plan().existingCity(d);
+                        boolean loaded = this.plugin.cityWorld(d) != null;
+                        Msg.send(s, "<gray>" + d.name + ": Welt <white>" + this.plugin.welten().name(d.uuid) + "</white> (" + (loaded ? "geladen" : "nicht geladen") + "), Stadt " + (d.built ? "fertig" : "noch nicht gebaut") + ", Stadtstufe " + (c == null ? "-" : c.stage()) + ", Kapitel " + d.chapter + ", Besuch " + (d.visitsOff ? "abgelehnt" : "erlaubt") + ", Häuser " + d.houses.size());
+                     }
+                     break;
+                  case "stufe":
+                     if (this.plugin.cityWorld(d) == null) {
+                        Msg.send(s, "<red>Die Welt von " + d.name + " ist gerade nicht geladen. Das passiert von selbst, wenn er seine Stadt betritt.");
+                     } else {
+                        this.plugin.syncStage(online, d);
+                        Msg.send(s, "<green>Stadt von " + d.name + " wird auf Stufe " + Stadtplan.targetStage(d) + " gebracht (falls nötig).");
                      }
                      break;
                   default:

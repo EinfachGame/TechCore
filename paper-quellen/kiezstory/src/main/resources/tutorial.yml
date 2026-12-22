@@ -1,0 +1,61 @@
+# ============================================================
+#  KiezTutorial – Ablauf
+# ============================================================
+# Die Schritte laufen von oben nach unten.
+#
+# Typen:
+#   GEHE_ZU  – Pfeil zeigt zum Ziel, fertig wenn man dort ist
+#   BAUEN    – leuchtende Boxen zeigen, wo Bloecke hin muessen
+#   LEITUNG  – Boxen zeigen die Strecke durch die Untergrundgaenge,
+#              fertig wenn die ganze Strecke verlegt ist
+#
+# Positionen ("x y z") musst du NICHT von Hand eintragen.
+# Im Spiel als Admin:
+#   /ktut punkt <schritt>         -> Ziel auf deine Position setzen
+#   /ktut block <schritt>         -> Block hinzufuegen (wo du hinschaust)
+#   /ktut route <schritt>         -> Routenpunkt hinzufuegen (wo du hinschaust)
+#   /ktut rueckgaengig <schritt>  -> letzten Punkt entfernen
+#   /ktut leeren <schritt>        -> alle Punkte loeschen
+# Zwischen zwei Routenpunkten wird automatisch eine gerade Linie gezogen.
+# Text kann MiniMessage-Farben haben, z. B. <yellow>gelb</yellow>.
+
+# KiezStory: Das Tutorial läuft in der EIGENEN Stadt jedes Spielers. Alle Städte liegen in ihrer Welt an
+# derselben Stelle, darum gelten dieselben Koordinaten für alle.
+# Steht bei einem Schritt KEIN Punkt (ziel/bloecke/route), setzt KiezStory ihn automatisch aus dem Stadtplan:
+#   ankunft / zurueck_zu_otto -> bei Otto,  tunnel_eingang -> Einstieg an der Kreuzung vor dem ersten Wohnblock,
+#   generator -> Verteilerraum unter dem Wohnblock,  stromleitung -> Kabel bis zum ersten Hausanschluss.
+# Mit /ktut punkt|block|route kannst du sie trotzdem selbst setzen (dann gilt deins).
+
+schritte:
+  ankunft:
+    typ: GEHE_ZU
+    titel: "Melde dich bei Ingenieur Otto"
+    text: "Willkommen im Kiez, Techniker! Folge dem <green>grünen Pfeil</green> zu Otto vor der Werkstatt."
+    radius: 3
+
+  tunnel_eingang:
+    typ: GEHE_ZU
+    titel: "Ab in den Untergrund"
+    text: "Unter der Stadt liegen die alten Versorgungsgänge. Folge dem Pfeil zur Falltür an der Kreuzung und steig die Leiter hinunter."
+    radius: 3
+
+  generator:
+    typ: BAUEN
+    titel: "Stelle den Generator auf"
+    text: "Setze Ottos Generator genau in die <aqua>leuchtende Box</aqua> im Verteilerraum."
+    name: "Generator"
+    farbe: "#00E5FF"
+    box-block: LIGHT_BLUE_STAINED_GLASS
+    materialien: ["techcore:generator"]
+
+  stromleitung:
+    typ: LEITUNG
+    leitung: strom
+    titel: "Verlege das Stromkabel"
+    text: "Lege das <yellow>Kabel</yellow> durch den Gang – Block für Block in die gelben Boxen – bis zum Hausanschluss."
+
+  zurueck_zu_otto:
+    typ: GEHE_ZU
+    titel: "Zurück zu Otto"
+    text: "Das Kabel liegt! Wirf Kohle in den Generator und gib Otto Bescheid."
+    radius: 3

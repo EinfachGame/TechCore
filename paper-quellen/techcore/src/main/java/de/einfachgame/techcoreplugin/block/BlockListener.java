@@ -5,6 +5,9 @@ import de.einfachgame.techcoreplugin.Content;
 import de.einfachgame.techcoreplugin.Items;
 import de.einfachgame.techcoreplugin.TechCorePlugin;
 import de.einfachgame.techcoreplugin.Worlds;
+import de.einfachgame.techcoreplugin.dev.ComputerTile;
+import de.einfachgame.techcoreplugin.funk.Funkmast;
+import de.einfachgame.techcoreplugin.funk.FunkmastTile;
 import de.einfachgame.techcoreplugin.fluid.FluidHolder;
 import de.einfachgame.techcoreplugin.oil.Canister;
 import de.einfachgame.techcoreplugin.reactor.ControllerTile;
@@ -73,7 +76,7 @@ public final class BlockListener implements Listener {
          String itemId = Items.id(hand);
          if (!Worlds.active(clicked)) {
             // KiezCraft: außerhalb der TechCore-Welt sind Notenblöcke und Kupfertüren ganz normale Blöcke.
-            if (itemId != null && Content.BLOCKS.containsKey(itemId) && (p.isSneaking() || !clicked.getType().isInteractable())) {
+            if (itemId != null && (Content.BLOCKS.containsKey(itemId) || Funkmast.ID.equals(itemId)) && (p.isSneaking() || !clicked.getType().isInteractable())) {
                e.setUseItemInHand(Result.DENY);
                p.sendActionBar(Component.text(Worlds.HINT, NamedTextColor.RED));
             }
@@ -91,6 +94,17 @@ public final class BlockListener implements Listener {
          BlockDef clickedDef = Blocks.defOf(clicked);
          if (clicked.getType() == Material.NOTE_BLOCK) {
             e.setUseInteractedBlock(Result.DENY);
+         }
+
+         // Funkmast (TechCore 1.4.0): Rechtsklick auf einen der 3 Blöcke zeigt den Status.
+         FunkmastTile turm = blockAllowed && clicked.getType() == Material.BARRIER ? Funkmast.turmAn(clicked) : null;
+         if (turm != null && (!p.isSneaking() || hand == null || hand.getType().isAir())) {
+            e.setCancelled(true);
+            if (e.getHand() == EquipmentSlot.HAND) {
+               turm.open(p);
+            }
+
+            return;
          }
 
          if (hand != null && hand.getType() == Material.HONEYCOMB && clicked.getType().name().endsWith("COPPER_DOOR")) {
@@ -154,6 +168,14 @@ public final class BlockListener implements Listener {
                   default:
                      if (tile != null && (!p.isSneaking() || hand == null || hand.getType().isAir())) {
                         e.setCancelled(true);
+                        if (tile instanceof ComputerTile pc && Funkmast.brauchtNetz(pc) && !Funkmast.netzBei(base)) {
+                           if (main) {
+                              p.sendActionBar(Component.text("Kein Netz! Ein Funkmast mit Strom muss in höchstens " + Funkmast.reichweite(base.getWorld()) + " Blöcken stehen.", NamedTextColor.RED));
+                           }
+
+                           return;
+                        }
+
                         if (main) {
                            tile.open(p);
                         }
@@ -165,6 +187,13 @@ public final class BlockListener implements Listener {
 
             if (itemId != null && itemAllowed) {
                e.setUseItemInHand(Result.DENY);
+               if (Funkmast.ID.equals(itemId)) {
+                  e.setCancelled(true);
+                  Block base = clicked.isReplaceable() ? clicked : clicked.getRelative(e.getBlockFace());
+                  Funkmast.aufstellen(p, hand, e.getHand(), clicked, base);
+                  return;
+               }
+
                BlockDef def = (BlockDef)Content.BLOCKS.get(itemId);
                if (def != null) {
                   e.setCancelled(true);

@@ -21,50 +21,13 @@ import org.bukkit.entity.Player;
 public class DataStore {
    private final Gson gson = (new GsonBuilder()).setPrettyPrinting().create();
    private final File folder;
-   private final File fieldFile;
    private final Logger log;
    private final Map<UUID, PlayerData> cache = new HashMap();
-   /** KiezCraft: vergebene Felder, Feldnummer -> Besitzer (felder.yml). */
-   private final Map<Integer, UUID> fields = new HashMap<>();
 
    public DataStore(File dataFolder, Logger log) {
       this.folder = new File(dataFolder, "spieler");
-      this.fieldFile = new File(dataFolder, "felder.yml");
       this.log = log;
       this.folder.mkdirs();
-      this.loadFields();
-      this.rebuildFields();
-   }
-
-   /**
-    * KiezCraft: Felder aus den Spielerdateien nachtragen, die in felder.yml fehlen (z. B. wenn die Datei
-    * kaputt war). Sonst könnte ein neuer Spieler das Feld eines anderen bekommen, der lange offline ist.
-    */
-   private void rebuildFields() {
-      File[] files = this.folder.listFiles((dir, n) -> n.endsWith(".json"));
-      if (files == null) {
-         return;
-      }
-
-      int added = 0;
-      for(File f : files) {
-         try {
-            PlayerData d = (PlayerData)this.gson.fromJson(Files.readString(f.toPath(), StandardCharsets.UTF_8), PlayerData.class);
-            UUID id = UUID.fromString(f.getName().replace(".json", ""));
-            if (d != null && d.fieldVersion == PlayerData.FIELD_VERSION && d.plot >= 0 && !this.fields.containsKey(d.plot)) {
-               this.fields.put(d.plot, id);
-               ++added;
-            }
-         } catch (Exception ignored) {
-            // unlesbare Datei: wird beim Laden des Spielers gemeldet und gesichert
-         }
-      }
-
-      if (added > 0) {
-         this.log.warning("KiezStory: " + added + " Feld(er) fehlten in felder.yml und wurden aus den Spielerdateien nachgetragen.");
-         this.saveFields();
-      }
-
    }
 
    /** Erst in eine Hilfsdatei schreiben, dann umbenennen: ein Absturz beim Schreiben hinterlässt keine halbe Datei. */
@@ -82,47 +45,6 @@ public class DataStore {
          this.log.severe("KiezStory: Kopie der kaputten Datei liegt unter " + copy.getName());
       } catch (IOException e) {
          this.log.severe("KiezStory: " + f.getName() + " konnte nicht gesichert werden: " + e.getMessage());
-      }
-
-   }
-
-   private void loadFields() {
-      YamlConfiguration y = new YamlConfiguration();
-      if (this.fieldFile.exists()) {
-         try {
-            y.load(this.fieldFile);
-         } catch (Exception e) {
-            this.log.severe("KiezStory: felder.yml ist unlesbar: " + e.getMessage());
-            this.keepBroken(this.fieldFile);
-         }
-      }
-
-      ConfigurationSection s = y.getConfigurationSection("felder");
-      if (s != null) {
-         for(String key : s.getKeys(false)) {
-            try {
-               String[] xz = key.split(",");
-               this.fields.put(Plots.index(Integer.parseInt(xz[0].trim()), Integer.parseInt(xz[1].trim())), UUID.fromString(s.getString(key, "")));
-            } catch (RuntimeException ex) {
-               this.log.warning("felder.yml: Eintrag " + key + " ist unlesbar und wird übersprungen.");
-            }
-         }
-      }
-
-   }
-
-   private void saveFields() {
-      YamlConfiguration y = new YamlConfiguration();
-      y.options().setHeader(List.of("Vergebene TechCore-Felder (je 512 x 512 Blöcke): \"feldX,feldZ\": Spieler-UUID", "Von Hand nur bei gestopptem Server ändern."));
-
-      for(Map.Entry<Integer, UUID> e : this.fields.entrySet()) {
-         y.set("felder." + Plots.name(e.getKey()), e.getValue().toString());
-      }
-
-      try {
-         writeAtomic(this.fieldFile, y.saveToString());
-      } catch (IOException e) {
-         this.log.warning("felder.yml konnte nicht gespeichert werden: " + e.getMessage());
       }
 
    }
@@ -204,8 +126,10 @@ public class DataStore {
    private void upgrade(PlayerData d) {
       boolean changed = false;
       if (d.fieldVersion != PlayerData.FIELD_VERSION) {
+         // Früher lag die Stadt in einer gemeinsamen Welt. Jetzt bekommt jeder seine eigene Welt:
+         // Kapitel, Aufträge und Kiezmark bleiben, die Stadt wird beim nächsten /techcore neu gebaut.
          if (d.plot >= 0) {
-            this.log.info("KiezStory: " + d.name + " hatte ein Grundstück im alten Raster, bekommt beim nächsten Betreten ein neues 512er-Feld.");
+            this.log.info("KiezStory: " + d.name + " hatte eine Stadt in der gemeinsamen Welt, bekommt beim nächsten Betreten eine eigene Welt.");
             d.startPaid = true;
          }
 
@@ -214,25 +138,10 @@ public class DataStore {
          d.houses.clear();
          d.cityNeon.clear();
          d.lotsUsed = 0;
+         d.neubauten = 0;
          d.hasLast = false;
          d.fieldVersion = PlayerData.FIELD_VERSION;
          changed = true;
-      } else if (d.plot >= 0 && !d.uuid.equals(this.fields.get(d.plot))) {
-         UUID other = (UUID)this.fields.get(d.plot);
-         if (other == null) {
-            this.fields.put(d.plot, d.uuid);
-            this.saveFields();
-            this.log.info("KiezStory: Feld " + Plots.name(d.plot) + " von " + d.name + " wieder eingetragen.");
-         } else {
-            this.log.warning("KiezStory: Feld " + Plots.name(d.plot) + " gehört laut felder.yml " + other + ", nicht " + d.name + ". " + d.name + " bekommt ein neues Feld.");
-            d.plot = -1;
-            d.built = false;
-            d.houses.clear();
-            d.cityNeon.clear();
-            d.lotsUsed = 0;
-            d.hasLast = false;
-            changed = true;
-         }
       }
 
       if (d.kiezmark > 0L) {
@@ -247,34 +156,6 @@ public class DataStore {
          this.save(d);
       }
 
-   }
-
-   /**
-    * KiezCraft: freies Feld wie bei Prison, zufällig aus dem innersten Ring mit freien Feldern.
-    * Die vier Spawnfelder um den Nullpunkt bleiben frei.
-    */
-   public int takeField(UUID owner) {
-      for(int ring = 1; ring < 1023; ++ring) {
-         List<Integer> free = new ArrayList<>();
-
-         for(int fx = -ring - 1; fx <= ring; ++fx) {
-            for(int fz = -ring - 1; fz <= ring; ++fz) {
-               int n = Plots.index(fx, fz);
-               if (!Plots.reserved(fx, fz) && !this.fields.containsKey(n)) {
-                  free.add(n);
-               }
-            }
-         }
-
-         if (!free.isEmpty()) {
-            int n = (Integer)free.get(ThreadLocalRandom.current().nextInt(free.size()));
-            this.fields.put(n, owner);
-            this.saveFields();
-            return n;
-         }
-      }
-
-      throw new IllegalStateException("Kein freies TechCore-Feld mehr");
    }
 
    public void save(PlayerData d) {
@@ -295,14 +176,4 @@ public class DataStore {
       return this.cache.values();
    }
 
-   /** Besitzer des Feldes (UUID) oder null, auch wenn er offline ist. */
-   public UUID ownerId(int plot) {
-      return plot < 0 ? null : (UUID)this.fields.get(plot);
-   }
-
-   /** Daten des Feldbesitzers (lädt sie bei Bedarf von der Platte) oder null. */
-   public PlayerData ownerOf(int plot) {
-      UUID id = this.ownerId(plot);
-      return id == null ? null : this.get(id);
-   }
 }

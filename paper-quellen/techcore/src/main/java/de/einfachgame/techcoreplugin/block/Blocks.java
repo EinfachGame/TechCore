@@ -1,6 +1,7 @@
 package de.einfachgame.techcoreplugin.block;
 
 import de.einfachgame.techcoreplugin.Content;
+import de.einfachgame.techcoreplugin.funk.Funkmast;
 import de.einfachgame.techcoreplugin.tile.Tile;
 import de.einfachgame.techcoreplugin.tile.TileStore;
 import java.util.Map;
@@ -34,6 +35,8 @@ public final class Blocks {
       if (m == Material.NOTE_BLOCK) {
          BlockDef.State s = stateOf(block);
          return s == null ? null : s.def();
+      } else if (m == Material.BARRIER) {
+         return Funkmast.defAn(block);
       } else {
          return (BlockDef)Content.DOOR_BY_CARRIER.get(m);
       }

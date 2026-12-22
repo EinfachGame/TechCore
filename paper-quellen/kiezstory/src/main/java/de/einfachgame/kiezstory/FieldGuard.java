@@ -4,6 +4,7 @@ import de.einfachgame.techcoreplugin.Worlds;
 import io.papermc.paper.entity.TeleportFlag;
 import java.util.EnumSet;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import org.bukkit.Bukkit;
@@ -92,7 +93,7 @@ public final class FieldGuard implements Listener, Worlds.Guard {
    }
 
    private boolean inWorld(World w) {
-      return w != null && w.equals(this.plugin.kiezWorld());
+      return this.plugin.welten().isCityWorld(w);
    }
 
    /** Team im Kreativ- oder Zuschauermodus: kein Feldschutz, keine Grenze. */
@@ -109,7 +110,8 @@ public final class FieldGuard implements Listener, Worlds.Guard {
    boolean mayUse(Player p, Block b) {
       if (this.inWorld(b.getWorld()) && !this.exempt(p)) {
          PlayerData d = this.plugin.store().get(p);
-         return Plots.inPlot(d.plot, b.getX(), b.getZ());
+         // Nur in der eigenen Welt, und dort nicht am äußersten Rand (2 Blöcke).
+         return d.uuid.equals(this.plugin.welten().owner(b.getWorld())) && Plots.inPlot(d.plot, b.getX(), b.getZ());
       } else {
          return true;
       }
@@ -117,12 +119,11 @@ public final class FieldGuard implements Listener, Worlds.Guard {
 
    /** Warum geht es hier nicht? Für Meldungen an den Spieler. */
    String denyText(Player p, Block b) {
-      int field = Plots.fieldAt(b);
       PlayerData d = this.plugin.store().get(p);
-      if (field >= 0 && field == d.plot) {
-         return "<red>Am Feldrand (2 Blöcke) kann niemand bauen.";
+      PlayerData owner = this.plugin.ownerOf(b.getWorld());
+      if (owner != null && owner.uuid.equals(d.uuid)) {
+         return "<red>Am Rand deiner Welt (2 Blöcke) kann niemand bauen.";
       } else {
-         PlayerData owner = this.plugin.store().ownerOf(field);
          return owner != null ? "<red>Das gehört zur Stadt von " + owner.name + ". Bauen kannst du nur in deiner eigenen (<white>/techcore</white>)." : "<red>Hier kannst du nichts verändern. Deine Stadt erreichst du mit <white>/techcore</white>.";
       }
    }
@@ -596,6 +597,10 @@ public final class FieldGuard implements Listener, Worlds.Guard {
       boolean fromWorld = this.inWorld(from.getWorld());
       boolean intoWorld = this.inWorld(to.getWorld());
       PlayerData d = this.plugin.store().get(p);
+      if (fromWorld && intoWorld && !from.getWorld().equals(to.getWorld())) {
+         this.plugin.rememberPosition(p, d);
+      }
+
       if (fromWorld && !intoWorld) {
          this.plugin.rememberPosition(p, d);
       } else if (intoWorld) {
@@ -605,49 +610,45 @@ public final class FieldGuard implements Listener, Worlds.Guard {
             }
 
          } else {
-            int target = Plots.fieldAt(to);
+            // In welche Stadt geht es? (Jede Spielerwelt gehört genau einem Spieler.)
+            PlayerData owner = this.plugin.ownerOf(to.getWorld());
+            boolean sameWorld = fromWorld && from.getWorld().equals(to.getWorld());
             TeleportCause cause = e.getCause();
-            if (cause != TeleportCause.ENDER_PEARL && cause != TeleportCause.CHORUS_FRUIT && cause != TeleportCause.CONSUMABLE_EFFECT) {
-               if (!fromWorld || Plots.fieldAt(from) != target) {
-                  if (d.plot >= 0 && target == d.plot) {
+            if (cause == TeleportCause.ENDER_PEARL || cause == TeleportCause.CHORUS_FRUIT || cause == TeleportCause.CONSUMABLE_EFFECT) {
+               if (!sameWorld || Plots.fieldAt(from) != Plots.fieldAt(to)) {
+                  e.setCancelled(true);
+                  p.sendActionBar(Msg.c("<yellow>Über die Grenze geht das nicht."));
+               }
+            } else if (!sameWorld) {
+               if (owner != null && owner.uuid.equals(d.uuid)) {
+                  if (!fromWorld) {
+                     this.plugin.rememberBack(d, from);
+                  }
+               } else if (owner != null && owner.built && (!owner.visitsOff || team(p))) {
+                  if (!fromWorld) {
+                     this.plugin.rememberBack(d, from);
+                  }
+
+                  this.welcome(p, owner);
+               } else {
+                  e.setCancelled(true);
+                  if (owner != null && owner.visitsOff) {
+                     Msg.send(p, "<red>" + owner.name + " möchte gerade keinen Besuch.");
+                  } else if (owner != null) {
+                     Msg.send(p, "<red>" + owner.name + " hat noch keine fertige Stadt.");
+                  } else {
                      if (!fromWorld) {
                         this.plugin.rememberBack(d, from);
                      }
 
-                  } else {
-                     PlayerData owner = this.plugin.store().ownerOf(target);
-                     if (owner != null && owner.built && (!owner.visitsOff || team(p))) {
-                        if (!fromWorld) {
-                           this.plugin.rememberBack(d, from);
+                     Bukkit.getScheduler().runTask(this.plugin, () -> {
+                        if (p.isOnline()) {
+                           this.plugin.enter(p);
                         }
 
-                        this.welcome(p, owner);
-                     } else {
-                        e.setCancelled(true);
-                        if (owner != null && owner.visitsOff) {
-                           Msg.send(p, "<red>" + owner.name + " möchte gerade keinen Besuch.");
-                        } else if (owner != null) {
-                           Msg.send(p, "<red>" + owner.name + " hat noch keine fertige Stadt.");
-                        } else {
-                           // Teleport an den Spawn der TechCore-Welt (z. B. aus einem Menü): ab in die eigene Stadt
-                           if (!fromWorld) {
-                              this.plugin.rememberBack(d, from);
-                           }
-
-                           Bukkit.getScheduler().runTask(this.plugin, () -> {
-                              if (p.isOnline()) {
-                                 this.plugin.enter(p);
-                              }
-
-                           });
-                        }
-
-                     }
+                     });
                   }
                }
-            } else if (!fromWorld || Plots.fieldAt(from) != target) {
-               e.setCancelled(true);
-               p.sendActionBar(Msg.c("<yellow>Über die Feldgrenze geht das nicht."));
             }
 
          }
@@ -709,10 +710,9 @@ public final class FieldGuard implements Listener, Worlds.Guard {
    /** Wer wiederkommt und in einer fremden Stadt steht, die keinen Besuch mehr will, geht nach Hause. */
    void checkPlace(Player p) {
       if (this.inWorld(p.getWorld()) && !this.exempt(p)) {
-         int field = Plots.fieldAt(p.getLocation());
          PlayerData d = this.plugin.store().get(p);
-         if (field != d.plot || d.plot < 0) {
-            PlayerData owner = this.plugin.store().ownerOf(field);
+         PlayerData owner = this.plugin.ownerOf(p.getWorld());
+         if (owner == null || !owner.uuid.equals(d.uuid)) {
             if (owner == null || !owner.built || owner.visitsOff && !team(p)) {
                this.sendHome(p, owner == null ? "<gray>Hier ist keine Stadt für dich." : "<gray>" + owner.name + " möchte gerade keinen Besuch.");
                return;
@@ -728,7 +728,7 @@ public final class FieldGuard implements Listener, Worlds.Guard {
       Msg.send(p, why);
       PlayerData d = this.plugin.store().get(p);
       if (d.plot >= 0 && d.built) {
-         p.teleportAsync(TownBuilder.spawn(this.plugin.kiezWorld(), d.plot));
+         p.teleportAsync(this.plugin.spawn(d));
       } else {
          this.plugin.leave(p);
       }
@@ -744,8 +744,8 @@ public final class FieldGuard implements Listener, Worlds.Guard {
          PlayerData d = this.plugin.store().get(p);
          if (d.plot >= 0 && d.built) {
             Location r = e.getRespawnLocation();
-            if (!this.inWorld(r.getWorld()) || Plots.fieldAt(r) != d.plot) {
-               e.setRespawnLocation(TownBuilder.spawn(this.plugin.kiezWorld(), d.plot));
+            if (!d.uuid.equals(this.plugin.welten().owner(r.getWorld())) || Plots.fieldAt(r) != d.plot) {
+               e.setRespawnLocation(this.plugin.spawn(d));
             }
          }
 
@@ -795,8 +795,9 @@ public final class FieldGuard implements Listener, Worlds.Guard {
       d.visitsOff = true;
       this.plugin.store().save(d);
       if (d.plot >= 0) {
-         for(Player o : this.plugin.kiezWorld().getPlayers()) {
-            if (!o.equals(owner) && !team(o) && Plots.fieldAt(o.getLocation()) == d.plot) {
+         World own = this.plugin.cityWorld(d);
+         for(Player o : own == null ? List.<Player>of() : own.getPlayers()) {
+            if (!o.equals(owner) && !team(o)) {
                this.sendHome(o, "<gray>" + owner.getName() + " hat Besuche ausgeschaltet.");
             }
          }

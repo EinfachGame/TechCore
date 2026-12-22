@@ -3,19 +3,33 @@
 # /techcore verlassen bringt dich an die Stelle zurück, an der du vor dem Betreten warst.
 # Nur wenn die nicht bekannt ist, geht es an den Spawn dieser Welt:
 hauptwelt: world
-# Name der TechCore-Welt (wird beim ersten Start automatisch erstellt).
-# Muss auch in plugins/TechCore/config.yml unter "welten" stehen (KiezStory meldet sie zusätzlich selbst an).
-welt-name: techcore
+
+# ---- Eigene Welt für jeden Spieler ----
+# Jeder Spieler bekommt beim ersten /techcore seine EIGENE Welt mit seiner Stadt (keine gemeinsame Flachwelt).
+# Name der Welt: Präfix + Spieler-UUID ohne Striche, z. B. kiez_0f3c5e...  (nur a-z, 0-9, _ und -)
+# KiezStory meldet alle diese Welten selbst bei TechCore an (in plugins/TechCore/config.yml muss nichts stehen).
+welt-praefix: kiez_
+# Leere Spielerwelten nach so vielen Minuten entladen (spart Arbeitsspeicher). 0 = nie entladen.
+welt-entladen-minuten: 5
+# Welche Bezirke der Karte (karte.yml) zählen als Wohnhäuser mit Hausanschluss? Buchstaben wie in der Karte.
+# W = Wohnviertel (4 Häuser pro Häuserblock). Mit "WD" zählen auch die Downtown-Hochhäuser.
+haeuser-bezirke: "W"
+# Name des Shops (Händler-Figur neben Otto und Fenstertitel)
+kiosk-name: "Ottos Kiosk"
+# NPC-Autos (Einstellungen in verkehr-einstellungen.yml) fahren ab dieser Stadtstufe (3 = Tankstelle aufgebaut)
+verkehr-ab-stufe: 3
+# So viele Kiezmark verdient der Stadtbesitzer pro getanktem Liter eines NPC-Autos (0 = nichts)
+tanken-kiezmark-pro-liter: 0.2
 
 # Kiezmark, die jeder Spieler beim ersten Betreten bekommt.
 # Kiezmark liegen auf dem TechCore-Konto und gelten nur im TechCore-Modus (kein Tausch mit Groschen).
 start-kiezmark: 100
 
-# Steuern: alle X Sekunden zahlt jeder Einwohner Y Kiezmark (nur solange du in der TechCore-Welt bist)
+# Steuern: alle X Sekunden zahlt jeder Einwohner Y Kiezmark (nur solange du in deiner eigenen Stadt bist)
 steuer-intervall-sekunden: 300
 steuer-pro-einwohner: 1
 
-# Einwohner pro versorgtem Gebäude (alte Wohntürme / gekaufte Wohntürme / selbst gebaute Gebäude)
+# Einwohner pro versorgtem Gebäude (Wohnhaus der Stadt / gekaufter Wohnturm / selbst gebautes Gebäude)
 # Für jedes abgeschlossene Kapitel kommen pro Gebäude 2 Einwohner dazu (mehr Funktionen = mehr Einwohner)
 einwohner-pro-haus: 12
 einwohner-pro-neubau: 20
@@ -31,9 +45,72 @@ haus-strom-pro-pruefung: 60
 neubau-preis: 800
 neubau-preis-anstieg: 300
 
-# Tag-Nacht-Wechsel in der TechCore-Welt (nachts sieht man das Neon am besten)
-tag-nacht-zyklus: true
+# Tag/Nacht und Regen stellt jetzt karte.yml ein (ewige-nacht, regen).
 
 # Eigene Seitenleiste: auto = nur wenn das Plugin TAB fehlt (sonst zeigt TAB die Werte über %techcore_...%),
 # an = immer, aus = nie
 seitenleiste: auto
+
+# ------------------------------------------------------------------
+# Bedürfnisse der Bewohner (Baustein "Bedarf")
+# ------------------------------------------------------------------
+bedarf:
+  # false = nur Strom zählt (wie bisher)
+  aktiv: true
+
+  # Strom: kommt wie bisher über Kabel. Ohne Strom zahlt ein Haus gar keine Steuern.
+  strom:
+    aktiv: true
+    ab-kapitel: 1
+
+  # Wasser: über Wasserrohre (TechCore "Rohr") aus einem Tank oder einer Wasserpumpe
+  wasser:
+    aktiv: true
+    ab-kapitel: 2
+    # so viel Wasser nimmt sich jedes Haus alle 5 Sekunden
+    menge-pro-pruefung: 20
+    # so viel Prozent mehr Steuern zahlt ein Haus mit Wasser
+    steuer-bonus-prozent: 50
+
+  # Gas: über Gasrohre aus einem Gastank oder einer Gasmaschine (kommt mit dem Gaskraftwerk)
+  gas:
+    aktiv: true
+    ab-kapitel: 4
+    menge-pro-pruefung: 20
+    steuer-bonus-prozent: 50
+    # diese Gasarten zählen für die Häuser
+    gasarten: [NATURAL_GAS, FUEL_GAS, LPG]
+
+  # zusätzliche Prozent, wenn ein Haus ALLE freigeschalteten Bedürfnisse hat
+  alle-erfuellt-extra-prozent: 25
+
+  # so weit (Blöcke) um den Hausanschluss wird nach dem ersten Rohr gesucht
+  anschluss-radius: 2
+  # höchstens so viele Rohrblöcke werden abgesucht (gegen Lag)
+  max-rohre: 512
+  # aus diesen TechCore-Maschinen darf Wasser/Gas genommen werden
+  quellen: [STORAGE, WATER_PUMP, GAS_MACHINE]
+
+# Beispiel mit steuer-pro-einwohner: 1 und einem Haus mit 20 Einwohnern:
+#   nur Strom                  -> 20 Kiezmark  (100 %)
+#   Strom + Wasser             -> 35 Kiezmark  (100 + 50 + 25 Extra = 175 %, solange Gas noch nicht freigeschaltet ist)
+#   ab Kapitel 4: Strom+Wasser -> 30 Kiezmark  (150 %, Gas fehlt -> kein Extra)
+#   ab Kapitel 4: alles        -> 45 Kiezmark  (100 + 50 + 50 + 25 = 225 %)
+
+# ------------------------------------------------------------------
+# Dashboard (Kasten oben in der Mitte, braucht das Kiez-Ressourcenpaket).
+# Das Paket enthält auch die Bilder für Ottos Kiosk. Wer es ablehnt, sieht die Seitenleiste.
+# ------------------------------------------------------------------
+dashboard:
+  # false = nur die alte Seitenleiste
+  aktiv: true
+  # Eingebauter kleiner Webserver für das Kiez-Paket. Diesen Port freigeben (wie 8163 bei TechCore)!
+  port: 8164
+  # Wenn du das Paket woanders hochlädst, hier die direkte Download-Adresse eintragen (dann kein Webserver)
+  url: ""
+  # true = Spieler müssen das Paket annehmen, sonst werden sie getrennt
+  pflicht: false
+  # true = die alte Seitenleiste bleibt zusätzlich sichtbar
+  seitenleiste-dazu: false
+  # So viele Ticks nach dem Betreten wird das Paket geschickt (nach dem TechCore-Paket, 20 = 1 Sekunde)
+  paket-verzoegerung-ticks: 20

@@ -1,0 +1,36 @@
+# KiezVerkehr – NPC-Autos (Teil von KiezStory)
+# Jede Stadt bekommt ihr Straßennetz automatisch (Raster wie die Karte, Zapfsäulen an der Tankstelle).
+# Es steht in verkehr.yml (Name = Spieler-UUID) und lässt sich mit /kverkehr anpassen.
+# Ab welcher Stadtstufe die Autos fahren: config.yml -> verkehr-ab-stufe
+
+# So viele Autos fahren pro Netz (kann pro Netz mit /kverkehr autos <netz> <zahl> geändert werden)
+autos-pro-netz: 10
+
+# Geschwindigkeit in Blöcken pro Tick (0.3 = 6 Blöcke pro Sekunde)
+geschwindigkeit: 0.3
+# Alle wie viele Ticks die Autos bewegt werden (2 = flüssig, 3-4 = weniger Last)
+update-ticks: 2
+
+# Abstand der Fahrspur zur Straßenmitte (Rechtsverkehr)
+spur-abstand: 2.0
+# So weit vor der Kreuzungsmitte biegt ein Auto ab
+kreuzung-abstand: 3.0
+# Autos halten so viel Abstand zum Auto oder Spieler vor ihnen
+abstand-vorne: 5.0
+# Hupen, wenn ein Spieler im Weg steht
+hupen: true
+
+# Autos gibt es nur, wenn ein Spieler in dieser Entfernung zum Netz ist
+sichtweite: 96
+
+# Tank: 100 = voll. Verbrauch pro gefahrenem Block
+tank-verbrauch-pro-block: 0.08
+# Unter diesem Wert fährt das Auto zur nächsten freien Zapfsäule
+tanken-ab: 30
+# So lange dauert ein Tankvorgang
+tank-dauer-sekunden: 8
+
+# Diese Modelle kommen zufällig vor (mehrfach nennen = häufiger)
+modelle: [kleinwagen, kleinwagen, kleinwagen, taxi, lieferwagen, sportwagen]
+# Lackfarben für Kleinwagen (Minecraft-Betonfarben)
+farben: [red, blue, white, black, gray, light_blue, lime, orange, magenta, cyan, purple]

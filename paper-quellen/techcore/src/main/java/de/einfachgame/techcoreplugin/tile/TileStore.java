@@ -1,6 +1,8 @@
 package de.einfachgame.techcoreplugin.tile;
 
 import de.einfachgame.techcoreplugin.Content;
+import de.einfachgame.techcoreplugin.funk.Funkmast;
+import de.einfachgame.techcoreplugin.funk.FunkmastTile;
 import de.einfachgame.techcoreplugin.block.BlockDef;
 import de.einfachgame.techcoreplugin.block.Blocks;
 import de.einfachgame.techcoreplugin.dev.ComputerTile;
@@ -132,6 +134,7 @@ public final class TileStore {
          case COMPUTER -> var10000 = new ComputerTile(def, block);
          case NET_DEVICE -> var10000 = new NetDeviceTile(def, block);
          case ATM -> var10000 = new AtmTile(def, block);
+         case RADIO_TOWER -> var10000 = new FunkmastTile(def, block);
          default -> var10000 = null;
       }
 
@@ -153,11 +156,16 @@ public final class TileStore {
          for(PersistentDataContainer c : list) {
             try {
                Block block = chunk.getWorld().getBlockAt((Integer)c.get(K_X, PersistentDataType.INTEGER), (Integer)c.get(K_Y, PersistentDataType.INTEGER), (Integer)c.get(K_Z, PersistentDataType.INTEGER));
-               BlockDef def = (BlockDef)Content.BLOCKS.get(c.get(K_ID, PersistentDataType.STRING));
+               String id = (String)c.get(K_ID, PersistentDataType.STRING);
+               BlockDef def = (BlockDef)Content.BLOCKS.get(id);
+               if (def == null && Funkmast.ID.equals(id)) {
+                  def = Funkmast.def();
+               }
+
                if (def == null) {
                   // Unbekannte Maschine (z. B. aus einer anderen TechCore-Version): Daten behalten.
                   keep.add(c);
-               } else if (Blocks.defOf(block) == def) {
+               } else if (Blocks.defOf(block) == def || Funkmast.istBasis(def, block)) {
                   Tile t = newTile(def, block);
                   if (t != null) {
                      t.load(c);
@@ -227,6 +235,25 @@ public final class TileStore {
          this.kept.remove(keptKey(chunk));
       }
 
+      this.touch();
+   }
+
+   /** Speichert alle Maschinen einer Welt in ihre Chunks und vergisst sie (vor dem Entladen der Welt). */
+   public void unloadWorld(World world) {
+      Map<Long, Map<Long, Tile>> w = (Map)this.tiles.get(world);
+      if (w != null) {
+         for(long key : new ArrayList<>(w.keySet())) {
+            int cx = (int)key;
+            int cz = (int)(key >> 32);
+            if (world.isChunkLoaded(cx, cz)) {
+               this.unloadChunk(world.getChunkAt(cx, cz));
+            }
+         }
+
+         this.tiles.remove(world);
+      }
+
+      this.kept.keySet().removeIf((k) -> k.startsWith(String.valueOf(world.getUID()) + ":"));
       this.touch();
    }
 

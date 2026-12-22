@@ -33,7 +33,9 @@ public enum Kind {
    POWER_METER,
    COMPUTER,
    NET_DEVICE,
-   ATM;
+   ATM,
+   /** Funkmast (TechCore 1.4.0), Ordnungszahl 33. Neue Arten immer hinten anhängen (die Schalter unten rechnen mit Zahlen). */
+   RADIO_TOWER;
 
    public boolean hasTile() {
       boolean var10000;
@@ -91,6 +93,7 @@ public enum Kind {
          case 27:
          case 30:
          case 31:
+         case 33:
             var10000 = true;
             break;
          case 6:

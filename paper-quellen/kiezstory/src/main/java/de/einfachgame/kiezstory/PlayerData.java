@@ -5,8 +5,8 @@ import java.util.List;
 import java.util.UUID;
 
 public class PlayerData {
-   /** KiezCraft: 2 = Feld im 512er-Raster (vorher 256er-Raster mit Straßen). */
-   public static final int FIELD_VERSION = 2;
+   /** 3 = eigene Welt pro Spieler mit KiezMap-Stadt (2 = 512er-Feld in der gemeinsamen Welt, 1 = 256er-Raster). */
+   public static final int FIELD_VERSION = 3;
    public UUID uuid;
    public String name;
    public int plot = -1;
@@ -41,6 +41,10 @@ public class PlayerData {
    public double backZ;
    public float backYaw;
    public float backPitch;
+   /** War beim Ausloggen (oder Server-Stopp) in der eigenen Stadt: beim nächsten Einloggen wieder hin. */
+   public boolean wasInCity;
+   /** Zuletzt gezahlte Steuer (für Anzeigen). */
+   public transient long lastTax;
    public transient int powered;
    public transient int residents;
    public transient int customPowered;

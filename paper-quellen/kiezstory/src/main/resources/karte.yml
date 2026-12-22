@@ -1,0 +1,48 @@
+# ============================================================
+#  KiezMap – Einstellungen für die Cyberpunk-Stadt
+# ============================================================
+
+# Jeder Spieler hat seine eigene Welt (siehe config.yml: welt-praefix). Seine Stadt steht dort
+# mittig im Bereich 0 bis 511 (die Weltgrenze). Gebaut wird sie beim ersten /techcore,
+# mit jedem geschafften Kapitel wächst sie eine Stufe (0 bis 6). Bauaufträge laufen nacheinander.
+
+# Wie viele Millisekunden pro Server-Tick gebaut werden darf.
+# Kleiner = weniger Ruckeln, aber langsamer. 25 ist ein guter Wert, Mini-PC eher 15.
+bau-ms-pro-tick: 25
+
+# Stimmung
+ewige-nacht: true
+regen: true
+
+# Stadtleben: Einwohner, Autos, Schwebeautos, Hochbahn, schwebende Neon-Schilder
+leben:
+  aktiv: true
+  max-einwohner: 60
+
+# ------------------------------------------------------------
+#  Bezirks-Karte: jede Zeile = eine Reihe Häuserblöcke (Norden oben),
+#  jeder Buchstabe = ein Häuserblock (40 x 40). Zwischen den Blöcken liegen Straßen.
+#  Gleich viele Zeilen wie Buchstaben pro Zeile (3 bis 10). 8 x 8 = ca. 390 x 390 Blöcke.
+#  Mehr als 10 x 10 passt nicht in eine Spielerwelt (Weltgrenze 512 x 512).
+#
+#  Buchstabe = Bezirk (wird ab Stufe ... aufgebaut, vorher Ruine)
+#   Z = Zentrum / Platz (0)      H = Werkstatt + Spawn (0)    T = Kiez-Turm (wächst ab 1)
+#   B = Bauplätze für Spieler (0)
+#   D = Downtown-Hochhäuser (1)  W = Wohnviertel (1)
+#   I = Industriegebiet (2)      P = Neon-Park (2)
+#   O = Ölfeld (3)               G = Tankstelle (3)
+#   K = Gaskraftwerk (4)         N = Neon-Markt (4)
+#   C = Rechenzentrum (5)        R = Reaktor (6)
+#
+#  Nach einer Änderung: /kiezmap neuladen und dann /kiezmap bauen <spieler>
+#  ACHTUNG: Eine geänderte Karte verschiebt Häuser und Hausanschlüsse bestehender Städte.
+# ------------------------------------------------------------
+bezirke:
+  - "IIIOOGKK"
+  - "IIWWODKK"
+  - "WWDDDDCC"
+  - "WWDZHDCP"
+  - "BBDTZDNN"
+  - "BBDDDDNN"
+  - "BBWWPDRR"
+  - "BBWWPDRR"

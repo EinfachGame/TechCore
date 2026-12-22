@@ -34,13 +34,15 @@ public class KiezListener implements Listener {
    private final KiezStoryPlugin plugin;
    private final Map<UUID, Long> lastPlace = new HashMap();
    private final Map<UUID, Long> lastTileOpen = new HashMap();
+   /** Hinweis "außerhalb der Bauplätze ..." nur einmal pro Sitzung. */
+   private final java.util.Set<UUID> rebuildHintShown = new java.util.HashSet<>();
 
    public KiezListener(KiezStoryPlugin plugin) {
       this.plugin = plugin;
    }
 
    private boolean inKiez(World w) {
-      return w != null && w.equals(this.plugin.kiezWorld());
+      return this.plugin.welten().isCityWorld(w);
    }
 
    private boolean mayBuild(Player p, Block b) {
@@ -85,6 +87,7 @@ public class KiezListener implements Listener {
    )
    public void onPlaced(BlockPlaceEvent e) {
       this.lastPlace.put(e.getPlayer().getUniqueId(), e.getBlock().getWorld().getGameTime());
+      this.rebuildHint(e.getPlayer(), e.getBlock());
       this.closeTileMenuSoon(e.getPlayer());
       if (this.inKiez(e.getBlock().getWorld()) && this.isAnschluss(e.getItemInHand())) {
          Player p = e.getPlayer();
@@ -123,6 +126,24 @@ public class KiezListener implements Listener {
             this.lastTileOpen.put(p.getUniqueId(), now);
          }
       }
+   }
+
+   /**
+    * Beim Aufstufen baut die Stadt außerhalb der Bauplätze und Versorgungsgänge neu. Maschinen, Kabel, Rohre und
+    * volle Kisten bleiben stehen, normale Blöcke dort können aber verschwinden. Einmal darauf hinweisen.
+    */
+   private void rebuildHint(Player p, Block b) {
+      if (!this.inKiez(b.getWorld()) || this.rebuildHintShown.contains(p.getUniqueId()) || TechCoreBridge.isTechCore(b)) {
+         return;
+      }
+
+      org.bukkit.Location l = b.getLocation();
+      if (this.plugin.map().isOnPlot(l) || this.plugin.map().isInUtilityTunnel(l) || this.plugin.map().cityAt(l) == null) {
+         return;
+      }
+
+      this.rebuildHintShown.add(p.getUniqueId());
+      Msg.send(p, "<yellow>Tipp:</yellow> <gray>Hier steht die Stadt. Wenn sie mit dem nächsten Kapitel wächst, baut sie ihre Gebäude neu – normale Blöcke können dann verschwinden. Maschinen, Kabel, Rohre und volle Kisten bleiben immer stehen. Eigene Gebäude am besten auf die <white>Bauplätze</white> oder unter die Erde in die <white>Versorgungsgänge</white>.");
    }
 
    private void closeTileMenuSoon(Player p) {
@@ -241,8 +262,17 @@ public class KiezListener implements Listener {
    @EventHandler
    public void onJoin(PlayerJoinEvent e) {
       Player p = e.getPlayer();
+      PlayerData d = this.plugin.store().get(p);
       if (this.inKiez(p.getWorld())) {
          this.enter(p);
+      } else if (d.wasInCity && d.built) {
+         // Spielerwelten werden beim Serverstart nicht von selbst geladen: zurück in die eigene Stadt.
+         d.wasInCity = false;
+         Bukkit.getScheduler().runTaskLater(this.plugin, () -> {
+            if (p.isOnline()) {
+               this.plugin.enter(p);
+            }
+         }, 10L);
       }
 
    }
@@ -255,6 +285,8 @@ public class KiezListener implements Listener {
          this.plugin.rememberPosition(p, d);
       }
 
+      d.wasInCity = this.plugin.inOwnWorld(p, d);
+      this.rebuildHintShown.remove(p.getUniqueId());
       d.cityReady = false;
       this.plugin.store().save(d);
    }
@@ -267,9 +299,7 @@ public class KiezListener implements Listener {
       } else if (this.inKiez(e.getFrom())) {
          PlayerData d = this.plugin.store().get(p);
          d.cityReady = false;
-         if (this.plugin.sidebarOn()) {
-            this.plugin.sidebar().hide(p);
-         }
+         this.plugin.sidebar().hide(p);
 
          this.plugin.store().save(d);
       }
@@ -279,12 +309,11 @@ public class KiezListener implements Listener {
    private void enter(Player p) {
       PlayerData d = this.plugin.store().get(p);
       d.cityReady = false;
-      if (this.plugin.sidebarOn()) {
-         this.plugin.sidebar().show(p);
-      }
+      this.plugin.sidebar().show(p);
 
-      if (d.built) {
+      if (d.built && this.plugin.inOwnWorld(p, d)) {
          this.plugin.quests().start(p, d);
+         this.plugin.cityReady(p, d);
       }
 
    }

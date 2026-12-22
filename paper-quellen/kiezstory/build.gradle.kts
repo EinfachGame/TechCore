@@ -1,6 +1,6 @@
-// KiezStory von EinfachGame (Original 0.3.0), KiezCraft-Fassung. Braucht TechCore.
+// KiezStory 0.4.0 von EinfachGame: fehlerbereinigte KiezCraft-Fassung 0.3.0-kc.1 + alle Bausteine + eigene Welt pro Spieler. Braucht TechCore.
 
-version = "0.3.0-kc.1"
+version = "0.4.0"
 
 repositories {
     maven("https://repo.extendedclip.com/releases/") // PlaceholderAPI (fuer TAB), wie in CraftKiez

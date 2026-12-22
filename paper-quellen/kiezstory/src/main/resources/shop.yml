@@ -1,9 +1,14 @@
-# KiezStory – Händler-Shop (Preise in Kiezmark)
+# KiezStory – Ottos Kiosk (Preise in Kiezmark vom TechCore-Konto)
 #
-# id:      TechCore-Gegenstand (z. B. generator), normaler Minecraft-Gegenstand (minecraft:coal),
-#          NEUBAU (= neuer Wohnturm auf dem nächsten freien Bauplatz)
-#          oder HAUSANSCHLUSS (= Anschluss für ein selbst gebautes Gebäude)
-# kapitel: ab diesem Kapitel kann man es kaufen
+# angebote:
+#   id:      TechCore-Gegenstand (z. B. generator), normaler Minecraft-Gegenstand (minecraft:coal),
+#            NEUBAU (= neuer Wohnturm auf dem nächsten freien Bauplatz)
+#            oder HAUSANSCHLUSS (= Anschluss für ein selbst gebautes Gebäude)
+#   kapitel: ab diesem Kapitel kann man es kaufen
+# waren:     freie Waren mit eigenen Befehlen (siehe unten, wie im KiezShop-Baustein)
+
+# Waren aus späteren Kapiteln: true = mit Schloss anzeigen, false = ganz verstecken
+gesperrte-anzeigen: true
 
 angebote:
   # Kapitel 1 – Licht an
@@ -22,10 +27,11 @@ angebote:
   - { id: code_chest,       menge: 1,  preis: 120, kapitel: 2 }
   - { id: code_door,        menge: 1,  preis: 100, kapitel: 2 }
   - { id: "minecraft:iron_pickaxe", menge: 1, preis: 60, kapitel: 2 }
+  - { id: pump,             menge: 1,  preis: 250, kapitel: 2 }
+  - { id: fluid_pipe,       menge: 16, preis: 40,  kapitel: 2 }
   # Kapitel 3 – Öl und Tankstelle
   - { id: oil_scanner,      menge: 1,  preis: 250, kapitel: 3 }
   - { id: oil_pump,         menge: 1,  preis: 400, kapitel: 3 }
-  - { id: fluid_pipe,       menge: 16, preis: 40,  kapitel: 3 }
   - { id: oil_storage,      menge: 1,  preis: 300, kapitel: 3 }
   - { id: refinery,         menge: 1,  preis: 600, kapitel: 3 }
   - { id: gas_pump,         menge: 1,  preis: 350, kapitel: 3 }
@@ -42,25 +48,68 @@ angebote:
   - { id: router,           menge: 1,  preis: 300, kapitel: 5 }
   - { id: server_rack,      menge: 1,  preis: 700, kapitel: 5 }
   - { id: atm,              menge: 1,  preis: 400, kapitel: 5 }
+  - { id: radio_tower,      menge: 1,  preis: 600, kapitel: 5 }
   # Kapitel 6 – Reaktor
   - { id: reactor_controller, menge: 1, preis: 2000, kapitel: 6 }
   - { id: reactor_casing,   menge: 16, preis: 400, kapitel: 6 }
   - { id: reactor_core,     menge: 1,  preis: 3000, kapitel: 6 }
+
+# Freie Waren (aus dem KiezShop-Baustein): beim Kauf laufen die Befehle von der Konsole,
+# %spieler% wird durch den Spielernamen ersetzt.
+#  symbol     = Minecraft-Block/Item, das angezeigt wird
+#  item_model = optional, eigenes Modell aus dem Ressourcenpaket (z. B. "kiez:kiezmark")
+waren:
+  kupfer:
+    name: "<gold>Kupferbarren x16"
+    symbol: COPPER_INGOT
+    preis: 12
+    kapitel: 1
+    beschreibung:
+      - "<gray>Für Kabel."
+    befehle:
+      - "give %spieler% minecraft:copper_ingot 16"
+  eisen:
+    name: "<white>Eisenbarren x16"
+    symbol: IRON_INGOT
+    preis: 20
+    kapitel: 2
+    beschreibung:
+      - "<gray>Für Crusher und Elektroofen."
+    befehle:
+      - "give %spieler% minecraft:iron_ingot 16"
+  wasser:
+    name: "<aqua>Wassereimer"
+    symbol: WATER_BUCKET
+    preis: 10
+    kapitel: 2
+    beschreibung:
+      - "<gray>Für die Pumpe: Wasser neben die Pumpe kippen."
+    befehle:
+      - "give %spieler% minecraft:water_bucket 1"
+  redstone:
+    name: "<red>Redstone x32"
+    symbol: REDSTONE
+    preis: 25
+    kapitel: 3
+    beschreibung:
+      - "<gray>Für Pumpe und Raffinerie."
+    befehle:
+      - "give %spieler% minecraft:redstone 32"
 
 # Ab welchem Kapitel man TechCore-Blöcke in der Kiez-Welt aufstellen darf.
 # Alles, was hier nicht steht, darf man immer aufstellen.
 freischaltung:
   1: [generator, solar_generator, battery, cable]
   2: [crusher, electric_furnace, machine_casing, power_meter, code_chest, industrial_code_chest,
-      code_door, industrial_code_door, reinforced_code_door, factory_code_door]
-  3: [fluid_pipe, pump, oil_pump, oil_derrick, oil_scanner, oil_storage, gas_station_tank, oil_barrel,
+      code_door, industrial_code_door, reinforced_code_door, factory_code_door, pump, fluid_pipe]
+  3: [oil_pump, oil_derrick, oil_scanner, oil_storage, gas_station_tank, oil_barrel,
       refinery, gas_pump, diesel_pump, oil_terminal, station_terminal, station_roof, station_sign,
       asphalt, self_oil_pump]
   4: [gas_pipe, gas_detector, gas_well, gas_rig, gas_compressor, self_gas_compressor, gas_refinery,
       gas_distributor, fuel_distributor, gas_storage, industrial_fuel_tank, gas_terminal,
       power_plant_terminal, oil_generator, gas_generator]
   5: [atm, computer, industrial_computer, laptop, programming_terminal, internet_terminal, server_rack,
-      router, network_switch, monitor, keyboard, mouse, database, program_storage]
+      router, network_switch, monitor, keyboard, mouse, database, program_storage, radio_tower]
   6: [reactor_crystal_ore, reactor_casing, reactor_reinforced, reactor_core, reactor_control_rod,
       reactor_coolant_tube, reactor_heat_exchanger, reactor_emergency_stop, reactor_controller,
       reactor_inlet, reactor_outlet, reactor_turbine, reactor_terminal]

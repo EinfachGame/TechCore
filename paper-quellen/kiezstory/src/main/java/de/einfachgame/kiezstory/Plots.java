@@ -21,7 +21,18 @@ public final class Plots {
    private static final int SHIFT = 1024;
    private static final int SPAN = 2048;
 
+   /**
+    * KiezStory: Jeder Spieler hat seine eigene Welt. Seine Stadt liegt dort immer im Feld 0,0
+    * (Blöcke 0 bis 511), die Weltgrenze ist der Feldrand.
+    */
+   public static final int HOME = (0 + SHIFT) * SPAN + (0 + SHIFT);
+
    private Plots() {
+   }
+
+   /** Nordwest-Ecke einer Stadt dieser Größe, mittig im Heimatfeld. */
+   public static int cityOrigin(int citySize) {
+      return (FIELD - citySize) / 2;
    }
 
    public static int index(int fx, int fz) {
@@ -58,7 +69,7 @@ public final class Plots {
       return fieldZ(n) * FIELD;
    }
 
-   /** Nordwest-Ecke der Stadt (alle Bauteile von TownBuilder rechnen von hier). */
+   /** Nordwest-Ecke der alten 240er-Stadt (nicht mehr benutzt). */
    public static int originX(int n) {
       return minX(n) + TOWN_OFFSET;
    }

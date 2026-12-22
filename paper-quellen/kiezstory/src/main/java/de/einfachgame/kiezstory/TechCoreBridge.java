@@ -70,6 +70,16 @@ public final class TechCoreBridge {
       Bukkit.getScheduler().runTask(TechCorePlugin.get(), () -> Blocks.updateArmsAround(b));
    }
 
+   /** TechCore-Kennung des Blocks (z. B. "cable", "generator") oder null. */
+   public static String idAt(Block b) {
+      try {
+         BlockDef def = Blocks.defOf(b);
+         return def == null ? null : def.id();
+      } catch (Exception e) {
+         return null;
+      }
+   }
+
    public static boolean isTechCore(Block b) {
       try {
          return Blocks.defOf(b) != null;

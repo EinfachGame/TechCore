@@ -60,6 +60,7 @@ import org.bukkit.event.player.PlayerJoinEvent;
 import org.bukkit.event.world.ChunkLoadEvent;
 import org.bukkit.event.world.ChunkUnloadEvent;
 import org.bukkit.event.world.WorldInitEvent;
+import org.bukkit.event.world.WorldUnloadEvent;
 import org.bukkit.event.world.WorldSaveEvent;
 import org.bukkit.generator.BlockPopulator;
 import org.bukkit.inventory.ItemStack;
@@ -133,6 +134,7 @@ public final class TechCorePlugin extends JavaPlugin implements Listener {
       this.getServer().getPluginManager().registerEvents(new Menu.Events(), this);
       this.getServer().getPluginManager().registerEvents(this, this);
       this.getServer().getPluginManager().registerEvents(new BlockListener(), this);
+      this.getServer().getPluginManager().registerEvents(new de.einfachgame.techcoreplugin.funk.FunkmastListener(), this);
       this.getServer().getPluginManager().registerEvents(new Gui(), this);
       this.getServer().getPluginManager().registerEvents(new Keypad(), this);
       this.cars = new CarManager();
@@ -335,6 +337,18 @@ public final class TechCorePlugin extends JavaPlugin implements Listener {
       this.cars.saveAll();
       OilDeposits.saveAll();
       GasDeposits.saveAll();
+   }
+
+   /**
+    * Eine Welt wird entladen (z. B. eine Spielerwelt von KiezStory, in der niemand mehr ist):
+    * alle Maschinen dieser Welt speichern und aus dem Speicher nehmen, solange die Chunks noch geladen sind.
+    */
+   @EventHandler
+   public void onWorldUnload(WorldUnloadEvent e) {
+      if (Worlds.active(e.getWorld())) {
+         this.store.unloadWorld(e.getWorld());
+      }
+
    }
 
    @EventHandler
