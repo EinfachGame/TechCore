@@ -3,8 +3,8 @@
 ## Hardware & System
 - Alter Mini-PC (30 €), AMD Ryzen 7000er mobil (DDR4), jetzt 32 GB RAM, Ubuntu Server 26.04.
 - Zwei SSDs: Ubuntu auf der SATA-SSD (sda), zweite SSD (alte NVMe, Linux Mint gelöscht) eingebunden unter /mnt/daten als Speicher.
-- Heimnetz: 192.168.178.190, SSH als `nils`.
-- Dashboard im Heimnetz: http://192.168.178.190:8080, von außen: https://content.tail30372a.ts.net (Tailscale Funnel).
+- Im Heimnetz per SSH als `nils` erreichbar.
+- Dashboard im Heimnetz auf Port 8080, von außen: https://content.tail30372a.ts.net (Tailscale Funnel).
 - Nextcloud von außen: https://content.tail30372a.ts.net:8443.
 
 ## Content-Agent (~/content-agent)
